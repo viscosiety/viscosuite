@@ -69,4 +69,4 @@ loss is a security regression rather than a behavioural one,
 `com.viscosiety.filesystem.LocalFileSystemOverrideCheck` reads the `VISCO_OVERRIDE` marker field
 reflectively from the loaded class and **refuses to start** when it is missing.
 
-The single-servlet group registration hook in `org/frankframework/lifecycle/ServletManager.java` shadows frankframework-core (5e30e4cbe). The WAR build checks the upstream class digest before staging the override. Remove the hook once the official dependency supplies group registration.
+The single-servlet group registration hook in `org/frankframework/lifecycle/ServletManager.java` shadows frankframework-core (10.3.0). The WAR build checks the upstream class digest before staging the override. Remove the hook once the official dependency supplies group registration.

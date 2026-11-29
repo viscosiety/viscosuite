@@ -13,7 +13,7 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 */
-// ViscoLink override of F!F 5e30e4cbe: delegate GROUPED API registration to GroupedApi
+// ViscoLink override of F!F 10.3.0: delegate GROUPED API registration to GroupedApi
 // and select the header-key provider for explicitly configured IN_MEMORY authenticators.
 // The WAR build verifies the original class before staging this copy. See VISCO-OVERRIDES.md.
 package org.frankframework.lifecycle;
