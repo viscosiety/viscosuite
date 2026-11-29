@@ -7,6 +7,23 @@ major version).
 
 ## [Unreleased]
 
+## [1.3.3] — 2026-11-29
+
+### In short
+- **Breaking change for users of endpoint groups in 1.3.2.** Each public API path must now start with
+  a configured group. Before upgrading, move any endpoints that used the default login into explicit
+  groups and update their callers. Requests outside a known group receive HTTP 403. Instances without
+  groups keep their existing login.
+- A group can require a pre-shared key in a named request header. The console shows the group next to
+  each listener. This patch stays on Frank!Framework 10.3.0.
+
+### Changed
+- Replace `visco.api.groups` and `servlet.api-<name>.*` with `GROUPED` on the single API servlet
+  and per-group settings. Clear servlet-wide roles, define anonymous access explicitly and update
+  any group OIDC callbacks from `/runtime/api-group/<group>/` to `/runtime/api/<group>/`.
+  The release capability is `groupedApi` and the pack feature is `grouped-api`.
+  See [migration and configuration](docs/api-groups.md).
+
 ## [1.3.2] — 2026-11-27
 
 ### In short

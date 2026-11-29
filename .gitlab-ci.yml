@@ -88,7 +88,7 @@ variables:
 # One `install` (tests on) runs the three modules' tests and leaves their artifacts in .m2/, which
 # viscorunner's copy-dependencies and unpack resolve from (not the reactor — see CLAUDE.md).
 # `verify -pl viscorunner` runs its unit tests (Dockerfile contract, the fetcher and CI scripts, the
-# release template, the event publisher) and the two fast ITs.
+# release template, the event publisher), the fast ITs, and grouped API routing on Frank!Framework 10.3.0.
 # ---------------------------------------------------------------------------
 test:
   stage: test
@@ -102,7 +102,7 @@ test:
     # registered in VISCO-OVERRIDES.md with its version, reason and removal condition.
     - sh scripts/ci/check-overrides.sh
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore
-    - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.test=HealthClasspathIT,PackOverlayLayoutIT
+    - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,SingleServletGroupsIT
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH'
