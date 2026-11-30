@@ -8,6 +8,7 @@ major version).
 ## [Unreleased]
 
 ### In short
+- Instances can start with OIDC enabled for both the console and API endpoint groups. Each group keeps its own login callback URL.
 - The images no longer serve anything without a login. They run on stage `LOC`, which on its own
   switches web security off: the Frank!Console, its APIs, Ladybug and Larva answered anyone who could
   reach the port, and Larva could be made to write any file and run any class without signing in.
