@@ -20,14 +20,15 @@
 // built into the consumed Frank!Framework release 10.3.0 (tag v10.3.0; checked
 // 2026-11-13: the upstream file at that tag is byte-identical to the nightly
 // 10.3.0-20260924.042323 this copy was derived from, frankframework 1dcb19c2;
-// only Lombok's setters are written out here) plus two ViscoLink changes,
-// both in configure(HttpSecurity):
+// only Lombok's setters are written out here) plus these ViscoLink changes:
 //  1. the interactive login chain is made stateful (IF_REQUIRED +
 //     HttpSessionRequestCache + HttpSessionSecurityContextRepository);
 //  2. allowBasicAuthentication/basicUsersFile: HTTP Basic for the users of a
 //     YmlFileAuthenticator-format file on the SAME chain, so API users coexist
 //     with the Keycloak login and bearer tokens on one servlet (the combined
 //     "OIDC + Basic" API exposure mode).
+//  3. Each login chain owns its client registration so console and grouped API
+//     logins can use the same provider with their own callback paths.
 // Without it the STATELESS policy of the base class discards the originally
 // requested URL (every Keycloak login lands on "/" instead of the deep link,
 // observed live with /webcontent/<config>/... pages) and the login itself
@@ -38,8 +39,8 @@
 // execution in the pom), so this class shadows the one in
 // frankframework-security.jar. Change 1 has been submitted upstream as
 // frankframework/frankframework#11648 (open). Two things to know when it is
-// merged: change 2 is NOT part of it, so this file stays until HTTP Basic on
-// the OAuth2 chain is upstream too; and the upstream version stores the login
+// merged: changes 2 and 3 are separate, so this file stays until both are
+// supported upstream; and the upstream version stores the login
 // per security chain, while ApiSessionAuthListener reads the plain
 // SPRING_SECURITY_CONTEXT session attribute this copy writes -- adapt the
 // listener before taking the upstream class.
@@ -98,7 +99,6 @@ import org.frankframework.credentialprovider.ICredentials;
 import org.frankframework.doc.Mandatory;
 import org.frankframework.util.ClassUtils;
 import org.frankframework.util.EnumUtils;
-import org.frankframework.util.SpringUtils;
 import org.frankframework.util.StringUtil;
 
 /**
@@ -284,7 +284,7 @@ public class OAuth2Authenticator extends AbstractOAuth2Authenticator {
 
 		// The 3 dynamic URLs use the servlet path, this cannot be changed or contain {baseUrl}.
 		http.oauth2Login(login -> login
-				.clientRegistrationRepository(clientRepository) // Explicitly set, but can also be implicitly implied.
+				.clientRegistrationRepository(clientRepository)
 				.authorizedClientService(clientService)
 				.failureUrl(servletPath + "/oauth2/failure/")
 				.authorizationEndpoint(this::getOauth2LoginConfigurer)
@@ -373,7 +373,6 @@ public class OAuth2Authenticator extends AbstractOAuth2Authenticator {
 	public ClientRegistrationRepository getOrCreateClientRegistrationRepository() {
 		if (clientRepository == null) {
 			clientRepository = new InMemoryClientRegistrationRepository(getRegistration(provider, clientCredentials));
-			SpringUtils.registerSingleton(getApplicationContext(), "clientRegistrationRepository", clientRepository);
 			clientService = new InMemoryOAuth2AuthorizedClientService(clientRepository);
 		}
 		return clientRepository;
