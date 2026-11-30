@@ -7,6 +7,11 @@ major version).
 
 ## [Unreleased]
 
+## [1.3.4] — 2026-11-30
+
+### In short
+- Instances can start with OIDC enabled for both the console and API endpoint groups. Each group keeps its own login callback URL.
+
 ## [1.3.3] — 2026-11-29
 
 ### In short

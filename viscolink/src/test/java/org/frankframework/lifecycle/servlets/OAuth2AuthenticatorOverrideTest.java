@@ -16,6 +16,7 @@
 
 package org.frankframework.lifecycle.servlets;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -39,6 +40,7 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.DefaultSecurityFilterChain;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
@@ -134,6 +136,42 @@ class OAuth2AuthenticatorOverrideTest {
 		// persist the login in the session -- see the class comment.
 		assertInstanceOf(HttpSessionRequestCache.class, httpSecurity.getSharedObject(RequestCache.class));
 		assertInstanceOf(HttpSessionSecurityContextRepository.class, httpSecurity.getSharedObject(SecurityContextRepository.class));
+	}
+
+	@Test
+	void consoleAndGroupedApiKeepTheirOwnClientRegistrations() throws Exception {
+		ClientRegistrationRepository console = configureLogin("/iaf/gui");
+		ClientRegistrationRepository portal = configureLogin("/api/portal");
+		ClientRegistrationRepository reports = configureLogin("/api/reports");
+
+		assertEquals("{baseUrl}/iaf/gui/oauth2/code/{registrationId}", console.findByRegistrationId("custom").getRedirectUri());
+		assertEquals("{baseUrl}/api/portal/oauth2/code/{registrationId}", portal.findByRegistrationId("custom").getRedirectUri());
+		assertEquals("{baseUrl}/api/reports/oauth2/code/{registrationId}", reports.findByRegistrationId("custom").getRedirectUri());
+	}
+
+	private ClientRegistrationRepository configureLogin(String path) throws Exception {
+		OAuth2Authenticator login = new OAuth2Authenticator();
+		SpringUtils.autowireByType(applicationContext, login);
+		login.setProvider("custom");
+		login.setScopes("openid,profile");
+		login.setAuthorizationUri("https://idp.example/auth");
+		login.setTokenUri("https://idp.example/token");
+		login.setJwkSetUri("https://idp.example/certs");
+		login.setClientId("clientID");
+		login.setClientSecret("clientSecret");
+
+		ServletConfiguration config = new ServletConfiguration();
+		Environment environment = mock(Environment.class);
+		when(environment.getProperty(anyString())).thenReturn("CONTAINER");
+		config.setEnvironment(environment);
+		config.afterPropertiesSet();
+		config.setUrlMapping(path + "/*");
+		config.setSecurityRoles(new String[]{ "IbisAdmin" });
+		login.registerServlet(config);
+
+		HttpSecurity http = createHttpSecurity();
+		login.configureHttpSecurity(http);
+		return http.getSharedObject(ClientRegistrationRepository.class);
 	}
 
 	@Test
