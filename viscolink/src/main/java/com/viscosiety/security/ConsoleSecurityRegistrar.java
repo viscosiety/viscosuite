@@ -58,12 +58,9 @@ import com.viscosiety.pack.PackRegistry;
  * stage). It replaces the former hand-rolled {@code BasicAuthFilter}.
  *
  * <h3>Why reuse, not rebuild</h3>
- * <p>Standing up a second authenticator from {@code application.security.console.authentication.*}
- * fails for OAuth: {@code OAuth2Authenticator} registers a singleton bean {@code
- * clientRegistrationRepository}, and F!F's console authenticator already registered it — the second
- * registration throws. Reusing F!F's already-built console {@link SecurityFilterChain} avoids that,
- * shares the same client/registration, and shares the HTTP session — giving true single-sign-on with
- * {@code /iaf}.</p>
+ * <p>Reusing the console's {@link SecurityFilterChain} gives the tools the same client registration,
+ * callback and HTTP session as {@code /iaf}. A user signed in to the console can open its tools
+ * with the same login.</p>
  *
  * <h3>How</h3>
  * <p>At the first tool request we locate F!F's console chain (the registered {@link
