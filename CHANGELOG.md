@@ -7,6 +7,12 @@ major version).
 
 ## [Unreleased]
 
+### In short
+- A header-key login for an API group no longer needs a username: a secret that holds only the key works.
+  The caller is named after the secret's username, else the login's `username` setting, else `api-key`.
+- All REST endpoints of an instance (without endpoint groups) can be behind one key in a request header:
+  give `ApiListenerServlet` an `IN_MEMORY` login with `apiKeyHeader`, as for a group. Now covered by a test.
+
 ## [1.3.4] — 2026-11-30
 
 ### In short

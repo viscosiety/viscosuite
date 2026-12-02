@@ -24,7 +24,8 @@ application.security.http.authenticators.partnerKey.apiKeyHeader=X-Customer-Key
 ```
 
 Provision each credential alias with a username and password. For a header key, the password is
-the key and the username identifies the caller. Each listener declares its group literally, e.g.
+the key and the username is optional: the caller is named after the alias's username, else the
+authenticator's `username` setting, else `api-key`. A secret that holds only a key works as is. Each listener declares its group literally, e.g.
 `uriPattern="public/hello-world"`. Unknown groups, including formerly ungrouped URLs, receive
 403 on the public API. A group cannot claim a wildcard-first listener. Each group has its own
 `/runtime/api/<group>/openapi.json`. The console displays the group on the Available ApiListeners
@@ -34,3 +35,10 @@ Group authentication runs on the external path. For browser OIDC, configure a de
 authenticator per group and register its callback under `/runtime/api/<group>/oauth2/code/<registrationId>`.
 Review existing IdP redirects and clients using the old internal `/api-group/` URL when migrating.
 The site tunnel and the authorized agent gateway retain their separate authentication policies.
+
+## A header key without groups
+
+The same header-key login can guard all REST endpoints when the instance has no groups: give
+`ApiListenerServlet` itself the login (`servlet.ApiListenerServlet.authenticator=<name>`, with
+`securityRoles`) and define that login as `IN_MEMORY` with `apiKeyHeader` and an `authAlias`. Callers then
+send the key in that header on every `/runtime/api/...` call; a Basic login is not accepted.
