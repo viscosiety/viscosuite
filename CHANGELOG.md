@@ -7,6 +7,8 @@ major version).
 
 ## [Unreleased]
 
+## [1.3.6] — 2026-12-02
+
 ### In short
 - A header key is now compared in constant time, so the time a refusal takes no longer depends on how much of the key matched.
 
