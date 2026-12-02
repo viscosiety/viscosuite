@@ -8,6 +8,7 @@ major version).
 ## [Unreleased]
 
 ### In short
+- A header key is now compared in constant time, so the time a refusal takes no longer depends on how much of the key matched.
 - A header-key login for an API group no longer needs a username: a secret that holds only the key works.
   The caller is named after the secret's username, else the login's `username` setting, else `api-key`.
 - All REST endpoints of an instance (without endpoint groups) can be behind one key in a request header:
