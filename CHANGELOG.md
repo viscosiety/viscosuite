@@ -8,6 +8,8 @@ major version).
 ## [Unreleased]
 
 ### In short
+- The images no longer start Java with `-XX:-UseBASE64Intrinsics`. That flag was the stopgap for
+  CVE-2026-114938 ("Java4Shell"); the base image carries Java 25.0.5.1, which has the fix, since 1.3.1.
 - A header key is now compared in constant time, so the time a refusal takes no longer depends on how much of the key matched.
 - A header-key login for an API group no longer needs a username: a secret that holds only the key works.
   The caller is named after the secret's username, else the login's `username` setting, else `api-key`.
