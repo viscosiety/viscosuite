@@ -8,6 +8,8 @@ major version).
 ## [Unreleased]
 
 ### In short
+- A header-key login for an API group no longer needs a username: a secret that holds only the key works.
+  The caller is named after the secret's username, else the login's `username` setting, else `api-key`.
 - Instances can start with OIDC enabled for both the console and API endpoint groups. Each group keeps its own login callback URL.
 - The images no longer serve anything without a login. They run on stage `LOC`, which on its own
   switches web security off: the Frank!Console, its APIs, Ladybug and Larva answered anyone who could
