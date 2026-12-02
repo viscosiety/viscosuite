@@ -17,7 +17,9 @@
 package com.viscosiety.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -64,4 +66,15 @@ class HeaderKeyAuthenticatorTest {
                 () -> authenticator.createUserDetails(credentials("partner", "")));
         assertEquals("An API key must be provided either directly as the password or via an AuthAlias", error.getMessage());
     }
+
+    @Test
+    void theKeyIsComparedAsBytes() {
+        var matcher = HeaderKeyAuthenticator.CONSTANT_TIME_KEY_MATCHER;
+        assertTrue(matcher.matches("key1", "{noop}key1"));
+        assertFalse(matcher.matches("key2", "{noop}key1"));
+        assertFalse(matcher.matches("key", "{noop}key1"));
+        assertFalse(matcher.matches(null, "{noop}key1"));
+        assertTrue(matcher.matches("sleutel-é", matcher.encode("sleutel-é")));
+    }
 }
+
