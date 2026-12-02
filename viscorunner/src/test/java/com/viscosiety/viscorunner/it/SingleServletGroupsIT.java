@@ -26,7 +26,7 @@ class SingleServletGroupsIT {
                 "-Dapplication.security.http.authenticators.login.username=reader",
                 "-Dapplication.security.http.authenticators.login.password=" + runtime.publicPassword,
                 "-Dapplication.security.http.authenticators.key.type=IN_MEMORY",
-                "-Dapplication.security.http.authenticators.key.username=partner",
+                // No username: a header key needs only the key (the caller is then named "api-key").
                 "-Dapplication.security.http.authenticators.key.password=" + runtime.consolePassword,
                 "-Dapplication.security.http.authenticators.key.apiKeyHeader=X-Customer-Key",
                 "-Dapplication.security.http.authenticators.site.type=IN_MEMORY",
