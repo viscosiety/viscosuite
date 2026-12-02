@@ -146,6 +146,13 @@
         "/^com\\.lemmabase:/"
       ],
       "enabled": false
+    },
+    {
+      "description": "Container images whose registry gives Renovate no release date: Docker Hub stops listing an image after 1000 tags (tomcat, postgres, maven, docker, rabbitmq). Without a date the 3-day waiting time can never pass and the update would wait for ever, so an image version without a date is proposed at once. An image with a date still waits 3 days. A person merges.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
