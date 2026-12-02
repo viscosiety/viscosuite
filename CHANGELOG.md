@@ -7,6 +7,8 @@ major version).
 
 ## [Unreleased]
 
+## [1.3.5] — 2026-12-02
+
 ### In short
 - A header-key login for an API group no longer needs a username: a secret that holds only the key works.
   The caller is named after the secret's username, else the login's `username` setting, else `api-key`.
