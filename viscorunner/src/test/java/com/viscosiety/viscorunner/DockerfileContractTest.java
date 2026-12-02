@@ -134,8 +134,12 @@ class DockerfileContractTest {
         assertTrue(base.get(unzip).contains(" curl ") && base.get(unzip).contains(" ca-certificates "),
             "curl is installed with it: the fetcher, the HEALTHCHECK and the smoke test call it, and the Java 25 base image does not ship it");
         assertTrue(read("src/scripts/entrypoint.sh").contains("/opt/frank/bin/place-components"), "the entrypoint places the components at every start");
-        assertTrue(read("src/scripts/entrypoint.sh").contains("\t-XX:-UseBASE64Intrinsics \\\n"),
-            "the entrypoint switches off the Base64 intrinsics (CVE-2026-114938) until the base image runs Java 25.0.5.1 or newer");
+        // CVE-2026-114938 ("Java4Shell") is fixed in Java 25.0.5.1, which the base image above carries
+        // (tomcat:11.0.29-jre25-temurin-noble). The entrypoint's -XX:-UseBASE64Intrinsics was the
+        // stopgap for the older base; it must not come back, and the base must never go back to an
+        // older Java without it.
+        assertFalse(read("src/scripts/entrypoint.sh").contains("UseBASE64Intrinsics"),
+            "the Base64 intrinsics flag is gone: the base image's Java has the fix");
         assertTrue(Files.isExecutable(MODULE.resolve("src/scripts/fetch-components")) && Files.isExecutable(MODULE.resolve("src/scripts/place-components")),
             "both scripts are executable in git");
     }
