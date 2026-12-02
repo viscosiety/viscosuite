@@ -35,8 +35,16 @@ import org.frankframework.lifecycle.servlets.AbstractServletAuthenticator;
 import org.frankframework.credentialprovider.CredentialFactory;
 import org.frankframework.credentialprovider.ICredentials;
 
-/** Validate an opaque header credential using a configured Frank credential alias. */
+/**
+ * Validate an opaque header credential using a configured Frank credential alias. The key is the alias's password.
+ * The username is optional: the caller is named after the alias's username, else the configured {@code username},
+ * else {@value #DEFAULT_USERNAME}, so a secret that holds only a key can be used as is. The same change is on the
+ * Frank!Framework branch feature/api-authentication-groups (InMemoryAuthenticator with apiKeyHeader).
+ */
 public final class HeaderKeyAuthenticator extends AbstractServletAuthenticator {
+	/** The caller's name when neither the alias nor the configuration supplies a username. */
+	public static final String DEFAULT_USERNAME = "api-key";
+
 	private String username;
 	private String password;
 	private String authAlias;
@@ -78,8 +86,11 @@ public final class HeaderKeyAuthenticator extends AbstractServletAuthenticator {
 		String user = credentials.getUsername();
 		String pass = credentials.getPassword();
 
-		if (StringUtils.isBlank(user) || StringUtils.isBlank(pass)) {
-			throw new IllegalArgumentException("Username and Password must be provided either directly or via an AuthAlias");
+		if (StringUtils.isBlank(pass)) {
+			throw new IllegalArgumentException("An API key must be provided either directly as the password or via an AuthAlias");
+		}
+		if (StringUtils.isBlank(user)) {
+			user = StringUtils.isNotBlank(username) ? username : DEFAULT_USERNAME;
 		}
 
 		return User.builder()

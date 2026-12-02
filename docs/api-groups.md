@@ -24,7 +24,8 @@ application.security.http.authenticators.partnerKey.apiKeyHeader=X-Customer-Key
 ```
 
 Provision each credential alias with a username and password. For a header key, the password is
-the key and the username identifies the caller. Each listener declares its group literally, e.g.
+the key and the username is optional: the caller is named after the alias's username, else the
+authenticator's `username` setting, else `api-key`. A secret that holds only a key works as is. Each listener declares its group literally, e.g.
 `uriPattern="public/hello-world"`. Unknown groups, including formerly ungrouped URLs, receive
 403 on the public API. A group cannot claim a wildcard-first listener. Each group has its own
 `/runtime/api/<group>/openapi.json`. The console displays the group on the Available ApiListeners
