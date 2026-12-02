@@ -35,3 +35,10 @@ Group authentication runs on the external path. For browser OIDC, configure a de
 authenticator per group and register its callback under `/runtime/api/<group>/oauth2/code/<registrationId>`.
 Review existing IdP redirects and clients using the old internal `/api-group/` URL when migrating.
 The site tunnel and the authorized agent gateway retain their separate authentication policies.
+
+## A header key without groups
+
+The same header-key login can guard all REST endpoints when the instance has no groups: give
+`ApiListenerServlet` itself the login (`servlet.ApiListenerServlet.authenticator=<name>`, with
+`securityRoles`) and define that login as `IN_MEMORY` with `apiKeyHeader` and an `authAlias`. Callers then
+send the key in that header on every `/runtime/api/...` call; a Basic login is not accepted.
