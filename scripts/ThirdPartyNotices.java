@@ -54,7 +54,7 @@ public class ThirdPartyNotices {
 		String ga() { return group + ":" + artifact; }
 	}
 	record Row(String name, String version, String licence) {}
-	record JarInfo(String file, List<Coords> coords, Map<String, String> poms, Map<String, String> licenceFiles, Map<String, String> noticeFiles) {}
+	record JarInfo(String file, List<Coords> coords, Map<String, String> poms, Map<String, String> licenceFiles, Map<String, String> noticeFiles, String sha1) {}
 
 	final Path repo;
 	final Properties names = new Properties();
@@ -158,7 +158,8 @@ public class ThirdPartyNotices {
 			}
 		}
 		String key = jar.file().endsWith(".jar") ? jar.file().substring(0, jar.file().length() - 4) : jar.file();
-		while (true) {
+		// the exact name first, then at most one trailing dash segment (a classifier), never further into the artifactId
+		for (int strip = 0; strip <= 1; strip++) {
 			List<Path> hits = repoPoms.get(key);
 			if (hits != null) {
 				if (hits.size() > 1) {
@@ -167,13 +168,31 @@ public class ThirdPartyNotices {
 				}
 				Path pom = hits.getFirst();
 				Path versionDir = pom.getParent(), artifactDir = versionDir.getParent();
+				Path same = versionDir.resolve(jar.file());
+				if (!Files.isRegularFile(same)) {
+					problems.add(jar.file() + ": the Maven repository has no " + same.getFileName() + " to confirm it against; add file\\:" + jar.file() + "=<SPDX> to legal/third-party-overrides.properties");
+					return null;
+				}
+				if (!jar.sha1().equals(sha1Hex(Files.readAllBytes(same)))) {
+					problems.add(jar.file() + ": differs from " + same.getFileName() + " in the Maven repository (SHA-1); add file\\:" + jar.file() + "=<SPDX> to legal/third-party-overrides.properties");
+					return null;
+				}
 				String group = repo.relativize(artifactDir.getParent()).toString().replace('/', '.');
 				Coords c = new Coords(group, artifactDir.getFileName().toString(), versionDir.getFileName().toString());
-				return new JarInfo(jar.file(), List.of(c), Map.of(c.ga(), Files.readString(pom)), jar.licenceFiles(), jar.noticeFiles());
+				return new JarInfo(jar.file(), List.of(c), Map.of(c.ga(), Files.readString(pom)), jar.licenceFiles(), jar.noticeFiles(), jar.sha1());
 			}
 			int dash = key.lastIndexOf('-');
 			if (dash <= 0) return null;
 			key = key.substring(0, dash);
+		}
+		return null;
+	}
+
+	static String sha1Hex(byte[] bytes) {
+		try {
+			return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(bytes));
+		} catch (java.security.NoSuchAlgorithmException e) {
+			throw new IllegalStateException(e);
 		}
 	}
 
@@ -285,7 +304,7 @@ public class ThirdPartyNotices {
 			String g = p.getProperty("groupId"), a = p.getProperty("artifactId"), v = p.getProperty("version");
 			if (g != null && a != null && v != null) coords.add(new Coords(g, a, v));
 		}
-		return new JarInfo(file, coords, poms, lic, notice);
+		return new JarInfo(file, coords, poms, lic, notice, sha1Hex(bytes));
 	}
 
 	static String clean(byte[] bytes) {

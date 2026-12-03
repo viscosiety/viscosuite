@@ -381,4 +381,11 @@ class CiScriptsTest {
 		assertNotEquals(0, r.exit());
 		assertTrue(r.err().contains("third-party-notices: no viscolink/target/viscolink-*.war; build first"), r.err());
 	}
+
+	@Test
+	void theNoticesWrapperRefusesAnUnknownArgument(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+		Run r = sh(dir, Map.of(), "/bin/sh", REPO.resolve("scripts/third-party-notices.sh").toString(), "--chek");
+		assertEquals(2, r.exit());
+		assertTrue(r.err().contains("third-party-notices: unknown argument --chek"), r.err());
+	}
 }

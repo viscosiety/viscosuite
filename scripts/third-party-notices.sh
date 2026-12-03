@@ -4,7 +4,12 @@
 #   ./mvnw install -pl viscolink,packs/health,viscostore && ./mvnw package -pl viscorunner
 set -eu
 mode=""
-[ "${1:-}" = "--check" ] && mode="--check"
+case "${1:-}" in
+  "") ;;
+  --check) mode="--check" ;;
+  *) echo "third-party-notices: unknown argument $1" >&2; exit 2 ;;
+esac
+[ $# -le 1 ] || { echo "third-party-notices: unknown argument $2" >&2; exit 2; }
 
 one() { # one <glob> : prints the single match or fails
   set -- $1

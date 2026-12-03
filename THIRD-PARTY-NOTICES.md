@@ -246,7 +246,7 @@ See also `NOTICE`.
 | org.apache.xmlbeans:xmlbeans | 5.4.1 | Apache-2.0 |
 | org.aspectj:aspectjlib | 1.6.2 | EPL-1.0 |
 | org.aspectj:aspectjweaver | 1.9.27 | EPL-2.0 |
-| org.bouncycastle:bcpg-jdk18on | 1.86 | (MIT OR Apache-2.0) |
+| org.bouncycastle:bcpg-jdk18on | 1.86 | (MIT AND Apache-2.0) |
 | org.bouncycastle:bcpkix-jdk18on | 1.86 | MIT |
 | org.bouncycastle:bcprov-jdk18on | 1.86 | MIT |
 | org.bouncycastle:bcutil-jdk18on | 1.86 | MIT |
@@ -294,7 +294,7 @@ See also `NOTICE`.
 | org.graalvm.sdk:jniutils | 25.5.5.0.3 | UPL-1.0 |
 | org.graalvm.sdk:nativeimage | 25.5.5.0.3 | UPL-1.0 |
 | org.graalvm.sdk:word | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.shadowed:icu4j | 25.5.5.0.3 | ICU |
+| org.graalvm.shadowed:icu4j | 25.5.5.0.3 | Unicode-3.0 |
 | org.graalvm.shadowed:xz | 25.5.5.0.3 | UPL-1.0 |
 | org.graalvm.truffle:truffle-api | 25.5.5.0.3 | UPL-1.0 |
 | org.graalvm.truffle:truffle-compiler | 25.5.5.0.3 | UPL-1.0 |
@@ -571,7 +571,7 @@ See also `NOTICE`.
 | com.knuddels:jtokkit | 1.1.0 | MIT |
 | com.networknt:json-schema-validator | 2.0.0 | Apache-2.0 |
 | com.nimbusds:nimbus-jose-jwt | 10.0.2 | Apache-2.0 |
-| com.oracle.database.jdbc:ojdbc11 | 23.6.0.24.10 | LicenseRef-Oracle-FUTC |
+| com.oracle.database.jdbc:ojdbc11 | 23.6.0.24.10 | LicenseRef-Oracle-FDHUTC |
 | com.pivovarit:throwing-function | 1.5.1 | Apache-2.0 |
 | com.sanctionco.jmail:jmail | 1.6.3 | MIT |
 | com.squareup.okhttp3:okhttp-jvm | 5.3.2 | Apache-2.0 |
@@ -1825,23 +1825,6 @@ You should also get your employer (if you work as a programmer) or your school, 
 signature of Ty Coon, 1 April 1989 Ty Coon, President of Vice
 ```
 
-### ICU
-
-```text
-ICU License - ICU 1.8.1 and later
-
-COPYRIGHT AND PERMISSION NOTICE
-
-Copyright (c) 1995-2014 International Business Machines Corporation and others
-All rights reserved.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, provided that the above copyright notice(s) and this permission notice appear in all copies of the Software and that both the above copyright notice(s) and this permission notice appear in supporting documentation.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY RIGHTS. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-Except as contained in this notice, the name of a copyright holder shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Software without prior written authorization of the copyright holder.
-```
-
 ### ISC
 
 ```text
@@ -2917,107 +2900,51 @@ or in connection with the use or performance of this software.
  */
 ```
 
-### LicenseRef-Oracle-FUTC
+### LicenseRef-Oracle-FDHUTC
 
 ```text
-Oracle Free Use Terms and Conditions
+Your use of this Program is governed by the Oracle Free Distribution, Hosting, and Use Terms and Conditions set forth below, unless you have received this Program (alone or as part of another Oracle product) under an Oracle license agreement (including but not limited to the Oracle Master Agreement), in which case your use of this Program is governed solely by such license agreement with Oracle.
+
+Oracle Free Distribution, Hosting, and Use Terms and Conditions
 Definitions
-"Oracle" refers to Oracle America, Inc. "You" and "Your" refers to (a)
-a company or organization (each an "Entity") accessing the Programs,
-if use of the Programs will be on behalf of such Entity; or (b) an
-individual accessing the Programs, if use of the Programs will not be
-on behalf of an Entity. "Program(s)" refers to Oracle software
-provided by Oracle pursuant to the following terms and any updates,
-error corrections, and/or Program Documentation provided by
-Oracle. "Program Documentation" refers to Program user manuals and
-Program installation manuals, if any. If available, Program
-Documentation may be delivered with the Programs and/or may be
-accessed from www.oracle.com/documentation. "Separate Terms" refers to
-separate license terms that are specified in the Program
-Documentation, readmes or notice files and that apply to Separately
-Licensed Technology. "Separately Licensed Technology" refers to Oracle
-or third party technology that is licensed under Separate Terms and
-not under the terms of this license.
+"Oracle" refers to Oracle America, Inc. "You" and "Your" refers to (a) a company or organization (each an "Entity") accessing the Programs, if use of the Programs will be on behalf of such Entity; or (b) an individual accessing the Programs, if use of the Programs will not be on behalf of an Entity. "Program(s)" refers to Oracle software provided by Oracle pursuant to the following terms and any updates, error corrections, and/or Program Documentation provided by Oracle. "Program Documentation" refers to Program user manuals and Program installation manuals, if any. If available, Program Documentation may be delivered with the Programs and/or may be accessed from www.oracle.com/documentation. "Separate Terms" refers to separate license terms that are specified in the Program Documentation, readmes or notice files and that apply to Separately Licensed Technology. "Separately Licensed Technology" refers to Oracle or third party technology that is licensed under Separate Terms and not under the terms of this license.
+
 Separately Licensed Technology
-Oracle may provide certain notices to You in Program Documentation,
-readmes or notice files in connection with Oracle or third party
-technology provided as or with the Programs. If specified in the
-Program Documentation, readmes or notice files, such technology will
-be licensed to You under Separate Terms. Your rights to use Separately
-Licensed Technology under Separate Terms are not restricted in any way
-by the terms herein. For clarity, notwithstanding the existence of a
-notice, third party technology that is not Separately Licensed
-Technology shall be deemed part of the Programs licensed to You under
-the terms of this license.
+Oracle may provide certain notices to You in Program Documentation, readmes or notice files in connection with Oracle or third party technology provided as or with the Programs. If specified in the Program Documentation, readmes or notice files, such technology will be licensed to You under Separate Terms. Your rights to use Separately Licensed Technology under Separate Terms are not restricted in any way by the terms herein. For clarity, notwithstanding the existence of a notice, third party technology that is not Separately Licensed Technology shall be deemed part of the Programs licensed to You under the terms of this license.
+
 Source Code for Open Source Software
-For software that You receive from Oracle in binary form that is
-licensed under an open source license that gives You the right to
-receive the source code for that binary, You can obtain a copy of the
-applicable source code from https://oss.oracle.com/sources/ or
-http://www.oracle.com/goto/opensourcecode. If the source code for such
-software was not provided to You with the binary, You can also receive
-a copy of the source code on physical media by submitting a written
-request pursuant to the instructions in the "Written Offer for Source
-Code" section of the latter website.
+For software that You receive from Oracle in binary form that is licensed under an open source license that gives You the right to receive the source code for that binary, You can obtain a copy of the applicable source code from https://oss.oracle.com/sources/ or http://www.oracle.com/goto/opensourcecode. If the source code for such software was not provided to You with the binary, You can also receive a copy of the source code on physical media by submitting a written request pursuant to the instructions in the "Written Offer for Source Code" section of the latter website.
+
 -------------------------------------------------------------------------------
-The following license terms apply to those Programs that are not
-provided to You under Separate Terms.
+The following license terms apply to those Programs that are not provided to You under Separate Terms.
 License Rights and Restrictions
-Oracle grants to You, as a recipient of this Program, a nonexclusive,
-nontransferable, limited license to, subject to the conditions stated
-herein, (a) internally use the unmodified Programs for the purposes of
-developing, testing, prototyping and demonstrating your applications,
-and running the Programs for your own internal business operations;
-and (b) redistribute unmodified Programs and Programs Documentation,
-under the terms of this License, provided that You do not charge Your
-end users any additional fees for the use of the Programs. You may
-make copies of the Programs to the extent reasonably necessary for
-exercising the license rights granted herein and for backup
-purposes. You are granted the right to use the Programs to provide
-third party training in the use of the Programs and associated
-Separately Licensed Technology only if there is express authorization
-of such use by Oracle on the Program's download page or in the Program
-Documentation.
+Oracle grants to You, as a recipient of this Program, a nonexclusive, nontransferable, limited license to, subject to the conditions stated herein, use the unmodified Programs, including, without limitation, for the purposes of:
+•	developing, testing, prototyping and demonstrating applications; 
+•	running the unmodified Programs for training, personal use, your business operations, and the business operations of third parties;
+•	making the unmodified Programs available for use by third parties in your hosted environment and in cloud services; 
+•	redistributing unmodified Programs and Programs Documentation under the terms of this License; and
+•	copying the unmodified Programs and Program Documentation to the extent reasonably necessary to exercise the license rights granted herein and for backup purposes.
+For the purposes of this license, compiling, interpreting or configuring an otherwise unmodified Program as necessary to run the Program shall not be considered modification.
+
 Your license is contingent on Your compliance with the following conditions:
- - You include a copy of this license with any distribution by You
-of the Programs;
- - You do not remove markings or notices of either Oracle's or a
-licensor's proprietary rights from the Programs or Program
-Documentation;
- - You comply with all U.S. and applicable export control and
-economic sanctions laws and regulations that govern Your use of
-the Programs (including technical data);
- - You do not cause or permit reverse engineering, disassembly or
-decompilation of the Programs (except as allowed by law) by You
-nor allow an associated party to do so.
-For clarity, any source code that may be included in the distribution
-with the Programs is provided solely for reference purposes and may
-not be modified, unless such source code is under Separate Terms
-permitting modification.
+- You include a copy of this license with any distribution by You of the Programs;
+- You do not charge your customers, end users, distributees or other third parties any additional fees for the distribution or use of the Programs; however, for clarity, if you comply with the foregoing condition, distribution or use of the Program as part of your for-fee product or service that adds substantial additional value is permitted; 
+- You do not remove markings or notices of either Oracle's or a licensor's proprietary rights from the Programs or Program Documentation;
+- You comply with all U.S. and applicable export control and economic sanctions laws and regulations that govern Your use of the Programs (including technical data); and
+- You do not cause or permit reverse engineering, disassembly or decompilation of the Programs (except as allowed by law) by You nor allow an associated party to do so.
+Any source code that may be included in the distribution with the Programs may not be modified, unless such source code is under Separate Terms permitting modification.
 Ownership
-Oracle or its licensors retain all ownership and intellectual property
-rights to the Programs.
+Oracle or its licensors retain all ownership and intellectual property rights to the Programs.
+
 Information Collection
-The Programs' installation and/or auto-update processes, if any, may
-transmit a limited amount of data to Oracle or its service provider
-about those processes to help Oracle understand and optimize
-them. Oracle does not associate the data with personally identifiable
-information. Refer to Oracle's Privacy Policy at
-www.oracle.com/privacy.
+The Programs' installation and/or auto-update processes, if any, may transmit a limited amount of data to Oracle or its service provider about those processes to help Oracle understand and optimize them. Oracle does not associate the data with personally identifiable information. Refer to Oracle's Privacy Policy at www.oracle.com/privacy.
+
 Disclaimer of Warranties; Limitation of Liability
-THE PROGRAMS ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. ORACLE
-FURTHER DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING
-WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE, OR NONINFRINGEMENT.
-IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW WILL ORACLE BE LIABLE TO
-YOU FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR
-CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE
-PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
-RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A
-FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS), EVEN IF
-SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
-DAMAGES.
-Last updated: 9 June 2021
+THE PROGRAMS ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. ORACLE FURTHER DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NONINFRINGEMENT.
+IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW WILL ORACLE BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+Version 1.0 
+Last updated:  28 June 2022
 ```
 
 ### LicenseRef-Public-Domain

@@ -186,11 +186,57 @@ class ThirdPartyNoticesTest {
 		Path pomDir = Files.createDirectories(dir.resolve("m2/org/eps/eps-core/4.2"));
 		Files.writeString(pomDir.resolve("eps-core-4.2.pom"), pom("org.eps", "eps-core", "4.2", "MIT License", null));
 		Path libs = Files.createDirectories(dir.resolve("lib"));
-		Files.write(libs.resolve("eps-core-4.2.jar"), zip(Map.of("x/Y.class", s("x"))));
+		byte[] bytes = zip(Map.of("x/Y.class", s("x")));
+		Files.write(libs.resolve("eps-core-4.2.jar"), bytes);
+		Files.write(pomDir.resolve("eps-core-4.2.jar"), bytes);
 		Path out = dir.resolve("out.md");
 		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
 		assertEquals(0, r.exit(), r.err());
 		assertTrue(Files.readString(out).contains("| org.eps:eps-core | 4.2 | MIT |"));
+	}
+
+	@Test
+	void confirmsAClassifierJarAgainstTheRepositoryJarOfTheSameName(@TempDir Path dir) throws Exception {
+		Path pomDir = Files.createDirectories(dir.resolve("m2/org/eps/eps-core/4.2"));
+		Files.writeString(pomDir.resolve("eps-core-4.2.pom"), pom("org.eps", "eps-core", "4.2", "MIT License", null));
+		byte[] bytes = zip(Map.of("x/Y.class", s("classified")));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("eps-core-4.2-jdk8.jar"), bytes);
+		Files.write(pomDir.resolve("eps-core-4.2-jdk8.jar"), bytes);
+		Path out = dir.resolve("out.md");
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(Files.readString(out).contains("| org.eps:eps-core | 4.2 | MIT |"));
+	}
+
+	@Test
+	void doesNotStripTwoSegmentsToFindAPom(@TempDir Path dir) throws Exception {
+		Path pomDir = Files.createDirectories(dir.resolve("m2/org/eps/eps-core/4.2"));
+		Files.writeString(pomDir.resolve("eps-core-4.2.pom"), pom("org.eps", "eps-core", "4.2", "MIT License", null));
+		byte[] bytes = zip(Map.of("x/Y.class", s("two")));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("eps-core-4.2-a-b.jar"), bytes);
+		Files.write(pomDir.resolve("eps-core-4.2-a-b.jar"), bytes);
+		Path out = dir.resolve("out.md");
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("eps-core-4.2-a-b.jar: no Maven metadata"), r.err());
+	}
+
+	@Test
+	void failsWhenTheJarDiffersFromTheRepositoryJarOrIsMissingThere(@TempDir Path dir) throws Exception {
+		Path pomDir = Files.createDirectories(dir.resolve("m2/org/eps/eps-core/4.2"));
+		Files.writeString(pomDir.resolve("eps-core-4.2.pom"), pom("org.eps", "eps-core", "4.2", "MIT License", null));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("eps-core-4.2.jar"), zip(Map.of("x/Y.class", s("shipped"))));
+		Path out = dir.resolve("out.md");
+		Run missing = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(1, missing.exit());
+		assertTrue(missing.err().contains("eps-core-4.2.jar: the Maven repository has no eps-core-4.2.jar"), missing.err());
+		Files.write(pomDir.resolve("eps-core-4.2.jar"), zip(Map.of("x/Y.class", s("other"))));
+		Run bad = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(1, bad.exit());
+		assertTrue(bad.err().contains("eps-core-4.2.jar: differs from eps-core-4.2.jar in the Maven repository (SHA-1)"), bad.err());
 	}
 
 	@Test
