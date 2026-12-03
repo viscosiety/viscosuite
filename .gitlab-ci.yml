@@ -8,7 +8,8 @@
 #   docker            viscobase, viscorunner (fat), viscolink (fat), viscostore — per architecture, each smoke-tested before its push
 #   manifest          multi-arch manifests; viscolink:<v>-core is viscobase under another name
 #   release           the release BOM viscosuite-release:<v> (and the anonymous-pull proof)
-#   downstream        trigger viscoForge (UPSTREAM_RELEASE + UPSTREAM_TAG); the GitHub release on a tag
+#   downstream        trigger viscoForge on a push to main (UPSTREAM_RELEASE + UPSTREAM_TAG); the GitHub
+#                     release on a tag
 #   cleanup           per-arch image tags; old main-commit packages
 #
 # Version (scripts/ci/version.sh): a tag vA.B.C publishes A.B.C (it must equal the poms' A.B.C-SNAPSHOT
@@ -370,6 +371,10 @@ release:bom:
 # Stage: downstream — trigger viscoForge once the release exists. UPSTREAM_RELEASE is the version
 # (viscoForge resolves the Suite BOM from it, from M2 on); UPSTREAM_TAG stays for the Forge pipeline as
 # it is today (it builds FROM viscorunner:<sha> until M2). VERSION comes from package's dotenv report.
+# Only a push to main triggers, never a tag: the trigger builds viscoForge's main, which follows this
+# project's main. A hotfix tag on a release branch is on another Frank!Framework version than viscoForge's
+# main, so that build always fails its pin test; the matching viscoForge release is prepared by hand. A
+# release branch cut from main inherits this rule and never triggers.
 # ---------------------------------------------------------------------------
 trigger:viscoforge:
   stage: downstream
@@ -387,7 +392,8 @@ trigger:viscoforge:
   trigger:
     project: commercial/viscoforge
     branch: main
-  <<: *on-main-or-release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 # ---------------------------------------------------------------------------
 # Stage: cleanup — per-arch intermediates; old main-commit packages (releases are kept forever).
