@@ -82,7 +82,10 @@ spring:
         name: FHIR MCP Server
         version: 1.0.0
         instructions: "This server provides access to a FHIR RESTful API. You can use it to query FHIR resources, perform operations, and retrieve data in a structured format."
-        enabled: true
+        # Off by default: the MCP server exposes the FHIR API as tools and nothing in ViscoSuite uses it.
+        # Switch it on per deployment with SPRING_AI_MCP_SERVER_ENABLED=true (or
+        # -Dspring.ai.mcp.server.enabled=true); it then sits behind the store's HTTP Basic login.
+        enabled: false
         streamable-http:
           mcp-endpoint: /mcp/messages
 
