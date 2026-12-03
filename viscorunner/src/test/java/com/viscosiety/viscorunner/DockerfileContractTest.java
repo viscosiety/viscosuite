@@ -100,6 +100,13 @@ class DockerfileContractTest {
     }
 
     @Test
+    void viscobaseCarriesLicenceNoticeAndThirdPartyList() throws IOException {
+        List<String> base = stage(dockerfileInstructions(), "FROM tomcat:11.0.29-jre25-temurin-noble AS viscobase", "FROM viscobase AS fat");
+        assertTrue(hasLine(base, "COPY --chown=tomcat target/legal/ /opt/frank/"),
+            "LICENSE, NOTICE and THIRD-PARTY-NOTICES.md reach /opt/frank in viscobase (and so in every fat image)");
+    }
+
+    @Test
     void viscobaseHoldsNoComponent() throws IOException {
         List<String> base = stage(dockerfileInstructions(), "FROM tomcat:11.0.29-jre25-temurin-noble AS viscobase", "FROM viscobase AS fat");
         for (String forbidden : List.of("target/packs/", "target/store/", "fhir-store.war", "webapp-overlay/viscolink/WEB-INF", "components.list")) {
