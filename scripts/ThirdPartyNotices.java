@@ -43,12 +43,12 @@ import javax.xml.parsers.DocumentBuilderFactory;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
 
 public class ThirdPartyNotices {
 
 	static final Set<String> OWN_GROUPS = Set.of("com.visco", "com.viscosiety");
-	static final String STALE = "THIRD-PARTY-NOTICES.md is out of date; run sh scripts/third-party-notices.sh after a build and commit the result.";
+	static final String STALE = "THIRD-PARTY-NOTICES.md is out of date; run sh scripts/third-party-notices.sh after a build and commit the result,"
+		+ " or download the job artifact viscorunner/target/THIRD-PARTY-NOTICES.md.";
 
 	record Coords(String group, String artifact, String version) {
 		String ga() { return group + ":" + artifact; }
@@ -76,7 +76,7 @@ public class ThirdPartyNotices {
 	}
 
 	public static void main(String[] args) throws Exception {
-		Path repo = null, legal = null, out = null;
+		Path repo = null, legal = null, out = null, regenerated = null;
 		boolean check = false;
 		Map<String, Path> inputs = new LinkedHashMap<>();
 		for (int i = 0; i < args.length; i++) {
@@ -85,6 +85,7 @@ public class ThirdPartyNotices {
 				case "--legal" -> legal = Path.of(args[++i]);
 				case "--out" -> out = Path.of(args[++i]);
 				case "--check" -> check = true;
+				case "--regenerated" -> regenerated = Path.of(args[++i]);
 				default -> {
 					int eq = args[i].indexOf('=');
 					if (eq <= 0) { System.err.println("third-party: bad argument " + args[i]); System.exit(2); }
@@ -93,7 +94,7 @@ public class ThirdPartyNotices {
 			}
 		}
 		if (repo == null || legal == null || out == null || inputs.isEmpty()) {
-			System.err.println("usage: ThirdPartyNotices --repo <m2> --legal <dir> --out <file> [--check] <component>=<path> ...");
+			System.err.println("usage: ThirdPartyNotices --repo <m2> --legal <dir> --out <file> [--check [--regenerated <file>]] <component>=<path> ...");
 			System.exit(2);
 		}
 		ThirdPartyNotices gen = new ThirdPartyNotices(repo, legal);
@@ -105,36 +106,100 @@ public class ThirdPartyNotices {
 		}
 		if (check) {
 			String current = Files.exists(out) ? Files.readString(out) : "";
-			if (!current.equals(md)) { System.err.println(STALE); System.exit(1); }
+			if (!current.equals(md)) {
+				System.err.println(STALE);
+				if (regenerated != null) {
+					if (regenerated.toAbsolutePath().getParent() != null) Files.createDirectories(regenerated.toAbsolutePath().getParent());
+					Files.writeString(regenerated, md);
+					List<String> before = tableRows(current), after = tableRows(md);
+					List<String> added = after.stream().filter(r -> !before.contains(r)).toList();
+					List<String> removed = before.stream().filter(r -> !after.contains(r)).toList();
+					System.err.println("third-party: " + added.size() + " table rows added, " + removed.size() + " removed; the regenerated file is " + regenerated);
+					added.stream().limit(40).forEach(r -> System.err.println("third-party: + " + r));
+					removed.stream().limit(40).forEach(r -> System.err.println("third-party: - " + r));
+				}
+				System.exit(1);
+			}
 			return;
 		}
 		Files.writeString(out, md);
 		System.out.println("third-party: wrote " + out);
 	}
 
+	/** The library rows of a rendered file, each prefixed with its component heading ("Runtime | a:b | 1 | MIT |"). */
+	static List<String> tableRows(String md) {
+		List<String> rows = new ArrayList<>();
+		String component = "";
+		for (String line : md.split("\n")) {
+			if (line.startsWith("## ")) component = line.substring(3);
+			else if (line.startsWith("| ") && !line.startsWith("| Library |")) rows.add(component + " " + line);
+		}
+		return rows;
+	}
+
+	/**
+	 * The coordinate a jar's file name ("artifactId-version[-classifier].jar") says it is, among the coordinates
+	 * its META-INF/maven describes; null when every one of them describes a library the jar only BUNDLES
+	 * (graphql-java carries guava's and antlr's, never its own).
+	 */
+	static Coords ownOf(String file, List<Coords> coords) {
+		String stem = file.endsWith(".jar") ? file.substring(0, file.length() - 4) : file;
+		for (Coords c : coords) if (stem.equals(c.artifact() + "-" + c.version())) return c;
+		for (Coords c : coords) if (stem.startsWith(c.artifact() + "-" + c.version() + "-")) return c;
+		for (Coords c : coords) {
+			// a snapshot jar is named with its timestamp: a-1.0-20261105.111401-3.jar for version 1.0-SNAPSHOT
+			if (!c.version().endsWith("-SNAPSHOT")) continue;
+			String base = c.artifact() + "-" + c.version().substring(0, c.version().length() - "SNAPSHOT".length());
+			if (stem.startsWith(base) && stem.substring(base.length()).matches("\\d{8}\\.\\d{6}(-\\d+)?(-.+)?")) return c;
+		}
+		return null;
+	}
+
 	void component(String name, Path path) throws IOException {
 		TreeMap<String, Row> rows = components.computeIfAbsent(name, k -> new TreeMap<>());
 		for (JarInfo jar : jarsOf(path)) {
-			if (jar.coords().isEmpty() && overrides.getProperty("file:" + jar.file()) == null) {
+			Coords own = ownOf(jar.file(), jar.coords());
+			Map<String, String> poms = new TreeMap<>(jar.poms());
+			String fileId = overrides.getProperty("file:" + jar.file());
+			if (own == null && fileId == null) {
+				// no pom.properties describes this jar itself: look the jar up in the repository by its name
 				JarInfo found = fromRepository(jar);
-				if (found != null) jar = found;
+				if (found != null) {
+					own = found.coords().getFirst();
+					poms.put(own.ga(), found.poms().get(own.ga()));
+				}
 			}
-			List<Coords> third = jar.coords().stream().filter(c -> !OWN_GROUPS.contains(c.group())).toList();
-			if (jar.coords().isEmpty()) {
-				String id = overrides.getProperty("file:" + jar.file());
-				if (id == null) { problems.add(jar.file() + ": no Maven metadata; add file\\:" + jar.file() + "=<SPDX> to legal/third-party-overrides.properties"); continue; }
-				rows.put(jar.file(), new Row(jar.file(), "", id));
-				noteIds(id);
-				keepTexts(jar, jar.file());
-				continue;
+			final Coords self = own;
+			List<Coords> bundled = jar.coords().stream().filter(c -> !c.equals(self) && !OWN_GROUPS.contains(c.group())).toList();
+			boolean thirdParty = false;
+			if (own == null && fileId == null) {
+				problems.add(jar.coords().isEmpty()
+						? jar.file() + ": no Maven metadata; add file\\:" + jar.file() + "=<SPDX> to legal/third-party-overrides.properties"
+						: jar.file() + ": its Maven metadata describes only libraries it bundles (" + jar.coords().stream().map(c -> c.ga() + ":" + c.version()).toList()
+							+ ") and the Maven repository has no jar of that name; add file\\:" + jar.file() + "=<SPDX> to legal/third-party-overrides.properties");
+			} else if (own == null) {
+				rows.put(jar.file(), new Row(jar.file(), "", fileId));
+				noteIds(fileId);
+				thirdParty = true;
+			} else if (!OWN_GROUPS.contains(own.group())) {
+				String id = licenceOf(own, poms, jar.file(), true);
+				if (id != null) {
+					rows.put(own.ga() + ":" + own.version(), new Row(own.ga(), own.version(), id));
+					noteIds(id);
+				}
+				thirdParty = true;
 			}
-			for (Coords c : third) {
-				String id = licenceOf(c, jar.poms());
+			// a library bundled in a third-party jar gets its licence from the pom embedded there (or an override)
+			// only: Maven never resolved it, so its parent poms need not be in the repository. One bundled in a jar
+			// we built ourselves (the shaded shared library) was resolved by our own build, parents included.
+			boolean builtHere = own != null && OWN_GROUPS.contains(own.group());
+			for (Coords c : bundled) {
+				String id = licenceOf(c, poms, jar.file(), builtHere);
 				if (id == null) continue;
 				rows.put(c.ga() + ":" + c.version(), new Row(c.ga(), c.version(), id));
 				noteIds(id);
 			}
-			if (!third.isEmpty()) keepTexts(jar, third.getFirst().ga());
+			if (thirdParty || !bundled.isEmpty()) keepTexts(jar, own != null ? own.ga() : jar.file());
 		}
 	}
 
@@ -207,17 +272,25 @@ public class ThirdPartyNotices {
 		}
 	}
 
-	String licenceOf(Coords c, Map<String, String> poms) {
+	/**
+	 * The SPDX expression for one library: its override, else the licences of its pom. A jar's OWN coordinate
+	 * (walkParents) may inherit them from parent poms in the Maven repository, because Maven resolved it; a
+	 * bundled one is read from the pom embedded in the jar alone.
+	 */
+	String licenceOf(Coords c, Map<String, String> poms, String jarFile, boolean walkParents) {
 		String override = overrides.getProperty(c.ga());
 		if (override != null) return override;
 		String pomXml = poms.get(c.ga());
+		if (pomXml == null && !walkParents) {
+			problems.add(c.ga() + ":" + c.version() + ": bundled in " + jarFile + " without its pom; override " + c.ga() + " in legal/third-party-overrides.properties");
+			return null;
+		}
 		for (int depth = 0; pomXml != null && depth < 10; depth++) {
 			Document doc = parse(pomXml, c);
 			if (doc == null) return null;
+			Element project = doc.getDocumentElement();
 			List<String> ids = new ArrayList<>();
-			NodeList licences = doc.getElementsByTagName("license");
-			for (int i = 0; i < licences.getLength(); i++) {
-				Element l = (Element) licences.item(i);
+			for (Element l : children(child(project, "licenses"), "license")) {
 				String name = text(l, "name"), url = text(l, "url");
 				String id = name == null ? null : names.getProperty(name.strip().toLowerCase(Locale.ROOT));
 				if (id == null && url != null) id = names.getProperty(url.strip().toLowerCase(Locale.ROOT));
@@ -225,15 +298,38 @@ public class ThirdPartyNotices {
 				if (!ids.contains(id)) ids.add(id);
 			}
 			if (!ids.isEmpty()) return ids.size() == 1 ? ids.getFirst() : "(" + String.join(" OR ", ids) + ")";
-			Element parent = (Element) doc.getElementsByTagName("parent").item(0);
+			Element parent = child(project, "parent");
 			if (parent == null) break;
+			if (!walkParents) {
+				problems.add(c.ga() + ":" + c.version() + ": bundled in " + jarFile + "; its embedded pom names no licence (parent poms are not read for a bundled library); override " + c.ga() + " in legal/third-party-overrides.properties");
+				return null;
+			}
 			String pg = text(parent, "groupId"), pa = text(parent, "artifactId"), pv = text(parent, "version");
-			Path p = repo.resolve(pg.replace('.', '/')).resolve(pa).resolve(pv).resolve(pa + "-" + pv + ".pom");
+			if (pg == null || pa == null || pv == null) break;
+			Path p = repo.resolve(pg.strip().replace('.', '/')).resolve(pa.strip()).resolve(pv.strip()).resolve(pa.strip() + "-" + pv.strip() + ".pom");
 			try { pomXml = Files.exists(p) ? Files.readString(p) : null; } catch (IOException e) { pomXml = null; }
 			if (pomXml == null) { problems.add(c.ga() + ":" + c.version() + ": parent pom " + pg + ":" + pa + ":" + pv + " not in the Maven repository"); return null; }
 		}
 		problems.add(c.ga() + ":" + c.version() + ": no licence in its pom; override " + c.ga() + " in legal/third-party-overrides.properties");
 		return null;
+	}
+
+	/** The first direct child element of parent named tag (a namespace prefix ignored); null when parent is null or has none. */
+	static Element child(Element parent, String tag) {
+		List<Element> l = children(parent, tag);
+		return l.isEmpty() ? null : l.getFirst();
+	}
+
+	static List<Element> children(Element parent, String tag) {
+		List<Element> out = new ArrayList<>();
+		if (parent == null) return out;
+		for (org.w3c.dom.Node n = parent.getFirstChild(); n != null; n = n.getNextSibling()) {
+			if (n instanceof Element e) {
+				String nodeName = e.getNodeName();
+				if (nodeName.substring(nodeName.indexOf(':') + 1).equals(tag)) out.add(e);
+			}
+		}
+		return out;
 	}
 
 	Document parse(String xml, Coords c) {
@@ -251,11 +347,8 @@ public class ThirdPartyNotices {
 	}
 
 	static String text(Element parent, String tag) {
-		NodeList l = parent.getElementsByTagName(tag);
-		for (int i = 0; i < l.getLength(); i++) {
-			if (l.item(i).getParentNode() == parent) return l.item(i).getTextContent();
-		}
-		return null;
+		Element e = child(parent, tag);
+		return e == null ? null : e.getTextContent();
 	}
 
 	List<JarInfo> jarsOf(Path path) throws IOException {
@@ -292,10 +385,12 @@ public class ThirdPartyNotices {
 				} else if (n.startsWith("META-INF/maven/") && n.endsWith("/pom.xml")) {
 					String[] parts = n.split("/");
 					poms.put(parts[2] + ":" + parts[3], new String(z.readAllBytes(), StandardCharsets.UTF_8));
-				} else if (n.matches("(?i)META-INF/(LICEN[CS]E|COPYING)[^/]*")) {
-					lic.put(n, clean(z.readAllBytes()));
-				} else if (n.matches("(?i)META-INF/NOTICE[^/]*")) {
-					notice.put(n, clean(z.readAllBytes()));
+				} else if (!e.isDirectory() && LICENCE_OR_NOTICE.matcher(n).find() && !n.matches("(?i).*\\.(class|java)$")) {
+					// anywhere in the jar: META-INF/, the root (spring-data notice.txt), nested licence folders
+					byte[] text = z.readAllBytes();
+					if (isBinary(text)) continue;
+					String last = n.substring(n.lastIndexOf('/') + 1);
+					(last.toUpperCase(Locale.ROOT).startsWith("NOTICE") ? notice : lic).put(n, clean(text));
 				}
 			}
 		}
@@ -305,6 +400,14 @@ public class ThirdPartyNotices {
 			if (g != null && a != null && v != null) coords.add(new Coords(g, a, v));
 		}
 		return new JarInfo(file, coords, poms, lic, notice, sha1Hex(bytes));
+	}
+
+	static final java.util.regex.Pattern LICENCE_OR_NOTICE = java.util.regex.Pattern.compile("(?i)(^|/)(LICEN[CS]E|NOTICE|COPYING)[^/]*$");
+
+	/** A NUL byte: a class file or another binary that only happens to be named License* (ehcache's *.class_terracotta). */
+	static boolean isBinary(byte[] bytes) {
+		for (byte b : bytes) if (b == 0) return true;
+		return false;
 	}
 
 	static String clean(byte[] bytes) {
@@ -319,7 +422,8 @@ public class ThirdPartyNotices {
 			.append("the licence texts, and the licence and NOTICE files the libraries carry. The base image's own\n")
 			.append("contents (Ubuntu packages, the Temurin JRE, Apache Tomcat) keep their notices inside the image:\n")
 			.append("`/usr/share/doc/*/copyright`, and Tomcat's `LICENSE` and `NOTICE` in `/usr/local/tomcat`.\n")
-			.append("See also `NOTICE`.\n");
+			.append("Where a library's pom lists several licences, they are shown joined with OR (a choice); overrides with AND\n")
+			.append("mark parts under different licences. See also `NOTICE`.\n");
 		for (var c : components.entrySet()) {
 			md.append("\n## ").append(c.getKey()).append("\n\n| Library | Version | Licence |\n|---|---|---|\n");
 			for (Row r : c.getValue().values()) md.append("| ").append(r.name()).append(" |").append(r.version().isEmpty() ? "" : " " + r.version()).append(" | ").append(r.licence()).append(" |\n");

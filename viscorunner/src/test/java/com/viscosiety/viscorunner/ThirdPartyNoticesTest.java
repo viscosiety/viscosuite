@@ -251,4 +251,128 @@ class ThirdPartyNoticesTest {
 		assertTrue(md.contains("| org.zeta:zeta | 1.0 | MIT |"), md);
 		assertTrue(md.contains("| org.zeta:zeta | 2.0 | MIT |"), md);
 	}
+
+	/** A jar that carries only another library's META-INF/maven (graphql-java bundles guava's). */
+	static byte[] bundlingJar(Map<String, String> extra) throws IOException {
+		Map<String, byte[]> m = new LinkedHashMap<>();
+		m.put("META-INF/maven/org.inner/inner/pom.properties", s("groupId=org.inner\nartifactId=inner\nversion=9\n"));
+		m.put("META-INF/maven/org.inner/inner/pom.xml", s(pom("org.inner", "inner", "9", "MIT License", null)));
+		m.put("x/Y.class", s("outer"));
+		for (var e : extra.entrySet()) m.put(e.getKey(), s(e.getValue()));
+		return zip(m);
+	}
+
+	@Test
+	void listsTheJarItselfWhenItsMavenMetadataOnlyDescribesABundledLibrary(@TempDir Path dir) throws Exception {
+		Path pomDir = Files.createDirectories(dir.resolve("m2/org/outer/outer/1.0"));
+		Files.writeString(pomDir.resolve("outer-1.0.pom"), pom("org.outer", "outer", "1.0", "The Apache Software License, Version 2.0", null));
+		byte[] bytes = bundlingJar(Map.of("NOTICE", "Outer notice"));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("outer-1.0.jar"), bytes);
+		Files.write(pomDir.resolve("outer-1.0.jar"), bytes);
+		Path out = dir.resolve("out.md");
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, r.exit(), r.err());
+		String md = Files.readString(out);
+		assertTrue(md.contains("| org.outer:outer | 1.0 | Apache-2.0 |"), md);
+		assertTrue(md.contains("| org.inner:inner | 9 | MIT |"), md);
+		assertTrue(md.contains("### org.outer:outer\n\n```text\nOuter notice"), "texts are labelled with the jar's own library: " + md);
+	}
+
+	@Test
+	void namesAJarWhoseMetadataOnlyDescribesABundledLibraryAndThatIsNotInTheRepository(@TempDir Path dir) throws Exception {
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("outer-1.0.jar"), bundlingJar(Map.of()));
+		Path out = dir.resolve("out.md");
+		Run bad = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(1, bad.exit());
+		assertTrue(bad.err().contains("outer-1.0.jar: its Maven metadata describes only libraries it bundles ([org.inner:inner:9])"), bad.err());
+		Run ok = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "file\\:outer-1.0.jar=Apache-2.0\n").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, ok.exit(), ok.err());
+		String md = Files.readString(out);
+		assertTrue(md.contains("| outer-1.0.jar | | Apache-2.0 |"), md);
+		assertTrue(md.contains("| org.inner:inner | 9 | MIT |"), md);
+	}
+
+	@Test
+	void neverReadsParentPomsForABundledLibraryButDoesForTheJarItself(@TempDir Path dir) throws Exception {
+		Path parentDir = Files.createDirectories(dir.resolve("m2/org/inner/inner-parent/1"));
+		Files.writeString(parentDir.resolve("inner-parent-1.pom"), pom("org.inner", "inner-parent", "1", "MIT License", null));
+		String parent = "<groupId>org.inner</groupId><artifactId>inner-parent</artifactId><version>1</version>";
+		Map<String, byte[]> m = new LinkedHashMap<>();
+		m.put("META-INF/maven/org.host/host/pom.properties", s("groupId=org.host\nartifactId=host\nversion=2\n"));
+		m.put("META-INF/maven/org.host/host/pom.xml", s(pom("org.host", "host", "2", null, parent)));
+		m.put("META-INF/maven/org.inner/inner/pom.properties", s("groupId=org.inner\nartifactId=inner\nversion=9\n"));
+		m.put("META-INF/maven/org.inner/inner/pom.xml", s(pom("org.inner", "inner", "9", null, parent)));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("host-2.jar"), zip(m));
+		Path out = dir.resolve("out.md");
+		Run bad = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(1, bad.exit());
+		assertTrue(bad.err().contains("org.inner:inner:9: bundled in host-2.jar; its embedded pom names no licence"), bad.err());
+		assertFalse(bad.err().contains("org.host:host"), "the jar's own coordinate inherits from its parent: " + bad.err());
+		Run ok = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "org.inner\\:inner=MIT\n").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, ok.exit(), ok.err());
+		assertTrue(Files.readString(out).contains("| org.host:host | 2 | MIT |"));
+	}
+
+	@Test
+	void keepsLicenceAndNoticeFilesFromAnywhereInTheJarButNotBinaries(@TempDir Path dir) throws Exception {
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Map<String, String> extra = new LinkedHashMap<>();
+		extra.put("notice.txt", "Root notice text");
+		extra.put("licenses/LICENSE-Other.txt", "Nested licence text");
+		extra.put("META-INF/licenses/org.x/y-1/META-INF/LICENSE", "Deep licence text");
+		extra.put("org/x/License.class", "class licence");
+		Files.write(libs.resolve("kappa-1.jar"), jar("org.kappa", "kappa", "1", "MIT License", extra));
+		Map<String, byte[]> bin = new LinkedHashMap<>();
+		bin.put("META-INF/maven/org.lam/lam/pom.properties", s("groupId=org.lam\nartifactId=lam\nversion=1\n"));
+		bin.put("META-INF/maven/org.lam/lam/pom.xml", s(pom("org.lam", "lam", "1", "MIT License", null)));
+		bin.put("x/LicenseService.class_other", new byte[] {'a', 0, 'b'});
+		Files.write(libs.resolve("lam-1.jar"), zip(bin));
+		Path out = dir.resolve("out.md");
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, r.exit(), r.err());
+		String md = Files.readString(out);
+		String notices = md.substring(md.indexOf("## NOTICE files shipped in the libraries"));
+		String licences = md.substring(md.indexOf("## Licence files shipped in the libraries"), md.indexOf("## NOTICE files shipped in the libraries"));
+		assertTrue(notices.contains("Root notice text"), md);
+		assertTrue(licences.contains("Nested licence text"), md);
+		assertTrue(licences.contains("Deep licence text"), md);
+		assertFalse(md.contains("class licence"), md);
+		assertFalse(md.contains("\u0000"), md);
+		assertFalse(md.contains("### org.lam:lam"), md);
+	}
+
+	@Test
+	void readsOnlyTheProjectsOwnLicencesNotOnesInPluginConfiguration(@TempDir Path dir) throws Exception {
+		Map<String, byte[]> m = new LinkedHashMap<>();
+		m.put("META-INF/maven/org.mu/mu/pom.properties", s("groupId=org.mu\nartifactId=mu\nversion=1\n"));
+		m.put("META-INF/maven/org.mu/mu/pom.xml", s("<project><groupId>org.mu</groupId><artifactId>mu</artifactId><version>1</version>"
+				+ "<build><plugins><plugin><configuration><licenses><license><name>MIT License</name></license></licenses>"
+				+ "<parent>nonsense</parent></configuration></plugin></plugins></build></project>"));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("mu-1.jar"), zip(m));
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", dir.resolve("o.md").toString(), "c=" + libs);
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("org.mu:mu:1: no licence in its pom"), r.err());
+	}
+
+	@Test
+	void checkModeWritesTheRegeneratedFileAndCountsTheRows(@TempDir Path dir) throws Exception {
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("f-1.jar"), jar("org.f", "f", "1", "MIT License", Map.of()));
+		Path legal = legal(dir, "");
+		Path out = dir.resolve("o.md");
+		assertEquals(0, run(dir, "--repo", dir.toString(), "--legal", legal.toString(), "--out", out.toString(), "c=" + libs).exit());
+		String good = Files.readString(out);
+		Files.writeString(out, good.replace("| org.f:f | 1 | MIT |", "| org.old:old | 0 | MIT |\n| org.gone:gone | 0 | MIT |"));
+		Path regenerated = dir.resolve("target/sub/regen.md");
+		Run r = run(dir, "--repo", dir.toString(), "--legal", legal.toString(), "--out", out.toString(), "--check", "--regenerated", regenerated.toString(), "c=" + libs);
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("or download the job artifact viscorunner/target/THIRD-PARTY-NOTICES.md"), r.err());
+		assertTrue(r.err().contains("1 table rows added, 2 removed"), r.err());
+		assertTrue(r.err().contains("+ c | org.f:f | 1 | MIT |"), r.err());
+		assertEquals(good, Files.readString(regenerated));
+	}
 }
