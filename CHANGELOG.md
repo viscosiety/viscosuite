@@ -7,6 +7,11 @@ major version).
 
 ## [Unreleased]
 
+### In short
+- ViscoStore no longer starts its MCP server (the FHIR API as tools for AI clients) by default. Nothing in
+  ViscoSuite uses it, and the library behind it has a known weakness (CVE-2026-35568). The endpoint was
+  always behind the store's login. To keep using it, start the runner with `SPRING_AI_MCP_SERVER_ENABLED=true`.
+
 ## [1.3.6] — 2026-12-02
 
 ### In short
