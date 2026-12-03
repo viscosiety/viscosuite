@@ -17,7 +17,7 @@ back to its raw source.
   mounted directory — no rebuild required. A **pack** adds the components of one market on top;
   the Healthcare pack brings HL7v2 (MLLP and HTTP) and FHIR (R4/R5/DSTU3).
 - **ViscoStore** — a HAPI FHIR JPA Server as the FHIR repository (FHIR R4): standard FHIR REST
-  API, browser tester UI, Swagger docs, an MCP endpoint for AI/LLM integration, and the
+  API, browser tester UI, Swagger docs, an optional MCP endpoint for AI/LLM integration, and the
   codification step of the two-zone model. Part of the Healthcare suite; optional.
 - **ViscoRunner** — Docker packaging (one image recipe, several variants) and a demo mode
   that shows the whole suite working in minutes.
@@ -215,7 +215,7 @@ The demo overlay runs with this enabled.
 | `/fhir-store/fhir` | FHIR REST API (HAPI JPA Server) |
 | `/fhir-store/tester/` | Interactive FHIR Tester UI |
 | `/fhir-store/fhir/swagger-ui/` | Swagger API docs |
-| `POST /fhir-store/mcp/messages` | MCP Streamable HTTP (AI/LLM integration) |
+| `POST /fhir-store/mcp/messages` | MCP Streamable HTTP (AI/LLM integration); off by default |
 
 ViscoStore protects its FHIR API, Swagger UI and MCP endpoint with HTTP Basic authentication.
 Only `/fhir-store/fhir/metadata`, the health probe and the tester page itself are open. The
@@ -228,8 +228,10 @@ Ports (local compose): `8180` HTTP · `2575` MLLP (HL7v2 over TCP, Healthcare im
 
 ## MCP integration
 
-ViscoStore exposes FHIR resources as [MCP](https://modelcontextprotocol.io) tools via
-Spring AI, enabling AI assistants to query and write FHIR data. The endpoint needs the same
+ViscoStore can expose FHIR resources as [MCP](https://modelcontextprotocol.io) tools via
+Spring AI, enabling AI assistants to query and write FHIR data. The MCP server is **off by
+default**; switch it on by starting the runner with the environment variable
+`SPRING_AI_MCP_SERVER_ENABLED=true`. The endpoint needs the same
 HTTP Basic login as the rest of the FHIR API — use the login configured in your compose
 file, and let your MCP client send it (the header syntax differs per client):
 
@@ -318,7 +320,7 @@ that keep their own licences (see License).
 ## Versioning and compatibility
 
 ViscoSuite follows semantic versioning (from 1.0.0: breaking changes bump the major version).
-The latest release is **v1.3.6** (2026-12-02). It builds on Frank!Framework 10.3.0 and runs on Java 25. Each release documents what changed in the
+The latest release is **v1.3.7** (2026-12-03). It builds on Frank!Framework 10.3.0 and runs on Java 25. Each release documents what changed in the
 [changelog](https://github.com/viscosiety/viscosuite/blob/main/CHANGELOG.md); every version there starts
 with a short plain-language summary ("In short"). The changelog is also published with each release as its
 release notes (`viscosuite-release-<version>-notes.md` beside the release's component list).
