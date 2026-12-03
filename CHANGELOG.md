@@ -7,6 +7,11 @@ major version).
 
 ## [Unreleased]
 
+### In short
+- ViscoStore runs on newer versions of its JSON library (Jackson 2.21.7 and 3.1.7). They fix four weaknesses
+  (CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777) that let a signed-in caller slow down or
+  stop the store with a crafted JSON request.
+
 ## [1.3.7] — 2026-12-03
 
 ### In short
