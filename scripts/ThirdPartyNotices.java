@@ -131,7 +131,7 @@ public class ThirdPartyNotices {
 			for (Coords c : third) {
 				String id = licenceOf(c, jar.poms());
 				if (id == null) continue;
-				rows.put(c.ga(), new Row(c.ga(), c.version(), id));
+				rows.put(c.ga() + ":" + c.version(), new Row(c.ga(), c.version(), id));
 				noteIds(id);
 			}
 			if (!third.isEmpty()) keepTexts(jar, third.getFirst().ga());

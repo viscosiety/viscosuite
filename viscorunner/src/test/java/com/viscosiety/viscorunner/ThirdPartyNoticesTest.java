@@ -192,4 +192,17 @@ class ThirdPartyNoticesTest {
 		assertEquals(0, r.exit(), r.err());
 		assertTrue(Files.readString(out).contains("| org.eps:eps-core | 4.2 | MIT |"));
 	}
+
+	@Test
+	void listsTwoVersionsOfOneLibraryInTheSameComponent(@TempDir Path dir) throws Exception {
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("zeta-1.0.jar"), jar("org.zeta", "zeta", "1.0", "MIT License", Map.of()));
+		Files.write(libs.resolve("zeta-2.0.jar"), jar("org.zeta", "zeta", "2.0", "MIT License", Map.of()));
+		Path out = dir.resolve("out.md");
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, r.exit(), r.err());
+		String md = Files.readString(out);
+		assertTrue(md.contains("| org.zeta:zeta | 1.0 | MIT |"), md);
+		assertTrue(md.contains("| org.zeta:zeta | 2.0 | MIT |"), md);
+	}
 }
