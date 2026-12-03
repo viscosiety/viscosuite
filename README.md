@@ -378,3 +378,5 @@ components keep their own licences: Frank!Framework, HAPI FHIR and Lemma (`lemma
 (used by the Healthcare pack) is dual-licensed under the MPL 1.1 and the GPL and used under
 the MPL; the LOINC® mapping in the demo contains content from [LOINC](https://loinc.org), used
 under the LOINC licence.
+Every third-party library each component ships, with its licence, is listed in
+[THIRD-PARTY-NOTICES.md](https://github.com/viscosiety/viscosuite/blob/main/THIRD-PARTY-NOTICES.md).

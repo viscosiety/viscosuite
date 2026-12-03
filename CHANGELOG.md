@@ -8,6 +8,10 @@ major version).
 ## [Unreleased]
 
 ### In short
+- `THIRD-PARTY-NOTICES.md` lists every third-party library each component ships, with its licence, the
+  licence texts and the NOTICE files the libraries carry. It is generated from the built artifacts
+  (`sh scripts/third-party-notices.sh`), checked in CI, shipped in the images at
+  `/opt/frank/THIRD-PARTY-NOTICES.md` (with `LICENSE` and `NOTICE`) and published beside each release.
 - ViscoStore no longer starts its MCP server (the FHIR API as tools for AI clients) by default. Nothing in
   ViscoSuite uses it, and the library behind it has a known weakness (CVE-2026-35568). The endpoint was
   always behind the store's login. To keep using it, start the runner with `SPRING_AI_MCP_SERVER_ENABLED=true`.

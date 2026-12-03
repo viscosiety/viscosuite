@@ -374,4 +374,18 @@ class CiScriptsTest {
 		assertTrue(r.err().contains("already published with another content"), r.err());
 		assertEquals(0, Files.readAllLines(log).size());
 	}
+
+	@Test
+	void theNoticesWrapperNamesAMissingArtifact(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+		Run r = sh(dir, Map.of(), "/bin/sh", REPO.resolve("scripts/third-party-notices.sh").toString(), "--check");
+		assertNotEquals(0, r.exit());
+		assertTrue(r.err().contains("third-party-notices: no viscolink/target/viscolink-*.war; build first"), r.err());
+	}
+
+	@Test
+	void theNoticesWrapperRefusesAnUnknownArgument(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+		Run r = sh(dir, Map.of(), "/bin/sh", REPO.resolve("scripts/third-party-notices.sh").toString(), "--chek");
+		assertEquals(2, r.exit());
+		assertTrue(r.err().contains("third-party-notices: unknown argument --chek"), r.err());
+	}
 }

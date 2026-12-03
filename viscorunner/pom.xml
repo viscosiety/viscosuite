@@ -541,6 +541,33 @@
 					</execution>
 				</executions>
 			</plugin>
+			<!-- LICENSE, NOTICE and THIRD-PARTY-NOTICES.md from the repository root into
+			     target/legal/, which the Dockerfile copies to /opt/frank/ (Foundry spec 2026-12-03 §4.5). -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy-legal</id>
+						<phase>prepare-package</phase>
+						<goals><goal>copy-resources</goal></goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/legal</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${project.basedir}/..</directory>
+									<includes>
+										<include>LICENSE</include>
+										<include>NOTICE</include>
+										<include>THIRD-PARTY-NOTICES.md</include>
+									</includes>
+									<filtering>false</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 

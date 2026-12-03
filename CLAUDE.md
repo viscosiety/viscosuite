@@ -156,6 +156,8 @@ Design: viscoFoundry `docs/superpowers/specs/2026-11-04-component-model-design.m
 - **Registry settings** (set at M1 rollout): Maven duplicates OFF (a version is immutable), a protected-package rule for `com/visco/*` (Maintainer pushes); anonymous pull of a public project's packages is what `release:bom` proves every pipeline (the Standard edition fetches without a token).
 - **Cleanup**: `scripts/ci/cleanup-packages.sh` (job `cleanup:packages`, only on a schedule with `PACKAGE_CLEANUP=1`) deletes a package version only when ViscoFoundry does not list it AND it is older than 30 days. The list comes from the portal, `GET https://foundry.viscosiety.com/api/releases/supported` (public, release numbers only), and covers the portal's allow-lists, the releases instances run and every component version those releases use (a ViscoForge release downloads its health pack and store from here). An unreadable or empty list deletes nothing. Schedule pipelines run no other job (`when: never` in the shared rules). Until 2026-11-23 it kept "releases + the newest 10 pre-releases", which deleted pre-releases ViscoForge 1.3.0 to 1.4.1 still needed.
 
+A dependency change regenerates THIRD-PARTY-NOTICES.md (`sh scripts/third-party-notices.sh` after a build); CI's `test` job fails otherwise (it keeps the regenerated file as the job artifact `viscorunner/target/THIRD-PARTY-NOTICES.md`). A Renovate dependency merge request fails `test` until the file is regenerated on its branch. New licence names go in `legal/licence-names.properties`, texts in `legal/licences/`.
+
 ## Configuration Files
 
 | File | Purpose |
