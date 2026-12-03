@@ -12,6 +12,9 @@ major version).
   licence texts and the NOTICE files the libraries carry. It is generated from the built artifacts
   (`sh scripts/third-party-notices.sh`), checked in CI, shipped in the images at
   `/opt/frank/THIRD-PARTY-NOTICES.md` (with `LICENSE` and `NOTICE`) and published beside each release.
+- ViscoStore runs on newer versions of its JSON library (Jackson 2.21.7 and 3.1.7). They fix four weaknesses
+  (CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777) that let a signed-in caller slow down or
+  stop the store with a crafted JSON request.
 - ViscoStore no longer starts its MCP server (the FHIR API as tools for AI clients) by default. Nothing in
   ViscoSuite uses it, and the library behind it has a known weakness (CVE-2026-35568). The endpoint was
   always behind the store's login. To keep using it, start the runner with `SPRING_AI_MCP_SERVER_ENABLED=true`.
