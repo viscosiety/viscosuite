@@ -6,7 +6,8 @@ set -eu
 mode=""
 case "${1:-}" in
   "") ;;
-  --check) mode="--check" ;;
+  # on a difference, the regenerated file lands in viscorunner/target/ (CI keeps it as the job artifact)
+  --check) mode="--check --regenerated viscorunner/target/THIRD-PARTY-NOTICES.md" ;;
   *) echo "third-party-notices: unknown argument $1" >&2; exit 2 ;;
 esac
 [ $# -le 1 ] || { echo "third-party-notices: unknown argument $2" >&2; exit 2; }

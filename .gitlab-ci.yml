@@ -129,6 +129,12 @@ test:
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore
     - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,DraftRefSwitchIT
     - sh scripts/third-party-notices.sh --check
+  # On a stale THIRD-PARTY-NOTICES.md the check writes the regenerated file here: download it instead of rebuilding.
+  artifacts:
+    when: on_failure
+    paths:
+      - viscorunner/target/THIRD-PARTY-NOTICES.md
+    expire_in: 1 week
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
