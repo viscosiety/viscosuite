@@ -8,6 +8,9 @@ major version).
 ## [Unreleased]
 
 ### In short
+- ViscoStore no longer starts its MCP server (the FHIR API as tools for AI clients) by default. Nothing in
+  ViscoSuite uses it, and the library behind it has a known weakness (CVE-2026-35568). The endpoint was
+  always behind the store's login. To keep using it, start the runner with `SPRING_AI_MCP_SERVER_ENABLED=true`.
 - The images no longer start Java with `-XX:-UseBASE64Intrinsics`. That flag was the stopgap for
   CVE-2026-114938 ("Java4Shell"); the base image carries Java 25.0.5.1, which has the fix, since 1.3.1.
 - A header key is now compared in constant time, so the time a refusal takes no longer depends on how much of the key matched.

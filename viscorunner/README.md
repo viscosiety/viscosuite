@@ -115,7 +115,7 @@ Tools are mounted via `demo-tools:/opt/frank/webapp-overlay/viscolink/demo-tools
 | `/fhir-store/fhir` | HAPI FHIR JPA Server REST API |
 | `/fhir-store/tester/` | Interactive FHIR Tester UI |
 | `/fhir-store/fhir/swagger-ui/` | Swagger API docs |
-| `POST /fhir-store/mcp/messages` | MCP Streamable HTTP (AI/LLM integration) |
+| `POST /fhir-store/mcp/messages` | MCP Streamable HTTP (AI/LLM integration); off by default |
 
 ### Additional services (demo mode only)
 
