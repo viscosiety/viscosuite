@@ -180,4 +180,16 @@ class ThirdPartyNoticesTest {
 		assertEquals(1, r.exit());
 		assertFalse(r.err().contains("root:"), r.err());
 	}
+
+	@Test
+	void findsAJarWithoutMavenMetadataInTheRepositoryByItsFileName(@TempDir Path dir) throws Exception {
+		Path pomDir = Files.createDirectories(dir.resolve("m2/org/eps/eps-core/4.2"));
+		Files.writeString(pomDir.resolve("eps-core-4.2.pom"), pom("org.eps", "eps-core", "4.2", "MIT License", null));
+		Path libs = Files.createDirectories(dir.resolve("lib"));
+		Files.write(libs.resolve("eps-core-4.2.jar"), zip(Map.of("x/Y.class", s("x"))));
+		Path out = dir.resolve("out.md");
+		Run r = run(dir, "--repo", dir.resolve("m2").toString(), "--legal", legal(dir, "").toString(), "--out", out.toString(), "c=" + libs);
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(Files.readString(out).contains("| org.eps:eps-core | 4.2 | MIT |"));
+	}
 }

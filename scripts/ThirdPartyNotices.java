@@ -115,6 +115,10 @@ public class ThirdPartyNotices {
 	void component(String name, Path path) throws IOException {
 		TreeMap<String, Row> rows = components.computeIfAbsent(name, k -> new TreeMap<>());
 		for (JarInfo jar : jarsOf(path)) {
+			if (jar.coords().isEmpty() && overrides.getProperty("file:" + jar.file()) == null) {
+				JarInfo found = fromRepository(jar);
+				if (found != null) jar = found;
+			}
 			List<Coords> third = jar.coords().stream().filter(c -> !OWN_GROUPS.contains(c.group())).toList();
 			if (jar.coords().isEmpty()) {
 				String id = overrides.getProperty("file:" + jar.file());
@@ -131,6 +135,45 @@ public class ThirdPartyNotices {
 				noteIds(id);
 			}
 			if (!third.isEmpty()) keepTexts(jar, third.getFirst().ga());
+		}
+	}
+
+	/** pom file name without ".pom" ("spring-core-6.2.19") -> the pom files of the repository with that name. */
+	TreeMap<String, List<Path>> repoPoms;
+
+	/**
+	 * A jar without embedded Maven metadata (Spring, Micrometer, ...) is looked up in the Maven repository by its
+	 * file name: "artifact-version[-classifier].jar" names the pom "artifact-version.pom"; the group is the path.
+	 */
+	JarInfo fromRepository(JarInfo jar) throws IOException {
+		if (repoPoms == null) {
+			repoPoms = new TreeMap<>();
+			if (Files.isDirectory(repo)) {
+				try (Stream<Path> s = Files.walk(repo)) {
+					for (Path p : s.filter(x -> x.getFileName().toString().endsWith(".pom")).toList()) {
+						String n = p.getFileName().toString();
+						repoPoms.computeIfAbsent(n.substring(0, n.length() - 4), k -> new ArrayList<>()).add(p);
+					}
+				}
+			}
+		}
+		String key = jar.file().endsWith(".jar") ? jar.file().substring(0, jar.file().length() - 4) : jar.file();
+		while (true) {
+			List<Path> hits = repoPoms.get(key);
+			if (hits != null) {
+				if (hits.size() > 1) {
+					problems.add(jar.file() + ": more than one pom in the Maven repository matches; add file\\:" + jar.file() + "=<SPDX> to legal/third-party-overrides.properties");
+					return null;
+				}
+				Path pom = hits.getFirst();
+				Path versionDir = pom.getParent(), artifactDir = versionDir.getParent();
+				String group = repo.relativize(artifactDir.getParent()).toString().replace('/', '.');
+				Coords c = new Coords(group, artifactDir.getFileName().toString(), versionDir.getFileName().toString());
+				return new JarInfo(jar.file(), List.of(c), Map.of(c.ga(), Files.readString(pom)), jar.licenceFiles(), jar.noticeFiles());
+			}
+			int dash = key.lastIndexOf('-');
+			if (dash <= 0) return null;
+			key = key.substring(0, dash);
 		}
 	}
 
