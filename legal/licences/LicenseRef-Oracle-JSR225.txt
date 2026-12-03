@@ -1,0 +1,6 @@
+JSR 225 (XQuery API for Java, XQJ) Specification License, Oracle USA (the Spec Lead).
+
+It covers the javax.xml.xquery interface classes that Saxon-HE-10.9-xqj.jar ships. The jar itself carries
+no copy of the licence. Its full text is part of the JSR 225 specification (https://jcp.org/en/jsr/detail?id=225)
+and is reproduced by Saxonica at
+https://www.saxonica.com/html/documentation10/conditions/redistributed.html (section "Saxon on Java", XQJ).

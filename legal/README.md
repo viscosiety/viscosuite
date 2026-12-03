@@ -10,4 +10,6 @@ Read by `scripts/ThirdPartyNotices.java` (run through `scripts/third-party-notic
 - `licences/<SPDX id>.txt`: one canonical text per id used, from https://github.com/spdx/license-list-data
   (`text/<id>.txt`), copied once by a person; nothing is fetched during a build. A few libraries use a
   licence that has no SPDX id (`LicenseRef-*`); their text is copied verbatim from the library's own
-  jar or from the project's own licence page (the override comment says which).
+  jar or from the project's own licence page (the override comment says which). One exception:
+  `LicenseRef-Oracle-JSR225.txt` names the JSR 225 specification licence and points to its published text, because
+  the jar that needs it carries no copy (see its override comment).
