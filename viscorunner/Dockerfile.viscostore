@@ -29,6 +29,10 @@ RUN cat /tmp/catalinaAdditional.properties >> /usr/local/tomcat/conf/catalina.pr
 # JDBC drivers on common.loader so Spring can find the driver class
 COPY --chown=tomcat target/drivers/ /opt/frank/drivers/
 
+# Licence, notice and the third-party list (THIRD-PARTY-NOTICES.md), as in the runner images: the pom copies
+# them from the repository root into target/legal/, which the package job hands to this build.
+COPY --chown=tomcat target/legal/ /opt/frank/
+
 # The landing page is shared with the runner image; there it reads the pack from components.json, which
 # this image never has, so it shows the core's words. Only the build stamp is baked.
 COPY --chown=tomcat src/webapp/ROOT/ /usr/local/tomcat/webapps/ROOT/
