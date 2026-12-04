@@ -357,8 +357,11 @@ A bot (`renovate-bot`) proposes newer versions of the base image, the Maven libr
 images every Monday: patch and minor versions as merge requests, major versions as ticks in the
 issue "Dependency dashboard". The rules are in `renovate.json`. A person reads and merges each
 one; a merge request that arrives red (a class path list that must be edited by hand, for
-instance) is finished by hand or closed. The Frank!Framework build and ViscoSuite's own artifacts
-are never proposed: they move by their own release steps.
+instance) is finished by hand or closed. On `main` the Frank!Framework build and ViscoSuite's own
+artifacts are never proposed: they move by their own release steps. On a release branch
+(`release/M.m`, from 2.0 on) the bot proposes one kind of update: a Frank!Framework patch release of
+the line the branch builds on (10.3.0 -> 10.3.1), which starts the next patch release of that line;
+everything else is off there.
 
 ## Community
 
