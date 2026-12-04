@@ -457,59 +457,60 @@ mark parts under different licences. See also `NOTICE`.
 
 | Library | Version | Licence |
 |---|---|---|
-| ca.uhn.hapi.fhir:hapi-fhir-base | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-client | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-converter | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpa-hibernate-services | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpa | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-base | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-hfql | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-ips | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-mdm | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-model | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-searchparam | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-subscription | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-repositories | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server-cds-hooks | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server-mdm | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server-openapi | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-sql-migrate | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2-jobs | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage-mdm | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu2 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-hl7org-dstu2 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r4b | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-testpage-overlay | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu2 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4b | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.convertors | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2016may | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3.support | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.model | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.r4 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.r4b | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.r5 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.support | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.utilities | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.validation | 6.9.12 | Apache-2.0 |
-| ch.qos.logback:logback-classic | 1.5.25 | (EPL-1.0 OR LGPL-2.1-only) |
-| ch.qos.logback:logback-core | 1.5.25 | (EPL-1.0 OR LGPL-2.1-only) |
+| ca.uhn.hapi.fhir:hapi-fhir-base | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-client | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-converter | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpa-hibernate-services | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpa | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-base | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-hfql | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-ips | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-mdm | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-model | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-searchparam | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-subscription | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-repositories | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server-cds-hooks | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server-mdm | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server-openapi | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-sql-migrate | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2-jobs | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage-mdm | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu2 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-hl7org-dstu2 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r4b | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-testpage-overlay | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu2 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4b | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.convertors | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2016may | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3.support | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.model | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.r4 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.r4b | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.r5 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.support | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.utilities | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.validation | 6.10.3 | Apache-2.0 |
+| ch.qos.logback:logback-classic | 1.6.5 | (EPL-1.0 OR LGPL-2.1-only) |
+| ch.qos.logback:logback-core | 1.6.5 | (EPL-1.0 OR LGPL-2.1-only) |
 | co.elastic.apm:apm-agent-api | 1.52.0 | Apache-2.0 |
-| co.elastic.clients:elasticsearch-java | 8.19.19 | Apache-2.0 |
+| co.elastic.clients:elasticsearch-java | 8.19.23 | Apache-2.0 |
+| co.elastic.clients:elasticsearch-rest5-client | 9.2.9 | Apache-2.0 |
 | codes.rafael.jaxb2_commons:jaxb2-basics-runtime | 3.0.0 | BSD-2-Clause |
 | codes.rafael.jaxb2_commons:jaxb2-basics-tools | 3.0.0 | BSD-2-Clause |
 | codes.rafael.jaxb2_commons:jaxb2-basics | 3.0.0 | BSD-2-Clause |
@@ -521,36 +522,29 @@ mark parts under different licences. See also `NOTICE`.
 | com.carrotsearch:hppc | 0.10.0 | Apache-2.0 |
 | com.ethlo.time:itu | 1.14.0 | Apache-2.0 |
 | com.fasterxml.jackson.core:jackson-annotations | 2.21 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-core | 2.21.7 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-databind | 2.21.7 | Apache-2.0 |
-| com.fasterxml.jackson.dataformat:jackson-dataformat-toml | 2.15.2 | Apache-2.0 |
-| com.fasterxml.jackson.dataformat:jackson-dataformat-yaml | 2.21.7 | Apache-2.0 |
-| com.fasterxml.jackson.datatype:jackson-datatype-jdk8 | 2.21.4 | Apache-2.0 |
-| com.fasterxml.jackson.datatype:jackson-datatype-jsr310 | 2.21.7 | Apache-2.0 |
-| com.fasterxml.jackson.module:jackson-module-jsonSchema | 2.21.4 | Apache-2.0 |
-| com.fasterxml.jackson.module:jackson-module-parameter-names | 2.21.4 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-core | 2.21.8 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-databind | 2.21.8 | Apache-2.0 |
+| com.fasterxml.jackson.dataformat:jackson-dataformat-yaml | 2.21.1 | Apache-2.0 |
+| com.fasterxml.jackson.datatype:jackson-datatype-jsr310 | 2.21.1 | Apache-2.0 |
 | com.fasterxml.woodstox:woodstox-core | 6.4.0 | Apache-2.0 |
-| com.fasterxml:classmate | 1.5.1 | Apache-2.0 |
+| com.fasterxml:classmate | 1.7.1 | Apache-2.0 |
 | com.github.andrewoma.dexx:collection | 0.7 | MIT |
 | com.github.ben-manes.caffeine:caffeine | 3.1.8 | Apache-2.0 |
 | com.github.dnault:xml-patch | 0.3.1 | Apache-2.0 |
-| com.github.fge:btf | 1.2 | (LGPL-3.0-or-later OR Apache-2.0) |
-| com.github.fge:jackson-coreutils | 1.6 | (LGPL-3.0-or-later OR Apache-2.0) |
-| com.github.fge:msg-simple | 1.1 | (LGPL-3.0-or-later OR Apache-2.0) |
 | com.github.stephenc.jcip:jcip-annotations | 1.0-1 | Apache-2.0 |
-| com.github.victools:jsonschema-generator | 4.38.0 | Apache-2.0 |
-| com.github.victools:jsonschema-module-jackson | 4.38.0 | Apache-2.0 |
-| com.github.victools:jsonschema-module-swagger-2 | 4.38.0 | Apache-2.0 |
+| com.github.victools:jsonschema-generator | 5.0.0 | Apache-2.0 |
+| com.github.victools:jsonschema-module-jackson | 5.0.0 | Apache-2.0 |
+| com.github.victools:jsonschema-module-swagger-2 | 5.0.0 | Apache-2.0 |
 | com.google.code.findbugs:jsr305 | 3.0.2 | Apache-2.0 |
 | com.google.code.gson:gson | 2.12.0 | Apache-2.0 |
 | com.google.code.gson:gson | 2.12.1 | Apache-2.0 |
 | com.google.code.javaparser:javaparser | 1.0.11 | LGPL-3.0-or-later |
-| com.google.errorprone:error_prone_annotations | 2.26.1 | Apache-2.0 |
-| com.google.guava:failureaccess | 1.0.2 | Apache-2.0 |
+| com.google.errorprone:error_prone_annotations | 2.52.0 | Apache-2.0 |
+| com.google.guava:failureaccess | 1.0.3 | Apache-2.0 |
 | com.google.guava:guava | 32.1.2-jre | Apache-2.0 |
-| com.google.guava:guava | 33.2.1-jre | Apache-2.0 |
+| com.google.guava:guava | 33.8.0-jre | Apache-2.0 |
 | com.google.guava:listenablefuture | 9999.0-empty-to-avoid-conflict-with-guava | Apache-2.0 |
-| com.google.j2objc:j2objc-annotations | 3.0.0 | Apache-2.0 |
+| com.google.j2objc:j2objc-annotations | 3.1 | Apache-2.0 |
 | com.google.protobuf:protobuf-java | 4.31.1 | BSD-3-Clause |
 | com.googlecode.javaewah:JavaEWAH | 1.2.3 | Apache-2.0 |
 | com.googlecode.owasp-java-html-sanitizer:java10-shim | 20260102.1 | Apache-2.0 |
@@ -573,7 +567,7 @@ mark parts under different licences. See also `NOTICE`.
 | com.ionspin.kotlin:bignum-jvm | 0.3.10 | Apache-2.0 |
 | com.jayway.jsonpath:json-path | 2.9.0 | Apache-2.0 |
 | com.knuddels:jtokkit | 1.1.0 | MIT |
-| com.networknt:json-schema-validator | 2.0.0 | Apache-2.0 |
+| com.networknt:json-schema-validator | 3.0.6 | Apache-2.0 |
 | com.nimbusds:nimbus-jose-jwt | 10.0.2 | Apache-2.0 |
 | com.oracle.database.jdbc:ojdbc11 | 23.6.0.24.10 | LicenseRef-Oracle-FDHUTC |
 | com.pivovarit:throwing-function | 1.5.1 | Apache-2.0 |
@@ -582,7 +576,6 @@ mark parts under different licences. See also `NOTICE`.
 | com.squareup.okio:okio-jvm | 3.16.4 | Apache-2.0 |
 | com.squareup.okio:okio | 3.16.4 | Apache-2.0 |
 | com.strumenta:antlr-kotlin-runtime-jvm | 1.0.12 | (Apache-2.0 OR BSD-3-Clause) |
-| com.sun.activation:jakarta.activation | 1.2.2 | BSD-3-Clause |
 | com.sun.istack:istack-commons-runtime | 3.0.12 | BSD-3-Clause |
 | com.sun.xml.bind.jaxb:isorelax | 20090621 | MIT |
 | com.vladsch.flexmark:flexmark-util-ast | 0.64.8 | BSD-2-Clause |
@@ -596,68 +589,61 @@ mark parts under different licences. See also `NOTICE`.
 | com.vladsch.flexmark:flexmark-util-sequence | 0.64.8 | BSD-2-Clause |
 | com.vladsch.flexmark:flexmark-util-visitor | 0.64.8 | BSD-2-Clause |
 | com.vladsch.flexmark:flexmark | 0.64.8 | BSD-2-Clause |
-| com.zaxxer:HikariCP | 5.1.0 | Apache-2.0 |
+| com.zaxxer:HikariCP | 7.0.2 | Apache-2.0 |
 | commons-beanutils:commons-beanutils | 1.11.0 | Apache-2.0 |
 | commons-codec:commons-codec | 1.15 | Apache-2.0 |
 | commons-collections:commons-collections | 3.2.2 | Apache-2.0 |
 | commons-io:commons-io | 2.17.0 | Apache-2.0 |
 | commons-logging:commons-logging | 1.3.5 | Apache-2.0 |
 | info.debatty:java-string-similarity | 1.2.1 | MIT |
-| io.dogote:json-patch | 1.15 | (LGPL-3.0-or-later OR Apache-2.0) |
 | io.github.oshai:kotlin-logging-jvm | 8.0.01 | Apache-2.0 |
-| io.micrometer:context-propagation | 1.1.4 | Apache-2.0 |
-| io.micrometer:micrometer-commons | 1.16.7 | Apache-2.0 |
-| io.micrometer:micrometer-core | 1.16.7 | Apache-2.0 |
-| io.micrometer:micrometer-jakarta9 | 1.15.12 | Apache-2.0 |
-| io.micrometer:micrometer-observation | 1.15.12 | Apache-2.0 |
-| io.micrometer:micrometer-registry-prometheus-simpleclient | 1.16.7 | Apache-2.0 |
-| io.micrometer:micrometer-registry-prometheus | 1.16.7 | Apache-2.0 |
-| io.modelcontextprotocol.sdk:mcp-core | 0.18.3 | MIT |
-| io.modelcontextprotocol.sdk:mcp-json-jackson2 | 0.18.3 | MIT |
-| io.modelcontextprotocol.sdk:mcp | 0.18.3 | MIT |
+| io.github.vishwakarma:zjsonpatch | 0.6.2 | Apache-2.0 |
+| io.micrometer:context-propagation | 1.2.1 | Apache-2.0 |
+| io.micrometer:micrometer-commons | 1.16.8 | Apache-2.0 |
+| io.micrometer:micrometer-core | 1.16.8 | Apache-2.0 |
+| io.micrometer:micrometer-jakarta9 | 1.16.8 | Apache-2.0 |
+| io.micrometer:micrometer-observation | 1.16.8 | Apache-2.0 |
+| io.micrometer:micrometer-registry-prometheus | 1.16.8 | Apache-2.0 |
+| io.modelcontextprotocol.sdk:mcp-core | 2.1.0 | MIT |
+| io.modelcontextprotocol.sdk:mcp-json-jackson3 | 2.1.0 | MIT |
+| io.modelcontextprotocol.sdk:mcp | 2.1.0 | MIT |
 | io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations | 2.28.0 | Apache-2.0 |
 | io.opentelemetry:opentelemetry-api | 1.62.0 | Apache-2.0 |
 | io.opentelemetry:opentelemetry-common | 1.62.0 | Apache-2.0 |
 | io.opentelemetry:opentelemetry-context | 1.62.0 | Apache-2.0 |
-| io.projectreactor:reactor-core | 3.7.19 | Apache-2.0 |
+| io.projectreactor:reactor-core | 3.8.8 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-config | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-core | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-exposition-formats | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-exposition-textformats | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-model | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-tracer-common | 1.4.3 | Apache-2.0 |
-| io.prometheus:simpleclient | 0.16.0 | Apache-2.0 |
-| io.prometheus:simpleclient_common | 0.16.0 | Apache-2.0 |
-| io.prometheus:simpleclient_tracer_common | 0.16.0 | Apache-2.0 |
-| io.prometheus:simpleclient_tracer_otel | 0.16.0 | Apache-2.0 |
-| io.prometheus:simpleclient_tracer_otel_agent | 0.16.0 | Apache-2.0 |
-| io.smallrye:jandex | 3.2.0 | Apache-2.0 |
-| io.swagger.core.v3:swagger-annotations-jakarta | 2.2.30 | Apache-2.0 |
-| io.swagger.core.v3:swagger-core-jakarta | 2.2.30 | Apache-2.0 |
-| io.swagger.core.v3:swagger-models-jakarta | 2.2.30 | Apache-2.0 |
+| io.smallrye:jandex | 3.3.2 | Apache-2.0 |
+| io.swagger.core.v3:swagger-annotations-jakarta | 2.2.47 | Apache-2.0 |
+| io.swagger.core.v3:swagger-core-jakarta | 2.2.47 | Apache-2.0 |
+| io.swagger.core.v3:swagger-models-jakarta | 2.2.47 | Apache-2.0 |
 | jakarta-regexp:jakarta-regexp | 1.4 | Apache-2.0 |
 | jakarta.activation:jakarta.activation-api | 2.1.2 | BSD-3-Clause |
-| jakarta.annotation:jakarta.annotation-api | 2.1.1 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
+| jakarta.annotation:jakarta.annotation-api | 3.0.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.inject:jakarta.inject-api | 2.0.1 | Apache-2.0 |
 | jakarta.interceptor:jakarta.interceptor-api | 2.1.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.json:jakarta.json-api | 2.1.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.mail:jakarta.mail-api | 2.1.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| jakarta.persistence:jakarta.persistence-api | 3.1.0 | (EPL-2.0 OR BSD-3-Clause) |
-| jakarta.servlet:jakarta.servlet-api | 6.0.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
+| jakarta.persistence:jakarta.persistence-api | 3.2.0 | (EPL-2.0 OR BSD-3-Clause) |
+| jakarta.servlet:jakarta.servlet-api | 6.1.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.transaction:jakarta.transaction-api | 2.0.1 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| jakarta.validation:jakarta.validation-api | 3.0.2 | Apache-2.0 |
+| jakarta.validation:jakarta.validation-api | 3.1.1 | Apache-2.0 |
 | jakarta.xml.bind:jakarta.xml.bind-api | 4.0.1 | BSD-3-Clause |
-| javax.validation:validation-api | 1.1.0.Final | Apache-2.0 |
 | junit:junit | 4.13.2 | EPL-1.0 |
-| net.bytebuddy:byte-buddy | 1.17.5 | Apache-2.0 |
+| net.bytebuddy:byte-buddy | 1.17.7 | Apache-2.0 |
 | net.java.dev.msv:xsdlib | 2013.6.1 | BSD-3-Clause |
-| net.minidev:accessors-smart | 2.5.2 | Apache-2.0 |
-| net.minidev:json-smart | 2.5.2 | Apache-2.0 |
+| net.minidev:accessors-smart | 2.6.0 | Apache-2.0 |
+| net.minidev:json-smart | 2.6.0 | Apache-2.0 |
 | net.sf.saxon:Saxon-HE | 13.0 | MPL-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
 | net.ttddyy:datasource-proxy | 1.10 | MIT |
 | ognl:ognl | 3.3.4 | Apache-2.0 |
-| org.antlr:ST4 | 4.0.8 | BSD-3-Clause |
+| org.antlr:ST4 | 4.1 | BSD-3-Clause |
 | org.antlr:antlr-runtime | 3.5.2 | BSD-3-Clause |
 | org.antlr:antlr4-runtime | 4.11.1 | BSD-3-Clause |
 | org.antlr:antlr4-runtime | 4.13.2 | BSD-3-Clause |
@@ -668,6 +654,9 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.commons:commons-lang3 | 3.18.0 | Apache-2.0 |
 | org.apache.commons:commons-pool2 | 2.12.0 | Apache-2.0 |
 | org.apache.commons:commons-text | 1.10.0 | Apache-2.0 |
+| org.apache.httpcomponents.client5:httpclient5 | 5.6.4 | Apache-2.0 |
+| org.apache.httpcomponents.core5:httpcore5-h2 | 5.4.3 | Apache-2.0 |
+| org.apache.httpcomponents.core5:httpcore5 | 5.4.3 | Apache-2.0 |
 | org.apache.httpcomponents:httpasyncclient | 4.1.5 | Apache-2.0 |
 | org.apache.httpcomponents:httpclient | 4.5.14 | Apache-2.0 |
 | org.apache.httpcomponents:httpcore-nio | 4.4.16 | Apache-2.0 |
@@ -680,37 +669,38 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.jena:jena-langtag | 5.5.0 | Apache-2.0 |
 | org.apache.logging.log4j:log4j-api | 2.24.1 | Apache-2.0 |
 | org.apache.logging.log4j:log4j-to-slf4j | 2.24.1 | Apache-2.0 |
-| org.apache.lucene:lucene-analysis-common | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-analysis-phonetic | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-core | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-facet | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-highlighter | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-join | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-memory | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-queries | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-queryparser | 9.11.1 | Apache-2.0 |
-| org.apache.lucene:lucene-sandbox | 9.11.1 | Apache-2.0 |
+| org.apache.lucene:lucene-analysis-common | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-analysis-phonetic | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-backward-codecs | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-core | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-facet | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-highlighter | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-join | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-memory | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-queries | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-queryparser | 9.12.3 | Apache-2.0 |
+| org.apache.lucene:lucene-sandbox | 9.12.3 | Apache-2.0 |
 | org.apache.santuario:xmlsec | 4.0.4 | Apache-2.0 |
-| org.apache.thrift:libthrift | 0.24.0 | Apache-2.0 |
-| org.apache.tomcat.embed:tomcat-embed-core | 10.1.62 | Apache-2.0 |
-| org.apache.tomcat.embed:tomcat-embed-el | 10.1.62 | Apache-2.0 |
-| org.apache.tomcat.embed:tomcat-embed-websocket | 10.1.62 | Apache-2.0 |
+| org.apache.thrift:libthrift | 0.25.0 | Apache-2.0 |
+| org.apache.tomcat.embed:tomcat-embed-core | 11.0.29 | Apache-2.0 |
+| org.apache.tomcat.embed:tomcat-embed-el | 11.0.29 | Apache-2.0 |
+| org.apache.tomcat.embed:tomcat-embed-websocket | 11.0.29 | Apache-2.0 |
 | org.attoparser:attoparser | 2.0.7.RELEASE | Apache-2.0 |
 | org.checkerframework:checker-qual | 3.55.1 | MIT |
 | org.codehaus.woodstox:stax2-api | 4.2.1 | BSD-2-Clause |
 | org.commonmark:commonmark-ext-gfm-tables | 0.21.0 | BSD-2-Clause |
 | org.commonmark:commonmark | 0.21.0 | BSD-2-Clause |
-| org.cqframework:cqf-fhir-npm | 5.4.0 | Apache-2.0 |
-| org.cqframework:cqf-fhir | 5.4.0 | Apache-2.0 |
-| org.cqframework:cql-jvm | 5.4.0 | Apache-2.0 |
-| org.cqframework:cql-to-elm-jvm | 5.4.0 | Apache-2.0 |
-| org.cqframework:elm-fhir | 5.4.0 | Apache-2.0 |
-| org.cqframework:elm-jvm | 5.4.0 | Apache-2.0 |
-| org.cqframework:engine-fhir-jvm | 5.4.0 | Apache-2.0 |
-| org.cqframework:engine-jvm | 5.4.0 | Apache-2.0 |
-| org.cqframework:quick | 5.4.0 | Apache-2.0 |
-| org.cqframework:shared-jvm | 5.4.0 | Apache-2.0 |
-| org.cqframework:ucum | 5.4.0 | Apache-2.0 |
+| org.cqframework:cqf-fhir-npm | 5.8.0 | Apache-2.0 |
+| org.cqframework:cqf-fhir | 5.8.0 | Apache-2.0 |
+| org.cqframework:cql-jvm | 5.8.0 | Apache-2.0 |
+| org.cqframework:cql-to-elm-jvm | 5.8.0 | Apache-2.0 |
+| org.cqframework:elm-fhir | 5.8.0 | Apache-2.0 |
+| org.cqframework:elm-jvm | 5.8.0 | Apache-2.0 |
+| org.cqframework:engine-fhir-jvm | 5.8.0 | Apache-2.0 |
+| org.cqframework:engine-jvm | 5.8.0 | Apache-2.0 |
+| org.cqframework:quick | 5.8.0 | Apache-2.0 |
+| org.cqframework:shared-jvm | 5.8.0 | Apache-2.0 |
+| org.cqframework:ucum | 5.8.0 | Apache-2.0 |
 | org.eclipse.angus:angus-activation | 2.0.2 | BSD-3-Clause |
 | org.eclipse.angus:angus-core | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:angus-core | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
@@ -730,24 +720,26 @@ mark parts under different licences. See also `NOTICE`.
 | org.eclipse.persistence:org.eclipse.persistence.asm | 9.5.0 | (EPL-2.0 OR BSD-3-Clause) |
 | org.eclipse.persistence:org.eclipse.persistence.core | 4.0.2 | (EPL-2.0 OR BSD-3-Clause) |
 | org.eclipse.persistence:org.eclipse.persistence.moxy | 4.0.2 | (EPL-2.0 OR BSD-3-Clause) |
-| org.elasticsearch.client:elasticsearch-rest-client-sniffer | 8.19.19 | Apache-2.0 |
-| org.elasticsearch.client:elasticsearch-rest-client | 8.19.19 | Apache-2.0 |
+| org.elasticsearch.client:elasticsearch-rest-client-sniffer | 8.19.23 | Apache-2.0 |
+| org.elasticsearch.client:elasticsearch-rest-client | 8.19.23 | Apache-2.0 |
 | org.fhir:ucum | 1.0.9 | BSD-3-Clause |
-| org.flywaydb:flyway-core | 10.20.1 | Apache-2.0 |
+| org.flywaydb:flyway-core | 11.14.1 | Apache-2.0 |
 | org.glassfish.jaxb:jaxb-runtime | 2.3.9 | BSD-3-Clause |
 | org.glassfish.jaxb:txw2 | 2.3.9 | BSD-3-Clause |
 | org.hdrhistogram:HdrHistogram | 2.2.2 | (CC0-1.0 OR BSD-2-Clause) |
-| org.hibernate.common:hibernate-commons-annotations | 7.0.3.Final | Apache-2.0 |
-| org.hibernate.orm:hibernate-core | 6.6.4.Final | LGPL-2.1-or-later |
-| org.hibernate.orm:hibernate-envers | 6.6.4.Final | LGPL-2.1-or-later |
-| org.hibernate.search:hibernate-search-backend-elasticsearch-aws | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.search:hibernate-search-backend-elasticsearch | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.search:hibernate-search-backend-lucene | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.search:hibernate-search-engine | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.search:hibernate-search-mapper-orm | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.search:hibernate-search-mapper-pojo-base | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.search:hibernate-search-util-common | 7.2.1.Final | Apache-2.0 |
-| org.hibernate.validator:hibernate-validator | 8.0.0.Final | Apache-2.0 |
+| org.hibernate.models:hibernate-models | 1.0.1 | Apache-2.0 |
+| org.hibernate.orm:hibernate-community-dialects | 7.2.25.Final | Apache-2.0 |
+| org.hibernate.orm:hibernate-core | 7.2.25.Final | Apache-2.0 |
+| org.hibernate.orm:hibernate-envers | 7.2.25.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-backend-elasticsearch-aws | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4 | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-backend-elasticsearch | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-backend-lucene | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-engine | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-mapper-orm | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-mapper-pojo-base | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.search:hibernate-search-util-common | 8.2.2.Final | Apache-2.0 |
+| org.hibernate.validator:hibernate-validator | 9.0.2.Final | Apache-2.0 |
 | org.javassist:javassist | 3.22.0-GA | (MPL-1.1 OR LGPL-2.1-only OR Apache-2.0) |
 | org.jboss.logging:jboss-logging | 3.6.1.Final | Apache-2.0 |
 | org.jetbrains.kotlin:kotlin-stdlib-common | 2.0.0 | Apache-2.0 |
@@ -765,10 +757,10 @@ mark parts under different licences. See also `NOTICE`.
 | org.jspecify:jspecify | 1.0.1 | Apache-2.0 |
 | org.latencyutils:LatencyUtils | 2.0.3 | CC0-1.0 |
 | org.ogce:xpp3 | 1.1.6 | Apache-2.0 |
-| org.opencds.cqf.fhir:cqf-fhir-cql | 4.13.0 | Apache-2.0 |
-| org.opencds.cqf.fhir:cqf-fhir-cr-hapi | 4.13.0 | Apache-2.0 |
-| org.opencds.cqf.fhir:cqf-fhir-cr | 4.13.0 | Apache-2.0 |
-| org.opencds.cqf.fhir:cqf-fhir-utility | 4.13.0 | Apache-2.0 |
+| org.opencds.cqf.fhir:cqf-fhir-cql | 4.17.0 | Apache-2.0 |
+| org.opencds.cqf.fhir:cqf-fhir-cr-hapi | 4.17.0 | Apache-2.0 |
+| org.opencds.cqf.fhir:cqf-fhir-cr | 4.17.0 | Apache-2.0 |
+| org.opencds.cqf.fhir:cqf-fhir-utility | 4.17.0 | Apache-2.0 |
 | org.ow2.asm:asm | 9.7.1 | BSD-3-Clause |
 | org.postgresql:postgresql | 42.7.15 | BSD-2-Clause |
 | org.quartz-scheduler:quartz | 2.3.2 | Apache-2.0 |
@@ -777,53 +769,73 @@ mark parts under different licences. See also `NOTICE`.
 | org.simplejavamail:core-module | 8.12.2 | Apache-2.0 |
 | org.simplejavamail:simple-java-mail | 8.12.2 | Apache-2.0 |
 | org.slf4j:jcl-over-slf4j | 2.0.16 | Apache-2.0 |
-| org.slf4j:jul-to-slf4j | 2.0.18 | MIT |
+| org.slf4j:jul-to-slf4j | 2.0.20 | MIT |
 | org.slf4j:slf4j-api | 2.0.16 | MIT |
-| org.springaicommunity:mcp-annotations | 0.9.0 | MIT |
-| org.springdoc:springdoc-openapi-starter-common | 2.8.17 | Apache-2.0 |
-| org.springdoc:springdoc-openapi-starter-webmvc-api | 2.8.17 | Apache-2.0 |
-| org.springdoc:springdoc-openapi-starter-webmvc-ui | 2.8.17 | Apache-2.0 |
-| org.springframework.ai:spring-ai-autoconfigure-mcp-server-common | 1.1.8 | Apache-2.0 |
-| org.springframework.ai:spring-ai-commons | 1.1.8 | Apache-2.0 |
-| org.springframework.ai:spring-ai-mcp-annotations | 1.1.8 | Apache-2.0 |
-| org.springframework.ai:spring-ai-mcp | 1.1.8 | Apache-2.0 |
-| org.springframework.ai:spring-ai-model | 1.1.8 | Apache-2.0 |
-| org.springframework.ai:spring-ai-starter-mcp-server | 1.1.8 | Apache-2.0 |
-| org.springframework.ai:spring-ai-template-st | 1.1.8 | Apache-2.0 |
-| org.springframework.boot:spring-boot-actuator-autoconfigure | 3.5.15 | Apache-2.0 |
-| org.springframework.boot:spring-boot-actuator | 3.5.15 | Apache-2.0 |
-| org.springframework.boot:spring-boot-autoconfigure | 3.5.15 | Apache-2.0 |
-| org.springframework.boot:spring-boot | 3.5.15 | Apache-2.0 |
-| org.springframework.data:spring-data-commons | 3.5.13 | Apache-2.0 |
-| org.springframework.data:spring-data-elasticsearch | 5.5.13 | Apache-2.0 |
-| org.springframework.data:spring-data-envers | 3.5.13 | Apache-2.0 |
-| org.springframework.data:spring-data-jpa | 3.5.13 | Apache-2.0 |
+| org.snakeyaml:snakeyaml-engine | 3.0.1 | Apache-2.0 |
+| org.springdoc:springdoc-openapi-starter-common | 3.0.3 | Apache-2.0 |
+| org.springdoc:springdoc-openapi-starter-webmvc-api | 3.0.3 | Apache-2.0 |
+| org.springdoc:springdoc-openapi-starter-webmvc-ui | 3.0.3 | Apache-2.0 |
+| org.springframework.ai:spring-ai-autoconfigure-mcp-server-common | 2.0.2 | Apache-2.0 |
+| org.springframework.ai:spring-ai-commons | 2.0.2 | Apache-2.0 |
+| org.springframework.ai:spring-ai-mcp-annotations | 2.0.2 | Apache-2.0 |
+| org.springframework.ai:spring-ai-mcp | 2.0.2 | Apache-2.0 |
+| org.springframework.ai:spring-ai-model | 2.0.2 | Apache-2.0 |
+| org.springframework.ai:spring-ai-starter-mcp-server | 2.0.2 | Apache-2.0 |
+| org.springframework.ai:spring-ai-template-st | 2.0.2 | Apache-2.0 |
+| org.springframework.boot:spring-boot-actuator-autoconfigure | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-actuator | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-autoconfigure | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-data-commons | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-data-elasticsearch | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-elasticsearch | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-health | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-hibernate | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-http-converter | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-jackson | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-jdbc | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-jpa | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-micrometer-metrics | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-micrometer-observation | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-persistence | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-security | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-servlet | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-sql | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-tomcat | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-transaction | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-validation | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-web-server | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-webmvc | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot | 4.0.9 | Apache-2.0 |
+| org.springframework.data:spring-data-commons | 4.0.7 | Apache-2.0 |
+| org.springframework.data:spring-data-elasticsearch | 6.0.7 | Apache-2.0 |
+| org.springframework.data:spring-data-envers | 4.0.7 | Apache-2.0 |
+| org.springframework.data:spring-data-jpa | 4.0.7 | Apache-2.0 |
 | org.springframework.retry:spring-retry | 2.0.13 | Apache-2.0 |
-| org.springframework.security:spring-security-config | 6.5.11 | Apache-2.0 |
-| org.springframework.security:spring-security-core | 6.5.11 | Apache-2.0 |
-| org.springframework.security:spring-security-crypto | 6.5.11 | Apache-2.0 |
-| org.springframework.security:spring-security-web | 6.5.11 | Apache-2.0 |
-| org.springframework:spring-aop | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-beans | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-context-support | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-context | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-core | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-expression | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-jdbc | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-messaging | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-orm | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-test | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-tx | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-web | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-webmvc | 6.2.19 | Apache-2.0 |
-| org.springframework:spring-websocket | 6.2.19 | Apache-2.0 |
+| org.springframework.security:spring-security-config | 7.0.8 | Apache-2.0 |
+| org.springframework.security:spring-security-core | 7.0.8 | Apache-2.0 |
+| org.springframework.security:spring-security-crypto | 7.0.8 | Apache-2.0 |
+| org.springframework.security:spring-security-web | 7.0.8 | Apache-2.0 |
+| org.springframework:spring-aop | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-beans | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-context-support | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-context | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-core | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-expression | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-jdbc | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-messaging | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-orm | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-test | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-tx | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-web | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-webmvc | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-websocket | 7.0.10 | Apache-2.0 |
 | org.thymeleaf:thymeleaf-spring6 | 3.1.5.RELEASE | Apache-2.0 |
 | org.thymeleaf:thymeleaf | 3.1.5.RELEASE | Apache-2.0 |
 | org.unbescape:unbescape | 1.1.6.RELEASE | Apache-2.0 |
 | org.webjars.bower:awesome-bootstrap-checkbox | 1.0.2 | MIT |
 | org.webjars.bower:jquery | 3.5.1 | MIT |
-| org.webjars.bower:moment | 2.29.4 | MIT |
 | org.webjars.npm:ace-builds | 1.36.3 | BSD-3-Clause |
+| org.webjars.npm:moment | 2.31.0 | MIT |
 | org.webjars:Eonasdan-bootstrap-datetimepicker | 4.17.49 | MIT |
 | org.webjars:bootstrap | 5.3.3 | Apache-2.0 |
 | org.webjars:font-awesome | 5.15.4 | CC-BY-4.0 AND OFL-1.1 AND MIT |
@@ -834,30 +846,32 @@ mark parts under different licences. See also `NOTICE`.
 | org.webjars:webjars-locator-lite | 1.1.3 | MIT |
 | org.xerial:sqlite-jdbc | 3.53.2.0 | Apache-2.0 |
 | org.xmlresolver:xmlresolver | 6.0.23 | Apache-2.0 |
-| org.yaml:snakeyaml | 2.4 | Apache-2.0 |
-| software.amazon.awssdk:annotations | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:auth | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:checksums-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:checksums | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:endpoints-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:http-auth-aws | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:http-auth-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:http-auth | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:http-client-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:identity-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:json-utils | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:metrics-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:profiles | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:regions | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:retries-spi | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:retries | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:sdk-core | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:third-party-jackson-core | 2.26.4 | Apache-2.0 |
-| software.amazon.awssdk:utils | 2.26.4 | Apache-2.0 |
+| org.yaml:snakeyaml | 2.5 | Apache-2.0 |
+| software.amazon.awssdk:annotations | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:auth | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:checksums-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:checksums | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:endpoints-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:http-auth-aws-eventstream | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:http-auth-aws | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:http-auth-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:http-auth | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:http-client-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:identity-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:json-utils | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:metrics-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:profiles | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:regions | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:retries-spi | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:retries | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:sdk-core | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:third-party-jackson-core | 2.40.4 | Apache-2.0 |
+| software.amazon.awssdk:utils | 2.40.4 | Apache-2.0 |
 | software.amazon.eventstream:eventstream | 1.0.1 | Apache-2.0 |
-| spring-boot-jarmode-tools-3.5.15.jar | | Apache-2.0 |
-| tools.jackson.core:jackson-core | 3.1.7 | Apache-2.0 |
-| tools.jackson.core:jackson-databind | 3.1.7 | Apache-2.0 |
+| spring-boot-jarmode-tools-4.0.9.jar | | Apache-2.0 |
+| tools.jackson.core:jackson-core | 3.1.8 | Apache-2.0 |
+| tools.jackson.core:jackson-databind | 3.1.8 | Apache-2.0 |
+| tools.jackson.dataformat:jackson-dataformat-yaml | 3.1.8 | Apache-2.0 |
 
 ## Healthcare pack (overlay)
 
@@ -1842,187 +1856,6 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 ```
 
 ### LGPL-2.1-only
-
-```text
-GNU LESSER GENERAL PUBLIC LICENSE
-
-Version 2.1, February 1999
-
-Copyright (C) 1991, 1999 Free Software Foundation, Inc.
-51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
-
-Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.
-
-[This is the first released version of the Lesser GPL.  It also counts as the successor of the GNU Library Public License, version 2, hence the version number 2.1.]
-
-Preamble
-
-The licenses for most software are designed to take away your freedom to share and change it. By contrast, the GNU General Public Licenses are intended to guarantee your freedom to share and change free software--to make sure the software is free for all its users.
-
-This license, the Lesser General Public License, applies to some specially designated software packages--typically libraries--of the Free Software Foundation and other authors who decide to use it. You can use it too, but we suggest you first think carefully about whether this license or the ordinary General Public License is the better strategy to use in any particular case, based on the explanations below.
-
-When we speak of free software, we are referring to freedom of use, not price. Our General Public Licenses are designed to make sure that you have the freedom to distribute copies of free software (and charge for this service if you wish); that you receive source code or can get it if you want it; that you can change the software and use pieces of it in new free programs; and that you are informed that you can do these things.
-
-To protect your rights, we need to make restrictions that forbid distributors to deny you these rights or to ask you to surrender these rights. These restrictions translate to certain responsibilities for you if you distribute copies of the library or if you modify it.
-
-For example, if you distribute copies of the library, whether gratis or for a fee, you must give the recipients all the rights that we gave you. You must make sure that they, too, receive or can get the source code. If you link other code with the library, you must provide complete object files to the recipients, so that they can relink them with the library after making changes to the library and recompiling it. And you must show them these terms so they know their rights.
-
-We protect your rights with a two-step method: (1) we copyright the library, and (2) we offer you this license, which gives you legal permission to copy, distribute and/or modify the library.
-
-To protect each distributor, we want to make it very clear that there is no warranty for the free library. Also, if the library is modified by someone else and passed on, the recipients should know that what they have is not the original version, so that the original author's reputation will not be affected by problems that might be introduced by others.
-
-Finally, software patents pose a constant threat to the existence of any free program. We wish to make sure that a company cannot effectively restrict the users of a free program by obtaining a restrictive license from a patent holder. Therefore, we insist that any patent license obtained for a version of the library must be consistent with the full freedom of use specified in this license.
-
-Most GNU software, including some libraries, is covered by the ordinary GNU General Public License. This license, the GNU Lesser General Public License, applies to certain designated libraries, and is quite different from the ordinary General Public License. We use this license for certain libraries in order to permit linking those libraries into non-free programs.
-
-When a program is linked with a library, whether statically or using a shared library, the combination of the two is legally speaking a combined work, a derivative of the original library. The ordinary General Public License therefore permits such linking only if the entire combination fits its criteria of freedom. The Lesser General Public License permits more lax criteria for linking other code with the library.
-
-We call this license the "Lesser" General Public License because it does Less to protect the user's freedom than the ordinary General Public License. It also provides other free software developers Less of an advantage over competing non-free programs. These disadvantages are the reason we use the ordinary General Public License for many libraries. However, the Lesser license provides advantages in certain special circumstances.
-
-For example, on rare occasions, there may be a special need to encourage the widest possible use of a certain library, so that it becomes a de-facto standard. To achieve this, non-free programs must be allowed to use the library. A more frequent case is that a free library does the same job as widely used non-free libraries. In this case, there is little to gain by limiting the free library to free software only, so we use the Lesser General Public License.
-
-In other cases, permission to use a particular library in non-free programs enables a greater number of people to use a large body of free software. For example, permission to use the GNU C Library in non-free programs enables many more people to use the whole GNU operating system, as well as its variant, the GNU/Linux operating system.
-
-Although the Lesser General Public License is Less protective of the users' freedom, it does ensure that the user of a program that is linked with the Library has the freedom and the wherewithal to run that program using a modified version of the Library.
-
-The precise terms and conditions for copying, distribution and modification follow. Pay close attention to the difference between a "work based on the library" and a "work that uses the library". The former contains code derived from the library, whereas the latter must be combined with the library in order to run.
-
-GNU LESSER GENERAL PUBLIC LICENSE
-TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
-
-0. This License Agreement applies to any software library or other program which contains a notice placed by the copyright holder or other authorized party saying it may be distributed under the terms of this Lesser General Public License (also called "this License"). Each licensee is addressed as "you".
-
-A "library" means a collection of software functions and/or data prepared so as to be conveniently linked with application programs (which use some of those functions and data) to form executables.
-
-The "Library", below, refers to any such software library or work which has been distributed under these terms. A "work based on the Library" means either the Library or any derivative work under copyright law: that is to say, a work containing the Library or a portion of it, either verbatim or with modifications and/or translated straightforwardly into another language. (Hereinafter, translation is included without limitation in the term "modification".)
-
-"Source code" for a work means the preferred form of the work for making modifications to it. For a library, complete source code means all the source code for all modules it contains, plus any associated interface definition files, plus the scripts used to control compilation and installation of the library.
-
-Activities other than copying, distribution and modification are not covered by this License; they are outside its scope. The act of running a program using the Library is not restricted, and output from such a program is covered only if its contents constitute a work based on the Library (independent of the use of the Library in a tool for writing it). Whether that is true depends on what the Library does and what the program that uses the Library does.
-
-1. You may copy and distribute verbatim copies of the Library's complete source code as you receive it, in any medium, provided that you conspicuously and appropriately publish on each copy an appropriate copyright notice and disclaimer of warranty; keep intact all the notices that refer to this License and to the absence of any warranty; and distribute a copy of this License along with the Library.
-
-You may charge a fee for the physical act of transferring a copy, and you may at your option offer warranty protection in exchange for a fee.
-
-2. You may modify your copy or copies of the Library or any portion of it, thus forming a work based on the Library, and copy and distribute such modifications or work under the terms of Section 1 above, provided that you also meet all of these conditions:
-
-     a) The modified work must itself be a software library.
-
-     b) You must cause the files modified to carry prominent notices stating that you changed the files and the date of any change.
-
-     c) You must cause the whole of the work to be licensed at no charge to all third parties under the terms of this License.
-
-     d) If a facility in the modified Library refers to a function or a table of data to be supplied by an application program that uses the facility, other than as an argument passed when the facility is invoked, then you must make a good faith effort to ensure that, in the event an application does not supply such function or table, the facility still operates, and performs whatever part of its purpose remains meaningful.
-
-(For example, a function in a library to compute square roots has a purpose that is entirely well-defined independent of the application. Therefore, Subsection 2d requires that any application-supplied function or table used by this function must be optional: if the application does not supply it, the square root function must still compute square roots.)
-
-These requirements apply to the modified work as a whole. If identifiable sections of that work are not derived from the Library, and can be reasonably considered independent and separate works in themselves, then this License, and its terms, do not apply to those sections when you distribute them as separate works. But when you distribute the same sections as part of a whole which is a work based on the Library, the distribution of the whole must be on the terms of this License, whose permissions for other licensees extend to the entire whole, and thus to each and every part regardless of who wrote it.
-
-Thus, it is not the intent of this section to claim rights or contest your rights to work written entirely by you; rather, the intent is to exercise the right to control the distribution of derivative or collective works based on the Library.
-
-In addition, mere aggregation of another work not based on the Library with the Library (or with a work based on the Library) on a volume of a storage or distribution medium does not bring the other work under the scope of this License.
-
-3. You may opt to apply the terms of the ordinary GNU General Public License instead of this License to a given copy of the Library. To do this, you must alter all the notices that refer to this License, so that they refer to the ordinary GNU General Public License, version 2, instead of to this License. (If a newer version than version 2 of the ordinary GNU General Public License has appeared, then you can specify that version instead if you wish.) Do not make any other change in these notices.
-
-Once this change is made in a given copy, it is irreversible for that copy, so the ordinary GNU General Public License applies to all subsequent copies and derivative works made from that copy.
-
-This option is useful when you wish to copy part of the code of the Library into a program that is not a library.
-
-4. You may copy and distribute the Library (or a portion or derivative of it, under Section 2) in object code or executable form under the terms of Sections 1 and 2 above provided that you accompany it with the complete corresponding machine-readable source code, which must be distributed under the terms of Sections 1 and 2 above on a medium customarily used for software interchange.
-
-If distribution of object code is made by offering access to copy from a designated place, then offering equivalent access to copy the source code from the same place satisfies the requirement to distribute the source code, even though third parties are not compelled to copy the source along with the object code.
-
-5. A program that contains no derivative of any portion of the Library, but is designed to work with the Library by being compiled or linked with it, is called a "work that uses the Library". Such a work, in isolation, is not a derivative work of the Library, and therefore falls outside the scope of this License.
-
-However, linking a "work that uses the Library" with the Library creates an executable that is a derivative of the Library (because it contains portions of the Library), rather than a "work that uses the library". The executable is therefore covered by this License. Section 6 states terms for distribution of such executables.
-
-When a "work that uses the Library" uses material from a header file that is part of the Library, the object code for the work may be a derivative work of the Library even though the source code is not. Whether this is true is especially significant if the work can be linked without the Library, or if the work is itself a library. The threshold for this to be true is not precisely defined by law.
-
-If such an object file uses only numerical parameters, data structure layouts and accessors, and small macros and small inline functions (ten lines or less in length), then the use of the object file is unrestricted, regardless of whether it is legally a derivative work. (Executables containing this object code plus portions of the Library will still fall under Section 6.)
-
-Otherwise, if the work is a derivative of the Library, you may distribute the object code for the work under the terms of Section 6. Any executables containing that work also fall under Section 6, whether or not they are linked directly with the Library itself.
-
-6. As an exception to the Sections above, you may also combine or link a "work that uses the Library" with the Library to produce a work containing portions of the Library, and distribute that work under terms of your choice, provided that the terms permit modification of the work for the customer's own use and reverse engineering for debugging such modifications.
-
-You must give prominent notice with each copy of the work that the Library is used in it and that the Library and its use are covered by this License. You must supply a copy of this License. If the work during execution displays copyright notices, you must include the copyright notice for the Library among them, as well as a reference directing the user to the copy of this License. Also, you must do one of these things:
-
-     a) Accompany the work with the complete corresponding machine-readable source code for the Library including whatever changes were used in the work (which must be distributed under Sections 1 and 2 above); and, if the work is an executable linked with the Library, with the complete machine-readable "work that uses the Library", as object code and/or source code, so that the user can modify the Library and then relink to produce a modified executable containing the modified Library. (It is understood that the user who changes the contents of definitions files in the Library will not necessarily be able to recompile the application to use the modified definitions.)
-
-     b) Use a suitable shared library mechanism for linking with the Library. A suitable mechanism is one that (1) uses at run time a copy of the library already present on the user's computer system, rather than copying library functions into the executable, and (2) will operate properly with a modified version of the library, if the user installs one, as long as the modified version is interface-compatible with the version that the work was made with.
-
-     c) Accompany the work with a written offer, valid for at least three years, to give the same user the materials specified in Subsection 6a, above, for a charge no more than the cost of performing this distribution.
-
-     d) If distribution of the work is made by offering access to copy from a designated place, offer equivalent access to copy the above specified materials from the same place.
-
-     e) Verify that the user has already received a copy of these materials or that you have already sent this user a copy.
-
-For an executable, the required form of the "work that uses the Library" must include any data and utility programs needed for reproducing the executable from it. However, as a special exception, the materials to be distributed need not include anything that is normally distributed (in either source or binary form) with the major components (compiler, kernel, and so on) of the operating system on which the executable runs, unless that component itself accompanies the executable.
-
-It may happen that this requirement contradicts the license restrictions of other proprietary libraries that do not normally accompany the operating system. Such a contradiction means you cannot use both them and the Library together in an executable that you distribute.
-
-7. You may place library facilities that are a work based on the Library side-by-side in a single library together with other library facilities not covered by this License, and distribute such a combined library, provided that the separate distribution of the work based on the Library and of the other library facilities is otherwise permitted, and provided that you do these two things:
-
-     a) Accompany the combined library with a copy of the same work based on the Library, uncombined with any other library facilities. This must be distributed under the terms of the Sections above.
-
-     b) Give prominent notice with the combined library of the fact that part of it is a work based on the Library, and explaining where to find the accompanying uncombined form of the same work.
-
-8. You may not copy, modify, sublicense, link with, or distribute the Library except as expressly provided under this License. Any attempt otherwise to copy, modify, sublicense, link with, or distribute the Library is void, and will automatically terminate your rights under this License. However, parties who have received copies, or rights, from you under this License will not have their licenses terminated so long as such parties remain in full compliance.
-
-9. You are not required to accept this License, since you have not signed it. However, nothing else grants you permission to modify or distribute the Library or its derivative works. These actions are prohibited by law if you do not accept this License. Therefore, by modifying or distributing the Library (or any work based on the Library), you indicate your acceptance of this License to do so, and all its terms and conditions for copying, distributing or modifying the Library or works based on it.
-
-10. Each time you redistribute the Library (or any work based on the Library), the recipient automatically receives a license from the original licensor to copy, distribute, link with or modify the Library subject to these terms and conditions. You may not impose any further restrictions on the recipients' exercise of the rights granted herein. You are not responsible for enforcing compliance by third parties with this License.
-
-11. If, as a consequence of a court judgment or allegation of patent infringement or for any other reason (not limited to patent issues), conditions are imposed on you (whether by court order, agreement or otherwise) that contradict the conditions of this License, they do not excuse you from the conditions of this License. If you cannot distribute so as to satisfy simultaneously your obligations under this License and any other pertinent obligations, then as a consequence you may not distribute the Library at all. For example, if a patent license would not permit royalty-free redistribution of the Library by all those who receive copies directly or indirectly through you, then the only way you could satisfy both it and this License would be to refrain entirely from distribution of the Library.
-
-If any portion of this section is held invalid or unenforceable under any particular circumstance, the balance of the section is intended to apply, and the section as a whole is intended to apply in other circumstances.
-
-It is not the purpose of this section to induce you to infringe any patents or other property right claims or to contest validity of any such claims; this section has the sole purpose of protecting the integrity of the free software distribution system which is implemented by public license practices. Many people have made generous contributions to the wide range of software distributed through that system in reliance on consistent application of that system; it is up to the author/donor to decide if he or she is willing to distribute software through any other system and a licensee cannot impose that choice.
-
-This section is intended to make thoroughly clear what is believed to be a consequence of the rest of this License.
-
-12. If the distribution and/or use of the Library is restricted in certain countries either by patents or by copyrighted interfaces, the original copyright holder who places the Library under this License may add an explicit geographical distribution limitation excluding those countries, so that distribution is permitted only in or among countries not thus excluded. In such case, this License incorporates the limitation as if written in the body of this License.
-
-13. The Free Software Foundation may publish revised and/or new versions of the Lesser General Public License from time to time. Such new versions will be similar in spirit to the present version, but may differ in detail to address new problems or concerns.
-
-Each version is given a distinguishing version number. If the Library specifies a version number of this License which applies to it and "any later version", you have the option of following the terms and conditions either of that version or of any later version published by the Free Software Foundation. If the Library does not specify a license version number, you may choose any version ever published by the Free Software Foundation.
-
-14. If you wish to incorporate parts of the Library into other free programs whose distribution conditions are incompatible with these, write to the author to ask for permission. For software which is copyrighted by the Free Software Foundation, write to the Free Software Foundation; we sometimes make exceptions for this. Our decision will be guided by the two goals of preserving the free status of all derivatives of our free software and of promoting the sharing and reuse of software generally.
-
-NO WARRANTY
-
-15. BECAUSE THE LIBRARY IS LICENSED FREE OF CHARGE, THERE IS NO WARRANTY FOR THE LIBRARY, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE LIBRARY "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE LIBRARY IS WITH YOU. SHOULD THE LIBRARY PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
-
-16. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY AND/OR REDISTRIBUTE THE LIBRARY AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE LIBRARY (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE LIBRARY TO OPERATE WITH ANY OTHER SOFTWARE), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-END OF TERMS AND CONDITIONS
-
-How to Apply These Terms to Your New Libraries
-
-If you develop a new library, and you want it to be of the greatest possible use to the public, we recommend making it free software that everyone can redistribute and change. You can do so by permitting redistribution under these terms (or, alternatively, under the terms of the ordinary General Public License).
-
-To apply these terms, attach the following notices to the library. It is safest to attach them to the start of each source file to most effectively convey the exclusion of warranty; and each file should have at least the "copyright" line and a pointer to where the full notice is found.
-
-     one line to give the library's name and an idea of what it does.
-     Copyright (C) year  name of author
-
-     This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
-
-     This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
-
-     You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA Also add information on how to contact you by electronic and paper mail.
-
-You should also get your employer (if you work as a programmer) or your school, if any, to sign a "copyright disclaimer" for the library, if necessary. Here is a sample; alter the names:
-
-Yoyodyne, Inc., hereby disclaims all copyright interest in
-the library `Frob' (a library for tweaking knobs) written
-by James Random Hacker.
-
-signature of Ty Coon, 1 April 1990
-Ty Coon, President of Vice
-That's all there is to it!
-```
-
-### LGPL-2.1-or-later
 
 ```text
 GNU LESSER GENERAL PUBLIC LICENSE
@@ -4296,7 +4129,7 @@ authorization of the copyright holder.
     from your version.
 ```
 
-### jakarta.annotation:jakarta.annotation-api, jakarta.el:jakarta.el-api, jakarta.interceptor:jakarta.interceptor-api, jakarta.jms:jakarta.jms-api, jakarta.json:jakarta.json-api, jakarta.mail:jakarta.mail-api, jakarta.resource:jakarta.resource-api, jakarta.servlet.jsp:jakarta.servlet.jsp-api, jakarta.transaction:jakarta.transaction-api, jakarta.ws.rs:jakarta.ws.rs-api, org.eclipse.parsson:parsson, org.glassfish:jakarta.json
+### jakarta.annotation:jakarta.annotation-api, jakarta.el:jakarta.el-api, jakarta.interceptor:jakarta.interceptor-api, jakarta.jms:jakarta.jms-api, jakarta.json:jakarta.json-api, jakarta.mail:jakarta.mail-api, jakarta.resource:jakarta.resource-api, jakarta.servlet.jsp:jakarta.servlet.jsp-api, jakarta.servlet:jakarta.servlet-api, jakarta.transaction:jakarta.transaction-api, jakarta.ws.rs:jakarta.ws.rs-api, org.eclipse.parsson:parsson, org.glassfish:jakarta.json
 
 ```text
 # Eclipse Public License - v 2.0
@@ -8106,7 +7939,7 @@ Apache License
    limitations under the License.
 ```
 
-### co.elastic.clients:elasticsearch-java, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
+### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
 
 ```text
 Apache License
@@ -8882,18 +8715,24 @@ COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) Version 1.0
 For the following Jakarta EE Schemas:
 - jakartaee_9.xsd
 - jakartaee_10.xsd
+- jakartaee_11.xsd
 - jakarta_web-services_2_0.xsd
 - jakarta_web-services_client_2_0.xsd
 - jsp_3_0.xsd
 - jsp_3_1.xsd
+- jsp_4_0.xsd
 - web-app_5_0.xsd
 - web-app_6_0.xsd
+- web-app_6_1.xsd
 - web-commonn_5_0.xsd
 - web-commonn_6_0.xsd
+- web-commonn_6_1.xsd
 - web-fragment_5_0.xsd
 - web-fragment_6_0.xsd
+- web-fragment_6_1.xsd
 - web-jsptaglibrary_3_0.xsd
 - web-jsptaglibrary_3_1.xsd
+- web-jsptaglibrary_4_0.xsd
 
 Eclipse Public License - v 2.0
 
@@ -9174,7 +9013,7 @@ version(s), and exceptions or additional permissions here}."
   You may add additional accurate notices of copyright ownership.
 ```
 
-### org.apache.lucene:lucene-analysis-common, org.apache.lucene:lucene-analysis-phonetic, org.apache.lucene:lucene-core, org.apache.lucene:lucene-facet, org.apache.lucene:lucene-highlighter, org.apache.lucene:lucene-join, org.apache.lucene:lucene-memory, org.apache.lucene:lucene-queries, org.apache.lucene:lucene-queryparser, org.apache.lucene:lucene-sandbox
+### org.apache.lucene:lucene-analysis-common, org.apache.lucene:lucene-analysis-phonetic, org.apache.lucene:lucene-backward-codecs, org.apache.lucene:lucene-core, org.apache.lucene:lucene-facet, org.apache.lucene:lucene-highlighter, org.apache.lucene:lucene-join, org.apache.lucene:lucene-memory, org.apache.lucene:lucene-queries, org.apache.lucene:lucene-queryparser, org.apache.lucene:lucene-sandbox
 
 ```text
 Apache License
@@ -9684,7 +9523,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### software.amazon.awssdk:annotations, software.amazon.awssdk:auth, software.amazon.awssdk:checksums, software.amazon.awssdk:checksums-spi, software.amazon.awssdk:endpoints-spi, software.amazon.awssdk:http-auth, software.amazon.awssdk:http-auth-aws, software.amazon.awssdk:http-auth-spi, software.amazon.awssdk:http-client-spi, software.amazon.awssdk:identity-spi, software.amazon.awssdk:json-utils, software.amazon.awssdk:metrics-spi, software.amazon.awssdk:profiles, software.amazon.awssdk:regions, software.amazon.awssdk:retries, software.amazon.awssdk:retries-spi, software.amazon.awssdk:sdk-core, software.amazon.awssdk:third-party-jackson-core, software.amazon.awssdk:utils
+### software.amazon.awssdk:annotations, software.amazon.awssdk:auth, software.amazon.awssdk:checksums, software.amazon.awssdk:checksums-spi, software.amazon.awssdk:endpoints-spi, software.amazon.awssdk:http-auth, software.amazon.awssdk:http-auth-aws, software.amazon.awssdk:http-auth-aws-eventstream, software.amazon.awssdk:http-auth-spi, software.amazon.awssdk:http-client-spi, software.amazon.awssdk:identity-spi, software.amazon.awssdk:json-utils, software.amazon.awssdk:metrics-spi, software.amazon.awssdk:profiles, software.amazon.awssdk:regions, software.amazon.awssdk:retries, software.amazon.awssdk:retries-spi, software.amazon.awssdk:sdk-core, software.amazon.awssdk:third-party-jackson-core, software.amazon.awssdk:utils
 
 ```text
 Apache License
@@ -10373,13 +10212,6 @@ The Apache Thrift software includes a number of subcomponents with
 separate copyright notices and license terms. Your use of the source
 code for the these subcomponents is subject to the terms and
 conditions of the following licenses.
-
---------------------------------------------------
-Portions of the following files are licensed under the MIT License:
-
-  lib/erl/src/Makefile.am
-
-Please see doc/otp-base-license.txt for the full terms of this license.
 
 --------------------------------------------------
 For the aclocal/ax_boost_base.m4 and contrib/fb303/aclocal/ax_boost_base.m4 components:
@@ -11994,7 +11826,7 @@ Apache License
    limitations under the License.
 ```
 
-### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
+### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
 
 ```text
 Apache License
@@ -12293,813 +12125,7 @@ the date you acquired this Software product. Alternatively, the Source Files
 may accompany the Software.
 ```
 
-### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
-
-```text
-Apache License
-                           Version 2.0, January 2004
-                        https://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       https://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-
-=======================================================================
-
-SPRING FRAMEWORK 6.2.19 SUBCOMPONENTS:
-
-Spring Framework 6.2.19 includes a number of subcomponents
-with separate copyright notices and license terms. The product that
-includes this file does not necessarily use all the open source
-subcomponents referred to below. Your use of the source
-code for these subcomponents is subject to the terms and
-conditions of the following licenses.
-
-
->>> ASM 9.9.1 (org.ow2.asm:asm:9.9.1):
-
-Copyright (c) 2000-2011 INRIA, France Telecom
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holders nor the names of its
-   contributors may be used to endorse or promote products derived from
-   this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
-THE POSSIBILITY OF SUCH DAMAGE.
-
-Copyright (c) 1999-2009, OW2 Consortium <https://www.ow2.org/>
-
-
->>> CGLIB 3.3 (cglib:cglib:3.3):
-
-Per the LICENSE file in the CGLIB distribution, CGLIB 3.3 is licensed
-under the Apache License, version 2.0, the text of which is included above.
-
-
->>> JavaPoet 1.13.0 (com.squareup:javapoet:1.13.0):
-
-Per the LICENSE file in the JavaPoet JAR distribution downloaded from
-https://github.com/square/javapoet/archive/refs/tags/javapoet-1.13.0.zip,
-JavaPoet 1.13.0 is licensed under the Apache License, version 2.0, the text of
-which is included above.
-
-
->>> Objenesis 3.5 (org.objenesis:objenesis:3.5):
-
-Per the LICENSE file in the Objenesis distribution downloaded from
-http://objenesis.org/download.html, Objenesis 3.5 is licensed under the
-Apache License, version 2.0, the text of which is included above.
-
-Per the NOTICE file in the Objenesis distribution downloaded from
-http://objenesis.org/download.html and corresponding to section 4d of the
-Apache License, Version 2.0, in this case for Objenesis:
-
-Objenesis
-Copyright 2006-2026 Joe Walnes, Henri Tremblay, Leonardo Mesquita
-
-
-===============================================================================
-
-To the extent any open source components are licensed under the EPL and/or
-other similar licenses that require the source code and/or modifications to
-source code to be made available (as would be noted above), you may obtain a
-copy of the source code corresponding to the binaries for such open source
-components and modifications thereto, if any, (the "Source Files"), by
-downloading the Source Files from https://spring.io/projects, Pivotal's website
-at https://network.pivotal.io/open-source, or by sending a request, with your
-name and address to: Pivotal Software, Inc., 875 Howard Street, 5th floor, San
-Francisco, CA 94103, Attention: General Counsel. All such requests should
-clearly specify: OPEN SOURCE FILES REQUEST, Attention General Counsel. Pivotal
-can mail a copy of the Source Files to you on a CD or equivalent physical
-medium.
-
-This offer to obtain a copy of the Source Files is valid for three years from
-the date you acquired this Software product. Alternatively, the Source Files
-may accompany the Software.
-```
-
-### org.springframework.data:spring-data-envers
-
-```text
-Apache License
-                           Version 2.0, January 2004
-                        https://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       https://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-=======================================================================
-
-SPRING FRAMEWORK ${version} SUBCOMPONENTS:
-
-Spring Framework ${version} includes a number of subcomponents
-with separate copyright notices and license terms. The product that
-includes this file does not necessarily use all the open source
-subcomponents referred to below. Your use of the source
-code for these subcomponents is subject to the terms and
-conditions of the following licenses.
-
-
->>> ASM 4.0 (org.ow2.asm:asm:4.0, org.ow2.asm:asm-commons:4.0):
-
-Copyright (c) 2000-2011 INRIA, France Telecom
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holders nor the names of its
-   contributors may be used to endorse or promote products derived from
-   this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
-THE POSSIBILITY OF SUCH DAMAGE.
-
-Copyright (c) 1999-2009, OW2 Consortium <https://www.ow2.org/>
-
-
->>> CGLIB 3.0 (cglib:cglib:3.0):
-
-Per the LICENSE file in the CGLIB JAR distribution downloaded from
-https://sourceforge.net/projects/cglib/files/cglib3/3.0/cglib-3.0.jar/download,
-CGLIB 3.0 is licensed under the Apache License, version 2.0, the text of which
-is included above.
-
-
-=======================================================================
-
-To the extent any open source subcomponents are licensed under the EPL and/or
-other similar licenses that require the source code and/or modifications to
-source code to be made available (as would be noted above), you may obtain a
-copy of the source code corresponding to the binaries for such open source
-components and modifications thereto, if any, (the "Source Files"), by
-downloading the Source Files from https://www.springsource.org/download, or by
-sending a request, with your name and address to:
-
-    VMware, Inc., 3401 Hillview Avenue
-    Palo Alto, CA 94304
-    United States of America
-
-or email info@vmware.com.  All such requests should clearly specify:
-
-    OPEN SOURCE FILES REQUEST
-    Attention General Counsel
-
-VMware shall mail a copy of the Source Files to you on a CD or equivalent
-physical medium. This offer to obtain a copy of the Source Files is valid for
-three years from the date you acquired this Software product.
-```
-
-### org.springframework.data:spring-data-commons, org.springframework.data:spring-data-elasticsearch, org.springframework.data:spring-data-jpa
-
-```text
-Apache License
-                           Version 2.0, January 2004
-                        https://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       https://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-=======================================================================   
-
-To the extent any open source subcomponents are licensed under the EPL and/or other 
-similar licenses that require the source code and/or modifications to 
-source code to be made available (as would be noted above), you may obtain a 
-copy of the source code corresponding to the binaries for such open source 
-components and modifications thereto, if any, (the "Source Files"), by 
-downloading the Source Files from https://www.springsource.org/download, 
-or by sending a request, with your name and address to: VMware, Inc., 3401 Hillview 
-Avenue, Palo Alto, CA 94304, United States of America or email info@vmware.com.  All 
-such requests should clearly specify:  OPEN SOURCE FILES REQUEST, Attention General 
-Counsel.  VMware shall mail a copy of the Source Files to you on a CD or equivalent 
-physical medium.  This offer to obtain a copy of the Source Files is valid for three 
-years from the date you acquired this Software product.
-```
-
-### io.micrometer:context-propagation, io.micrometer:micrometer-commons, io.micrometer:micrometer-core, io.micrometer:micrometer-jakarta9, io.micrometer:micrometer-observation, io.micrometer:micrometer-registry-influx, io.micrometer:micrometer-registry-kairos, io.micrometer:micrometer-registry-prometheus, io.micrometer:micrometer-registry-prometheus-simpleclient, io.micrometer:micrometer-registry-statsd, io.projectreactor:reactor-core, org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-starter, org.springframework.boot:spring-boot-starter-security, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, org.springframework.security:spring-security-config, org.springframework.security:spring-security-core, org.springframework.security:spring-security-crypto, org.springframework.security:spring-security-ldap, org.springframework.security:spring-security-oauth2-client, org.springframework.security:spring-security-oauth2-core, org.springframework.security:spring-security-oauth2-jose, org.springframework.security:spring-security-oauth2-resource-server, org.springframework.security:spring-security-web, spring-boot-jarmode-tools-3.5.15.jar
+### io.micrometer:context-propagation, io.micrometer:micrometer-commons, io.micrometer:micrometer-core, io.micrometer:micrometer-jakarta9, io.micrometer:micrometer-observation, io.micrometer:micrometer-registry-influx, io.micrometer:micrometer-registry-kairos, io.micrometer:micrometer-registry-prometheus, io.micrometer:micrometer-registry-statsd, io.projectreactor:reactor-core, org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-data-commons, org.springframework.boot:spring-boot-data-elasticsearch, org.springframework.boot:spring-boot-elasticsearch, org.springframework.boot:spring-boot-health, org.springframework.boot:spring-boot-hibernate, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-jdbc, org.springframework.boot:spring-boot-jpa, org.springframework.boot:spring-boot-micrometer-metrics, org.springframework.boot:spring-boot-micrometer-observation, org.springframework.boot:spring-boot-persistence, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-sql, org.springframework.boot:spring-boot-starter, org.springframework.boot:spring-boot-starter-security, org.springframework.boot:spring-boot-tomcat, org.springframework.boot:spring-boot-transaction, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, org.springframework.data:spring-data-commons, org.springframework.data:spring-data-elasticsearch, org.springframework.data:spring-data-envers, org.springframework.data:spring-data-jpa, org.springframework.security:spring-security-config, org.springframework.security:spring-security-core, org.springframework.security:spring-security-crypto, org.springframework.security:spring-security-ldap, org.springframework.security:spring-security-oauth2-client, org.springframework.security:spring-security-oauth2-core, org.springframework.security:spring-security-oauth2-jose, org.springframework.security:spring-security-oauth2-resource-server, org.springframework.security:spring-security-web, spring-boot-jarmode-tools-4.0.9.jar
 
 ```text
 Apache License
@@ -13827,7 +12853,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### com.sun.activation:jakarta.activation, jakarta.activation:jakarta.activation-api, org.eclipse.angus:angus-activation
+### jakarta.activation:jakarta.activation-api, org.eclipse.angus:angus-activation
 
 ```text
 Copyright (c) 2018 Oracle and/or its affiliates. All rights reserved.
@@ -13887,10 +12913,10 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### org.webjars.bower:moment
+### org.webjars.npm:moment
 
 ```text
-Copyright (c) JS Foundation and other contributors
+Copyright (c) OpenJS Foundation and other contributors
 
 Permission is hereby granted, free of charge, to any person
 obtaining a copy of this software and associated documentation
@@ -14604,477 +13630,6 @@ Awesome, nor vice versa. **Please do not use brand logos for any purpose except
 to represent the company, product, or service to which they refer.**
 ```
 
-### org.hibernate.orm:hibernate-envers
-
-```text
-GNU LESSER GENERAL PUBLIC LICENSE
-                       Version 2.1, February 1999
-
- Copyright (C) 1991, 1999 Free Software Foundation, Inc.
- 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
- Everyone is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
-
-[This is the first released version of the Lesser GPL.  It also counts
- as the successor of the GNU Library Public License, version 2, hence
- the version number 2.1.]
-
-                            Preamble
-
-  The licenses for most software are designed to take away your
-freedom to share and change it.  By contrast, the GNU General Public
-Licenses are intended to guarantee your freedom to share and change
-free software--to make sure the software is free for all its users.
-
-  This license, the Lesser General Public License, applies to some
-specially designated software packages--typically libraries--of the
-Free Software Foundation and other authors who decide to use it.  You
-can use it too, but we suggest you first think carefully about whether
-this license or the ordinary General Public License is the better
-strategy to use in any particular case, based on the explanations below.
-
-  When we speak of free software, we are referring to freedom of use,
-not price.  Our General Public Licenses are designed to make sure that
-you have the freedom to distribute copies of free software (and charge
-for this service if you wish); that you receive source code or can get
-it if you want it; that you can change the software and use pieces of
-it in new free programs; and that you are informed that you can do
-these things.
-
-  To protect your rights, we need to make restrictions that forbid
-distributors to deny you these rights or to ask you to surrender these
-rights.  These restrictions translate to certain responsibilities for
-you if you distribute copies of the library or if you modify it.
-
-  For example, if you distribute copies of the library, whether gratis
-or for a fee, you must give the recipients all the rights that we gave
-you.  You must make sure that they, too, receive or can get the source
-code.  If you link other code with the library, you must provide
-complete object files to the recipients, so that they can relink them
-with the library after making changes to the library and recompiling
-it.  And you must show them these terms so they know their rights.
-
-  We protect your rights with a two-step method: (1) we copyright the
-library, and (2) we offer you this license, which gives you legal
-permission to copy, distribute and/or modify the library.
-
-  To protect each distributor, we want to make it very clear that
-there is no warranty for the free library.  Also, if the library is
-modified by someone else and passed on, the recipients should know
-that what they have is not the original version, so that the original
-author's reputation will not be affected by problems that might be
-introduced by others.
-
-
-  Finally, software patents pose a constant threat to the existence of
-any free program.  We wish to make sure that a company cannot
-effectively restrict the users of a free program by obtaining a
-restrictive license from a patent holder.  Therefore, we insist that
-any patent license obtained for a version of the library must be
-consistent with the full freedom of use specified in this license.
-
-  Most GNU software, including some libraries, is covered by the
-ordinary GNU General Public License.  This license, the GNU Lesser
-General Public License, applies to certain designated libraries, and
-is quite different from the ordinary General Public License.  We use
-this license for certain libraries in order to permit linking those
-libraries into non-free programs.
-
-  When a program is linked with a library, whether statically or using
-a shared library, the combination of the two is legally speaking a
-combined work, a derivative of the original library.  The ordinary
-General Public License therefore permits such linking only if the
-entire combination fits its criteria of freedom.  The Lesser General
-Public License permits more lax criteria for linking other code with
-the library.
-
-  We call this license the "Lesser" General Public License because it
-does Less to protect the user's freedom than the ordinary General
-Public License.  It also provides other free software developers Less
-of an advantage over competing non-free programs.  These disadvantages
-are the reason we use the ordinary General Public License for many
-libraries.  However, the Lesser license provides advantages in certain
-special circumstances.
-
-  For example, on rare occasions, there may be a special need to
-encourage the widest possible use of a certain library, so that it becomes
-a de-facto standard.  To achieve this, non-free programs must be
-allowed to use the library.  A more frequent case is that a free
-library does the same job as widely used non-free libraries.  In this
-case, there is little to gain by limiting the free library to free
-software only, so we use the Lesser General Public License.
-
-  In other cases, permission to use a particular library in non-free
-programs enables a greater number of people to use a large body of
-free software.  For example, permission to use the GNU C Library in
-non-free programs enables many more people to use the whole GNU
-operating system, as well as its variant, the GNU/Linux operating
-system.
-
-  Although the Lesser General Public License is Less protective of the
-users' freedom, it does ensure that the user of a program that is
-linked with the Library has the freedom and the wherewithal to run
-that program using a modified version of the Library.
-
-  The precise terms and conditions for copying, distribution and
-modification follow.  Pay close attention to the difference between a
-"work based on the library" and a "work that uses the library".  The
-former contains code derived from the library, whereas the latter must
-be combined with the library in order to run.
-
-
-                  GNU LESSER GENERAL PUBLIC LICENSE
-   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
-
-  0. This License Agreement applies to any software library or other
-program which contains a notice placed by the copyright holder or
-other authorized party saying it may be distributed under the terms of
-this Lesser General Public License (also called "this License").
-Each licensee is addressed as "you".
-
-  A "library" means a collection of software functions and/or data
-prepared so as to be conveniently linked with application programs
-(which use some of those functions and data) to form executables.
-
-  The "Library", below, refers to any such software library or work
-which has been distributed under these terms.  A "work based on the
-Library" means either the Library or any derivative work under
-copyright law: that is to say, a work containing the Library or a
-portion of it, either verbatim or with modifications and/or translated
-straightforwardly into another language.  (Hereinafter, translation is
-included without limitation in the term "modification".)
-
-  "Source code" for a work means the preferred form of the work for
-making modifications to it.  For a library, complete source code means
-all the source code for all modules it contains, plus any associated
-interface definition files, plus the scripts used to control compilation
-and installation of the library.
-
-  Activities other than copying, distribution and modification are not
-covered by this License; they are outside its scope.  The act of
-running a program using the Library is not restricted, and output from
-such a program is covered only if its contents constitute a work based
-on the Library (independent of the use of the Library in a tool for
-writing it).  Whether that is true depends on what the Library does
-and what the program that uses the Library does.
-
-  1. You may copy and distribute verbatim copies of the Library's
-complete source code as you receive it, in any medium, provided that
-you conspicuously and appropriately publish on each copy an
-appropriate copyright notice and disclaimer of warranty; keep intact
-all the notices that refer to this License and to the absence of any
-warranty; and distribute a copy of this License along with the
-Library.
-
-  You may charge a fee for the physical act of transferring a copy,
-and you may at your option offer warranty protection in exchange for a
-fee.
-
-
-  2. You may modify your copy or copies of the Library or any portion
-of it, thus forming a work based on the Library, and copy and
-distribute such modifications or work under the terms of Section 1
-above, provided that you also meet all of these conditions:
-
-    a) The modified work must itself be a software library.
-
-    b) You must cause the files modified to carry prominent notices
-    stating that you changed the files and the date of any change.
-
-    c) You must cause the whole of the work to be licensed at no
-    charge to all third parties under the terms of this License.
-
-    d) If a facility in the modified Library refers to a function or a
-    table of data to be supplied by an application program that uses
-    the facility, other than as an argument passed when the facility
-    is invoked, then you must make a good faith effort to ensure that,
-    in the event an application does not supply such function or
-    table, the facility still operates, and performs whatever part of
-    its purpose remains meaningful.
-
-    (For example, a function in a library to compute square roots has
-    a purpose that is entirely well-defined independent of the
-    application.  Therefore, Subsection 2d requires that any
-    application-supplied function or table used by this function must
-    be optional: if the application does not supply it, the square
-    root function must still compute square roots.)
-
-These requirements apply to the modified work as a whole.  If
-identifiable sections of that work are not derived from the Library,
-and can be reasonably considered independent and separate works in
-themselves, then this License, and its terms, do not apply to those
-sections when you distribute them as separate works.  But when you
-distribute the same sections as part of a whole which is a work based
-on the Library, the distribution of the whole must be on the terms of
-this License, whose permissions for other licensees extend to the
-entire whole, and thus to each and every part regardless of who wrote
-it.
-
-Thus, it is not the intent of this section to claim rights or contest
-your rights to work written entirely by you; rather, the intent is to
-exercise the right to control the distribution of derivative or
-collective works based on the Library.
-
-In addition, mere aggregation of another work not based on the Library
-with the Library (or with a work based on the Library) on a volume of
-a storage or distribution medium does not bring the other work under
-the scope of this License.
-
-  3. You may opt to apply the terms of the ordinary GNU General Public
-License instead of this License to a given copy of the Library.  To do
-this, you must alter all the notices that refer to this License, so
-that they refer to the ordinary GNU General Public License, version 2,
-instead of to this License.  (If a newer version than version 2 of the
-ordinary GNU General Public License has appeared, then you can specify
-that version instead if you wish.)  Do not make any other change in
-these notices.
-
-
-  Once this change is made in a given copy, it is irreversible for
-that copy, so the ordinary GNU General Public License applies to all
-subsequent copies and derivative works made from that copy.
-
-  This option is useful when you wish to copy part of the code of
-the Library into a program that is not a library.
-
-  4. You may copy and distribute the Library (or a portion or
-derivative of it, under Section 2) in object code or executable form
-under the terms of Sections 1 and 2 above provided that you accompany
-it with the complete corresponding machine-readable source code, which
-must be distributed under the terms of Sections 1 and 2 above on a
-medium customarily used for software interchange.
-
-  If distribution of object code is made by offering access to copy
-from a designated place, then offering equivalent access to copy the
-source code from the same place satisfies the requirement to
-distribute the source code, even though third parties are not
-compelled to copy the source along with the object code.
-
-  5. A program that contains no derivative of any portion of the
-Library, but is designed to work with the Library by being compiled or
-linked with it, is called a "work that uses the Library".  Such a
-work, in isolation, is not a derivative work of the Library, and
-therefore falls outside the scope of this License.
-
-  However, linking a "work that uses the Library" with the Library
-creates an executable that is a derivative of the Library (because it
-contains portions of the Library), rather than a "work that uses the
-library".  The executable is therefore covered by this License.
-Section 6 states terms for distribution of such executables.
-
-  When a "work that uses the Library" uses material from a header file
-that is part of the Library, the object code for the work may be a
-derivative work of the Library even though the source code is not.
-Whether this is true is especially significant if the work can be
-linked without the Library, or if the work is itself a library.  The
-threshold for this to be true is not precisely defined by law.
-
-  If such an object file uses only numerical parameters, data
-structure layouts and accessors, and small macros and small inline
-functions (ten lines or less in length), then the use of the object
-file is unrestricted, regardless of whether it is legally a derivative
-work.  (Executables containing this object code plus portions of the
-Library will still fall under Section 6.)
-
-  Otherwise, if the work is a derivative of the Library, you may
-distribute the object code for the work under the terms of Section 6.
-Any executables containing that work also fall under Section 6,
-whether or not they are linked directly with the Library itself.
-
-
-  6. As an exception to the Sections above, you may also combine or
-link a "work that uses the Library" with the Library to produce a
-work containing portions of the Library, and distribute that work
-under terms of your choice, provided that the terms permit
-modification of the work for the customer's own use and reverse
-engineering for debugging such modifications.
-
-  You must give prominent notice with each copy of the work that the
-Library is used in it and that the Library and its use are covered by
-this License.  You must supply a copy of this License.  If the work
-during execution displays copyright notices, you must include the
-copyright notice for the Library among them, as well as a reference
-directing the user to the copy of this License.  Also, you must do one
-of these things:
-
-    a) Accompany the work with the complete corresponding
-    machine-readable source code for the Library including whatever
-    changes were used in the work (which must be distributed under
-    Sections 1 and 2 above); and, if the work is an executable linked
-    with the Library, with the complete machine-readable "work that
-    uses the Library", as object code and/or source code, so that the
-    user can modify the Library and then relink to produce a modified
-    executable containing the modified Library.  (It is understood
-    that the user who changes the contents of definitions files in the
-    Library will not necessarily be able to recompile the application
-    to use the modified definitions.)
-
-    b) Use a suitable shared library mechanism for linking with the
-    Library.  A suitable mechanism is one that (1) uses at run time a
-    copy of the library already present on the user's computer system,
-    rather than copying library functions into the executable, and (2)
-    will operate properly with a modified version of the library, if
-    the user installs one, as long as the modified version is
-    interface-compatible with the version that the work was made with.
-
-    c) Accompany the work with a written offer, valid for at
-    least three years, to give the same user the materials
-    specified in Subsection 6a, above, for a charge no more
-    than the cost of performing this distribution.
-
-    d) If distribution of the work is made by offering access to copy
-    from a designated place, offer equivalent access to copy the above
-    specified materials from the same place.
-
-    e) Verify that the user has already received a copy of these
-    materials or that you have already sent this user a copy.
-
-  For an executable, the required form of the "work that uses the
-Library" must include any data and utility programs needed for
-reproducing the executable from it.  However, as a special exception,
-the materials to be distributed need not include anything that is
-normally distributed (in either source or binary form) with the major
-components (compiler, kernel, and so on) of the operating system on
-which the executable runs, unless that component itself accompanies
-the executable.
-
-  It may happen that this requirement contradicts the license
-restrictions of other proprietary libraries that do not normally
-accompany the operating system.  Such a contradiction means you cannot
-use both them and the Library together in an executable that you
-distribute.
-
-
-  7. You may place library facilities that are a work based on the
-Library side-by-side in a single library together with other library
-facilities not covered by this License, and distribute such a combined
-library, provided that the separate distribution of the work based on
-the Library and of the other library facilities is otherwise
-permitted, and provided that you do these two things:
-
-    a) Accompany the combined library with a copy of the same work
-    based on the Library, uncombined with any other library
-    facilities.  This must be distributed under the terms of the
-    Sections above.
-
-    b) Give prominent notice with the combined library of the fact
-    that part of it is a work based on the Library, and explaining
-    where to find the accompanying uncombined form of the same work.
-
-  8. You may not copy, modify, sublicense, link with, or distribute
-the Library except as expressly provided under this License.  Any
-attempt otherwise to copy, modify, sublicense, link with, or
-distribute the Library is void, and will automatically terminate your
-rights under this License.  However, parties who have received copies,
-or rights, from you under this License will not have their licenses
-terminated so long as such parties remain in full compliance.
-
-  9. You are not required to accept this License, since you have not
-signed it.  However, nothing else grants you permission to modify or
-distribute the Library or its derivative works.  These actions are
-prohibited by law if you do not accept this License.  Therefore, by
-modifying or distributing the Library (or any work based on the
-Library), you indicate your acceptance of this License to do so, and
-all its terms and conditions for copying, distributing or modifying
-the Library or works based on it.
-
-  10. Each time you redistribute the Library (or any work based on the
-Library), the recipient automatically receives a license from the
-original licensor to copy, distribute, link with or modify the Library
-subject to these terms and conditions.  You may not impose any further
-restrictions on the recipients' exercise of the rights granted herein.
-You are not responsible for enforcing compliance by third parties with
-this License.
-
-
-  11. If, as a consequence of a court judgment or allegation of patent
-infringement or for any other reason (not limited to patent issues),
-conditions are imposed on you (whether by court order, agreement or
-otherwise) that contradict the conditions of this License, they do not
-excuse you from the conditions of this License.  If you cannot
-distribute so as to satisfy simultaneously your obligations under this
-License and any other pertinent obligations, then as a consequence you
-may not distribute the Library at all.  For example, if a patent
-license would not permit royalty-free redistribution of the Library by
-all those who receive copies directly or indirectly through you, then
-the only way you could satisfy both it and this License would be to
-refrain entirely from distribution of the Library.
-
-If any portion of this section is held invalid or unenforceable under any
-particular circumstance, the balance of the section is intended to apply,
-and the section as a whole is intended to apply in other circumstances.
-
-It is not the purpose of this section to induce you to infringe any
-patents or other property right claims or to contest validity of any
-such claims; this section has the sole purpose of protecting the
-integrity of the free software distribution system which is
-implemented by public license practices.  Many people have made
-generous contributions to the wide range of software distributed
-through that system in reliance on consistent application of that
-system; it is up to the author/donor to decide if he or she is willing
-to distribute software through any other system and a licensee cannot
-impose that choice.
-
-This section is intended to make thoroughly clear what is believed to
-be a consequence of the rest of this License.
-
-  12. If the distribution and/or use of the Library is restricted in
-certain countries either by patents or by copyrighted interfaces, the
-original copyright holder who places the Library under this License may add
-an explicit geographical distribution limitation excluding those countries,
-so that distribution is permitted only in or among countries not thus
-excluded.  In such case, this License incorporates the limitation as if
-written in the body of this License.
-
-  13. The Free Software Foundation may publish revised and/or new
-versions of the Lesser General Public License from time to time.
-Such new versions will be similar in spirit to the present version,
-but may differ in detail to address new problems or concerns.
-
-Each version is given a distinguishing version number.  If the Library
-specifies a version number of this License which applies to it and
-"any later version", you have the option of following the terms and
-conditions either of that version or of any later version published by
-the Free Software Foundation.  If the Library does not specify a
-license version number, you may choose any version ever published by
-the Free Software Foundation.
-
-
-  14. If you wish to incorporate parts of the Library into other free
-programs whose distribution conditions are incompatible with these,
-write to the author to ask for permission.  For software which is
-copyrighted by the Free Software Foundation, write to the Free
-Software Foundation; we sometimes make exceptions for this.  Our
-decision will be guided by the two goals of preserving the free status
-of all derivatives of our free software and of promoting the sharing
-and reuse of software generally.
-
-                            NO WARRANTY
-
-  15. BECAUSE THE LIBRARY IS LICENSED FREE OF CHARGE, THERE IS NO
-WARRANTY FOR THE LIBRARY, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
-EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR
-OTHER PARTIES PROVIDE THE LIBRARY "AS IS" WITHOUT WARRANTY OF ANY
-KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE
-LIBRARY IS WITH YOU.  SHOULD THE LIBRARY PROVE DEFECTIVE, YOU ASSUME
-THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
-
-  16. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN
-WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY
-AND/OR REDISTRIBUTE THE LIBRARY AS PERMITTED ABOVE, BE LIABLE TO YOU
-FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR
-CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE
-LIBRARY (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
-RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A
-FAILURE OF THE LIBRARY TO OPERATE WITH ANY OTHER SOFTWARE), EVEN IF
-SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
-DAMAGES.
-
-                     END OF TERMS AND CONDITIONS
-```
-
 ### com.github.mwiede:jsch
 
 ```text
@@ -15750,49 +14305,10 @@ You may obtain a copy of the License at:
 http://www.apache.org/licenses/LICENSE-2.0
 ```
 
-### com.fasterxml.jackson.datatype:jackson-datatype-jdk8
-
-```text
-This copy of Jackson JSON processor Java 8 datatype module is licensed under the
-Apache (Software) License, version 2.0 ("the License").
-See the License for details about distribution rights, and the
-specific rights regarding derivative works.
-
-You may obtain a copy of the License at:
-
-http://www.apache.org/licenses/LICENSE-2.0
-```
-
-### com.fasterxml.jackson.module:jackson-module-parameter-names
-
-```text
-This copy of Jackson JSON processor Java 8 parameter names module is licensed under the
-Apache (Software) License, version 2.0 ("the License").
-See the License for details about distribution rights, and the
-specific rights regarding derivative works.
-
-You may obtain a copy of the License at:
-
-http://www.apache.org/licenses/LICENSE-2.0
-```
-
 ### com.fasterxml.jackson.dataformat:jackson-dataformat-properties
 
 ```text
 This copy of Jackson JSON processor Java Properties module is licensed under the
-Apache (Software) License, version 2.0 ("the License").
-See the License for details about distribution rights, and the
-specific rights regarding derivative works.
-
-You may obtain a copy of the License at:
-
-http://www.apache.org/licenses/LICENSE-2.0
-```
-
-### com.fasterxml.jackson.dataformat:jackson-dataformat-toml
-
-```text
-This copy of Jackson JSON processor TOML module is licensed under the
 Apache (Software) License, version 2.0 ("the License").
 See the License for details about distribution rights, and the
 specific rights regarding derivative works.
@@ -15815,7 +14331,7 @@ You may obtain a copy of the License at:
 http://www.apache.org/licenses/LICENSE-2.0
 ```
 
-### com.fasterxml.jackson.module:jackson-module-jsonSchema, com.fasterxml.woodstox:woodstox-core
+### com.fasterxml.woodstox:woodstox-core
 
 ```text
 This copy of Jackson JSON processor databind module is licensed under the
@@ -16376,24 +14892,6 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### com.github.fge:btf, com.github.fge:jackson-coreutils, com.github.fge:msg-simple, io.dogote:json-patch
-
-```text
-This software is dual-licensed under:
-
-- the Lesser General Public License (LGPL) version 3.0 or, at your option, any
-  later version;
-- the Apache Software License (ASL) version 2.0.
-
-The text of both licenses is included (under the names LGPL-3.0.txt and
-ASL-2.0.txt respectively).
-
-Direct link to the sources:
-
-- LGPL 3.0: https://www.gnu.org/licenses/lgpl-3.0.txt
-- ASL 2.0: http://www.apache.org/licenses/LICENSE-2.0.txt
-```
-
 ### com.oracle.database.jdbc:ojdbc11
 
 ```text
@@ -16716,7 +15214,7 @@ Copyright 2018-2020 Raffaello Giulietti
 See Schubfach-LICENSE.
 ```
 
-### com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-properties, com.fasterxml.jackson.dataformat:jackson-dataformat-toml, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, tools.jackson.dataformat:jackson-dataformat-yaml
+### com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-properties, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, tools.jackson.dataformat:jackson-dataformat-yaml
 
 ```text
 # Jackson JSON processor
@@ -16742,7 +15240,7 @@ in some artifacts (usually source distributions); but is always available
 from the source code management (SCM) system project uses.
 ```
 
-### com.fasterxml.jackson.datatype:jackson-datatype-jdk8, com.fasterxml.jackson.datatype:jackson-datatype-jsr310, com.fasterxml.jackson.module:jackson-module-parameter-names
+### com.fasterxml.jackson.datatype:jackson-datatype-jsr310
 
 ```text
 # Jackson JSON processor
@@ -17334,14 +15832,19 @@ References in this document to JSP refer to the Jakarta Server Pages unless othe
 noted.
 ```
 
-### com.sun.activation:jakarta.activation
+### jakarta.servlet:jakarta.servlet-api
 
 ```text
-# Notices for Jakarta Activation
+# Notices for Eclipse Project for Servlet
 
-This content is produced and maintained by Jakarta Activation project.
+This content is produced and maintained by the Eclipse Project for Servlet
+project.
 
-* Project home: https://projects.eclipse.org/projects/ee4j.jaf
+* Project home: https://projects.eclipse.org/projects/ee4j.servlet
+
+## Trademarks
+
+Eclipse Project for Servlet is a trademark of the Eclipse Foundation.
 
 ## Copyright
 
@@ -17352,24 +15855,34 @@ source code repository logs.
 ## Declared Project Licenses
 
 This program and the accompanying materials are made available under the terms
-of the Eclipse Distribution License v. 1.0,
-which is available at http://www.eclipse.org/org/documents/edl-v10.php.
+of the Eclipse Public License v. 2.0 which is available at
+http://www.eclipse.org/legal/epl-2.0. This Source Code may also be made
+available under the following Secondary Licenses when the conditions for such
+availability set forth in the Eclipse Public License v. 2.0 are satisfied: GNU
+General Public License, version 2 with the GNU Classpath Exception which is
+available at https://www.gnu.org/software/classpath/license.html. Portions of 
+this program and the accompanying materials are made available under the terms 
+of the Apache License, version 2.0 which is available at 
+https://www.apache.org/licenses/LICENSE-2.0.
 
-SPDX-License-Identifier: BSD-3-Clause
+SPDX-License-Identifier: (EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0) AND Apache-2.0
 
 ## Source Code
 
 The project maintains the following source code repositories:
 
-* https://github.com/eclipse-ee4j/jaf
+* https://github.com/eclipse-ee4j/servlet-api
 
 ## Third-party Content
 
-This project leverages the following third party content.
+## Cryptography
 
-JUnit (4.12)
-
-* License: Eclipse Public License
+Content may contain encryption software. The country in which you are currently
+may have restrictions on the import, possession, and use, and/or re-export to
+another country, of encryption software. BEFORE using any encryption software,
+please check the country's laws, regulations and policies concerning the import,
+possession, or use, and re-export of encryption software, to see if this is
+permitted.
 ```
 
 ### jakarta.activation:jakarta.activation-api
@@ -17457,49 +15970,6 @@ SigTest (4.0)
 * License: GPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
 * Project: https://wiki.openjdk.java.net/display/CodeTools/sigtest
 * Source: http://hg.openjdk.java.net/code-tools/sigtest/file/c57f97e2ac2f
-
-## Cryptography
-
-Content may contain encryption software. The country in which you are currently
-may have restrictions on the import, possession, and use, and/or re-export to
-another country, of encryption software. BEFORE using any encryption software,
-please check the country's laws, regulations and policies concerning the import,
-possession, or use, and re-export of encryption software, to see if this is
-permitted.
-```
-
-### jakarta.annotation:jakarta.annotation-api
-
-```text
-# Notices for Jakarta Annotations
-
-This content is produced and maintained by the Jakarta Annotations project.
-
- * Project home: https://projects.eclipse.org/projects/ee4j.ca
-
-## Trademarks
-
-Jakarta Annotations is a trademark of the Eclipse Foundation.
-
-## Declared Project Licenses
-
-This program and the accompanying materials are made available under the terms
-of the Eclipse Public License v. 2.0 which is available at
-http://www.eclipse.org/legal/epl-2.0. This Source Code may also be made
-available under the following Secondary Licenses when the conditions for such
-availability set forth in the Eclipse Public License v. 2.0 are satisfied: GNU
-General Public License, version 2 with the GNU Classpath Exception which is
-available at https://www.gnu.org/software/classpath/license.html.
-
-SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
-
-## Source Code
-
-The project maintains the following source code repositories:
-
- * https://github.com/eclipse-ee4j/common-annotations-api
-
-## Third-party Content
 
 ## Cryptography
 
@@ -18282,7 +16752,7 @@ This product includes software developed by
 Joda.org (http://www.joda.org/).
 ```
 
-### software.amazon.awssdk:annotations, software.amazon.awssdk:auth, software.amazon.awssdk:checksums, software.amazon.awssdk:checksums-spi, software.amazon.awssdk:endpoints-spi, software.amazon.awssdk:http-auth, software.amazon.awssdk:http-auth-aws, software.amazon.awssdk:http-auth-spi, software.amazon.awssdk:http-client-spi, software.amazon.awssdk:identity-spi, software.amazon.awssdk:json-utils, software.amazon.awssdk:metrics-spi, software.amazon.awssdk:profiles, software.amazon.awssdk:regions, software.amazon.awssdk:retries, software.amazon.awssdk:retries-spi, software.amazon.awssdk:sdk-core, software.amazon.awssdk:third-party-jackson-core, software.amazon.awssdk:utils
+### software.amazon.awssdk:annotations, software.amazon.awssdk:auth, software.amazon.awssdk:checksums, software.amazon.awssdk:checksums-spi, software.amazon.awssdk:endpoints-spi, software.amazon.awssdk:http-auth, software.amazon.awssdk:http-auth-aws, software.amazon.awssdk:http-auth-aws-eventstream, software.amazon.awssdk:http-auth-spi, software.amazon.awssdk:http-client-spi, software.amazon.awssdk:identity-spi, software.amazon.awssdk:json-utils, software.amazon.awssdk:metrics-spi, software.amazon.awssdk:profiles, software.amazon.awssdk:regions, software.amazon.awssdk:retries, software.amazon.awssdk:retries-spi, software.amazon.awssdk:sdk-core, software.amazon.awssdk:third-party-jackson-core, software.amazon.awssdk:utils
 
 ```text
 AWS SDK for Java 2.0
@@ -18649,6 +17119,16 @@ This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 ```
 
+### org.apache.httpcomponents.client5:httpclient5
+
+```text
+Apache HttpClient
+Copyright 1999-2021 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+```
+
 ### org.apache.httpcomponents:httpclient
 
 ```text
@@ -18664,6 +17144,26 @@ The Apache Software Foundation (http://www.apache.org/).
 ```text
 Apache HttpClient Mime
 Copyright 1999-2022 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+```
+
+### org.apache.httpcomponents.core5:httpcore5
+
+```text
+Apache HttpComponents Core HTTP/1.1
+Copyright 2005-2021 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+```
+
+### org.apache.httpcomponents.core5:httpcore5-h2
+
+```text
+Apache HttpComponents Core HTTP/2
+Copyright 2005-2021 The Apache Software Foundation
 
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
@@ -18845,11 +17345,11 @@ This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 ```
 
-### org.apache.lucene:lucene-analysis-common, org.apache.lucene:lucene-analysis-phonetic, org.apache.lucene:lucene-core, org.apache.lucene:lucene-facet, org.apache.lucene:lucene-highlighter, org.apache.lucene:lucene-join, org.apache.lucene:lucene-memory, org.apache.lucene:lucene-queries, org.apache.lucene:lucene-queryparser, org.apache.lucene:lucene-sandbox
+### org.apache.lucene:lucene-analysis-common, org.apache.lucene:lucene-analysis-phonetic, org.apache.lucene:lucene-backward-codecs, org.apache.lucene:lucene-core, org.apache.lucene:lucene-facet, org.apache.lucene:lucene-highlighter, org.apache.lucene:lucene-join, org.apache.lucene:lucene-memory, org.apache.lucene:lucene-queries, org.apache.lucene:lucene-queryparser, org.apache.lucene:lucene-sandbox
 
 ```text
 Apache Lucene
-Copyright 2001-2022 The Apache Software Foundation
+Copyright 2001-2024 The Apache Software Foundation
 
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
@@ -19375,21 +17875,11 @@ This product includes software developed by The Apache Software
 Foundation (http://www.apache.org/).
 ```
 
-### co.elastic.clients:elasticsearch-java
+### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client
 
 ```text
 Elasticsearch Java Client
 Copyright 2021 Elasticsearch B.V.
-```
-
-### com.fasterxml:classmate
-
-```text
-Java ClassMate library was originally written by Tatu Saloranta (tatu.saloranta@iki.fi)
-
-Other developers who have contributed code are:
-
-* Brian Langel
 ```
 
 ### com.fasterxml:classmate
@@ -19428,7 +17918,7 @@ This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 ```
 
-### io.micrometer:micrometer-commons, io.micrometer:micrometer-core, io.micrometer:micrometer-jakarta9, io.micrometer:micrometer-observation, io.micrometer:micrometer-registry-influx, io.micrometer:micrometer-registry-kairos, io.micrometer:micrometer-registry-prometheus, io.micrometer:micrometer-registry-prometheus-simpleclient, io.micrometer:micrometer-registry-statsd
+### io.micrometer:micrometer-commons, io.micrometer:micrometer-core, io.micrometer:micrometer-jakarta9, io.micrometer:micrometer-observation, io.micrometer:micrometer-registry-influx, io.micrometer:micrometer-registry-kairos, io.micrometer:micrometer-registry-prometheus, io.micrometer:micrometer-registry-statsd
 
 ```text
 Micrometer
@@ -19603,10 +18093,10 @@ limitations under the License.
 This software includes projects with other licenses -- see `doc/LICENSE.md`.
 ```
 
-### org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, spring-boot-jarmode-tools-3.5.15.jar
+### org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-data-commons, org.springframework.boot:spring-boot-data-elasticsearch, org.springframework.boot:spring-boot-elasticsearch, org.springframework.boot:spring-boot-health, org.springframework.boot:spring-boot-hibernate, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-jdbc, org.springframework.boot:spring-boot-jpa, org.springframework.boot:spring-boot-micrometer-metrics, org.springframework.boot:spring-boot-micrometer-observation, org.springframework.boot:spring-boot-persistence, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-sql, org.springframework.boot:spring-boot-tomcat, org.springframework.boot:spring-boot-transaction, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, spring-boot-jarmode-tools-4.0.9.jar
 
 ```text
-Spring Boot 3.5.15
+Spring Boot 4.0.9
 Copyright (c) 2012-2026 VMware, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -19628,8 +18118,8 @@ the License.
 ### org.springframework.data:spring-data-commons
 
 ```text
-Spring Data Commons 3.5.13 (2025.0.13)
-Copyright (c) [2010-2021] Pivotal Software, Inc.
+Spring Data Commons 4.0.7 (2025.1.7)
+Copyright (c) [2010-2026] Pivotal Software, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0 (the "License").
 You may not use this product except in compliance with the License.
@@ -19643,8 +18133,8 @@ conditions of the subcomponent's license, as noted in the LICENSE file.
 ### org.springframework.data:spring-data-elasticsearch
 
 ```text
-Spring Data Elasticsearch 5.5.13 (2025.0.13)
-Copyright (c) [2013-2022] Pivotal Software, Inc.
+Spring Data Elasticsearch 6.0.7 (2025.1.7)
+Copyright (c) [2013-2026] Pivotal Software, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0 (the "License").
 You may not use this product except in compliance with the License.
@@ -19655,11 +18145,11 @@ code for the these subcomponents is subject to the terms and
 conditions of the subcomponent's license, as noted in the LICENSE file.
 ```
 
-### org.springframework.data:spring-data-envers
+### org.springframework.data:spring-data-envers, org.springframework.data:spring-data-jpa
 
 ```text
-Spring Data Envers 2.6 M3 (2021.1.0)
-Copyright (c) 2015-2019 Pivotal Software, Inc.
+Spring Data JPA 4.0.7 (2025.1.7)
+Copyright (c) 2015-2026 Pivotal Software, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
 (the "License"). You may not use this product except in compliance with
@@ -19671,38 +18161,7 @@ these subcomponents is subject to the terms and conditions of the
 subcomponent's license, as noted in the license.txt file.
 ```
 
-### org.springframework.data:spring-data-jpa
-
-```text
-Spring Data JPA 2.7 M2 (2021.2.0)
-Copyright (c) [2011-2019] Pivotal Software, Inc.
-
-This product is licensed to you under the Apache License, Version 2.0 (the "License").
-You may not use this product except in compliance with the License.
-
-This product may include a number of subcomponents with
-separate copyright notices and license terms. Your use of the source
-code for the these subcomponents is subject to the terms and
-conditions of the subcomponent's license, as noted in the LICENSE file.
-```
-
-### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
-
-```text
-Spring Framework 6.2.19
-Copyright (c) 2002-2026 Pivotal, Inc.
-
-This product is licensed to you under the Apache License, Version 2.0
-(the "License"). You may not use this product except in compliance with
-the License.
-
-This product may include a number of subcomponents with separate
-copyright notices and license terms. Your use of the source code for
-these subcomponents is subject to the terms and conditions of the
-subcomponent's license, as noted in the license.txt file.
-```
-
-### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
+### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
 
 ```text
 Spring Framework 7.0.10
@@ -20680,7 +19139,7 @@ permitted.
 ### jakarta.persistence:jakarta.persistence-api
 
 ```text
-[//]: # " Copyright (c) 2019 Oracle and/or its affiliates. All rights reserved. "
+[//]: # " Copyright (c) 2019, 2023 Oracle and/or its affiliates. All rights reserved. "
 [//]: # "  "
 [//]: # " This program and the accompanying materials are made available under the "
 [//]: # " terms of the Eclipse Distribution License v. 1.0, which is available at "
@@ -20690,14 +19149,13 @@ permitted.
 
 # Notices for Jakarta Persistence
 
-This content is produced and maintained by the Jakarta Persistence
-project.
+This content is produced and maintained by the Jakarta Persistence project.
 
 * Project home: https://projects.eclipse.org/projects/ee4j.jpa
 
 ## Trademarks
 
- Jakarta Persistence is a trademark of the Eclipse Foundation.
+Jakarta Persistence is a trademark of the Eclipse Foundation.
 
 ## Copyright
 
@@ -20709,8 +19167,8 @@ source code repository logs.
 
 This program and the accompanying materials are made available under the terms
 of the Eclipse Public License v. 2.0 which is available at
-http://www.eclipse.org/legal/epl-2.0, or the Eclipse Distribution License v. 1.0
-which is available at http://www.eclipse.org/org/documents/edl-v10.php.
+https://www.eclipse.org/legal/epl-2.0, or the Eclipse Distribution License v1.0
+which is available at https://www.eclipse.org/org/documents/edl-v10.php.
 
 SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
 
@@ -20718,7 +19176,7 @@ SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
 
 The project maintains the following source code repositories:
 
-* https://github.com/eclipse-ee4j/jpa-api
+* https://github.com/jakartaee/persistence
 
 ## Third-party Content
 

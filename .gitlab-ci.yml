@@ -160,7 +160,7 @@ package:
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
-    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests
+    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests -DskipITs
     - ./mvnw $MAVEN_CLI_OPTS package -pl viscorunner -DskipTests
     - sh scripts/ci/stage-publish.sh "$VERSION"
   artifacts:
@@ -200,7 +200,7 @@ integration-test:
   script:
     - VERSION=$(sh scripts/ci/version.sh)
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
-    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests
+    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests -DskipITs
     - ./mvnw $MAVEN_CLI_OPTS verify   -pl viscorunner
   <<: *on-main-or-release
 
