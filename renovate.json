@@ -19,9 +19,7 @@
   "labels": [
     "dependencies"
   ],
-  "baseBranches": [
-    "main"
-  ],
+  "baseBranchPatterns": ["main", "/^release\\/([2-9]|[1-9][0-9]+)\\.[0-9]+$/"],
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "dependencyDashboard": true,
@@ -153,6 +151,20 @@
         "docker"
       ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Release branches (release/M.m from 2.0 on) get one kind of update: a Frank!Framework patch release of the line they build on (10.3.0 -> 10.3.1). Everything else is off there. Merging it starts the next patch release of that line (viscoFoundry docs/ops/release-numbering.md).",
+      "matchBaseBranches": ["/^release\\//"],
+      "enabled": false
+    },
+    {
+      "description": "The Frank!Framework patch on a release branch: one merge request, proposed 3 days after Frank!Framework's release (the mirror builds it nightly). Check Frank!Framework's release for a newer Ladybug and move that in the same merge request.",
+      "matchBaseBranches": ["/^release\\//"],
+      "matchPackageNames": ["/^org\\.frankframework[:.]/"],
+      "matchUpdateTypes": ["patch"],
+      "enabled": true,
+      "groupName": "Frank!Framework patch",
+      "dependencyDashboardApproval": false
     }
   ]
 }
