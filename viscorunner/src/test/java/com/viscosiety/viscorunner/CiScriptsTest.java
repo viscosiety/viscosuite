@@ -448,6 +448,18 @@ class CiScriptsTest {
 	}
 
 	@Test
+	void aReleasePrepBranchIsAnOrdinaryBranch() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null), Map.of("CI_COMMIT_BRANCH", "release/2.0.0-prep"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void anyOtherReleaseSlashBranchIsAnOrdinaryBranch() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null), Map.of("CI_COMMIT_BRANCH", "release/foo"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
 	void aReleaseBranchOnAFrankFrameworkReleasePasses() throws Exception {
 		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1", null), Map.of("CI_COMMIT_BRANCH", "release/2.0"));
 		assertEquals(0, r.exit(), r.err());

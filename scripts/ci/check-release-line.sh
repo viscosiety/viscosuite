@@ -57,11 +57,14 @@ esac
 branch="${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-}}"
 tag=$(printf '%s' "${CI_COMMIT_TAG:-}" | sed -n 's/^v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$/\1/p')
 strict=""
+# Only a branch exactly release/<digits>.<digits> is a release line; release/2.0.0-prep or release/foo is ordinary.
 case "$branch" in
   release/*)
     want="${branch#release/}"
-    [ "$want" = "$line" ] || fail "$props: visco.line is $line, but this is branch $branch; expected visco.line=$want"
-    strict=1
+    if printf '%s\n' "$want" | grep -Eq '^[0-9]+\.[0-9]+$'; then
+      [ "$want" = "$line" ] || fail "$props: visco.line is $line, but this is branch $branch; expected visco.line=$want"
+      strict=1
+    fi
     ;;
 esac
 [ -z "$tag" ] || strict=1
