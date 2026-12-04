@@ -362,4 +362,190 @@ class CiScriptsTest {
 		assertTrue(r.err().contains("already published with another content"), r.err());
 		assertEquals(0, Files.readAllLines(log).size());
 	}
+
+	// ---- check-release-line.sh: version numbers follow the branch's release line (viscoFoundry docs/ops/release-numbering.md)
+
+	static final String CHECK_LINE_SH = REPO.resolve("scripts/ci/check-release-line.sh").toString();
+	static final String LINE_21 = "# main, until Frank!Framework 10.4 is released\nvisco.line=2.1\nfrank.line=10.4\n";
+	static final String LINE_20 = "visco.line=2.0\nfrank.line=10.3\n";
+
+	static String linePom(String version, String ff, String suite) {
+		return "<project>\n  <version>" + version + "</version>\n  <properties>\n"
+				+ "    <frankframework.version>" + ff + "</frankframework.version>\n"
+				+ (suite == null ? "" : "    <viscosuite.version>" + suite + "</viscosuite.version>\n")
+				+ "  </properties>\n</project>\n";
+	}
+
+	static Run checkLine(String props, String pom, Map<String, String> env) throws Exception {
+		return checkLine(props, pom, Map.of(), env);
+	}
+
+	/** {@code modules}: more pom files under the repository root, path relative to it -> content. */
+	static Run checkLine(String props, String pom, Map<String, String> modules, Map<String, String> env) throws Exception {
+		Path dir = Files.createTempDirectory("release-line");
+		if (props != null) Files.writeString(dir.resolve("release-line.properties"), props);
+		Files.writeString(dir.resolve("pom.xml"), pom);
+		for (Map.Entry<String, String> m : modules.entrySet()) {
+			Path f = dir.resolve(m.getKey());
+			Files.createDirectories(f.getParent());
+			Files.writeString(f, m.getValue());
+		}
+		// ViscoForge's test job exports SUITE_VERSION; sh() keeps it, so an empty value stands for "not given"
+		// (the script then reads the pom's viscosuite.version).
+		Map<String, String> e = new java.util.HashMap<>(env);
+		e.putIfAbsent("SUITE_VERSION", "");
+		return sh(dir, e, "/bin/sh", CHECK_LINE_SH);
+	}
+
+	@Test
+	void mainOnTheNextLinePasses() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", null), Map.of("CI_COMMIT_BRANCH", "main"));
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(r.out().contains("line 2.1"), r.out());
+	}
+
+	@Test
+	void aMissingPropertiesFileIsRefused() throws Exception {
+		Run r = checkLine(null, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", null), Map.of());
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("release-line.properties not found"), r.err());
+	}
+
+	@Test
+	void aPomOffTheLineIsRefused() throws Exception {
+		Run r = checkLine(LINE_21, linePom("1.4.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", null), Map.of());
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("1.4.0-SNAPSHOT") && r.err().contains("2.1"), r.err());
+	}
+
+	@Test
+	void aFrankFrameworkOffTheLineIsRefused() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.3.0", null), Map.of());
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("10.3.0") && r.err().contains("10.4"), r.err());
+	}
+
+	@Test
+	void aNightlyFrankFrameworkOnAReleaseBranchIsRefused() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null), Map.of("CI_COMMIT_BRANCH", "release/2.0"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("not a Frank!Framework release"), r.err());
+	}
+
+	@Test
+	void aMergeRequestIntoAReleaseBranchIsCheckedLikeTheBranch() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null),
+				Map.of("CI_MERGE_REQUEST_TARGET_BRANCH_NAME", "release/2.0"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("not a Frank!Framework release"), r.err());
+	}
+
+	@Test
+	void aReleaseBranchOfAnotherLineIsRefused() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1", null), Map.of("CI_COMMIT_BRANCH", "release/2.1"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("visco.line=2.1"), r.err());
+	}
+
+	@Test
+	void aReleasePrepBranchIsAnOrdinaryBranch() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null), Map.of("CI_COMMIT_BRANCH", "release/2.0.0-prep"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void anyOtherReleaseSlashBranchIsAnOrdinaryBranch() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null), Map.of("CI_COMMIT_BRANCH", "release/foo"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void aReleaseBranchOnAFrankFrameworkReleasePasses() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1", null), Map.of("CI_COMMIT_BRANCH", "release/2.0"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void aReleaseTagOnAFrankFrameworkReleasePasses() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.0-SNAPSHOT", "10.3.0", null), Map.of("CI_COMMIT_TAG", "v2.0.0"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void aReleaseTagOnANightlyIsRefused() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.0-SNAPSHOT", "10.3.1-20261201.abc123def", null), Map.of("CI_COMMIT_TAG", "v2.0.0"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("not a Frank!Framework release"), r.err());
+	}
+
+	@Test
+	void aViscoForgePinOnTheLinePasses() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", "2.1.0-2701"), Map.of("CI_COMMIT_BRANCH", "main"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void theSuiteVersionOfThePipelineWinsOverThePom() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", "2.1.0-2701"),
+				Map.of("CI_COMMIT_BRANCH", "main", "SUITE_VERSION", "1.4.0-2618"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("1.4.0-2618") && r.err().contains("2.1"), r.err());
+	}
+
+	@Test
+	void aViscoForgeTagOnTheSameSuiteNumberPasses() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.0-SNAPSHOT", "10.3.0", "2.0.0"), Map.of("CI_COMMIT_TAG", "v2.0.0"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void aViscoForgeTagOnAnotherSuiteNumberIsRefused() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.0", "2.0.0"), Map.of("CI_COMMIT_TAG", "v2.0.1"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("same number"), r.err());
+	}
+
+	static String modulePom(String ff) {
+		return "<project>\n  <parent><version>2.1.0-SNAPSHOT</version></parent>\n  <properties>\n"
+				+ "    <frankframework.version>" + ff + "</frankframework.version>\n  </properties>\n</project>\n";
+	}
+
+	@Test
+	void aModuleOnAnotherFrankFrameworkIsRefused() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", null),
+				Map.of("viscolink/pom.xml", modulePom("10.3.0")), Map.of("CI_COMMIT_BRANCH", "main"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("viscolink/pom.xml") && r.err().contains("10.3.0")
+				&& r.err().contains("10.4.0-20261125.5e30e4cbe"), r.err());
+	}
+
+	@Test
+	void aModuleDecidesTheVersionWhenItIsTheOnlyOne() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "${frankframework.version}", null),
+				Map.of("packs/health/pom.xml", modulePom("10.3.0")), Map.of("CI_COMMIT_BRANCH", "main"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("packs/health/pom.xml") && r.err().contains("10.3.0"), r.err());
+	}
+
+	@Test
+	void aPropertyReferenceInAModuleIsIgnored() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", null),
+				Map.of("ff-extensions/pom.xml", modulePom("${frankframework.version}")), Map.of("CI_COMMIT_BRANCH", "main"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void aPomUnderTargetIsIgnored() throws Exception {
+		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", null),
+				Map.of("viscolink/target/unpacked/pom.xml", modulePom("10.3.0")), Map.of("CI_COMMIT_BRANCH", "main"));
+		assertEquals(0, r.exit(), r.err());
+	}
+
+	@Test
+	void aModuleOnANightlyIsRefusedOnAReleaseBranch() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "${frankframework.version}", null),
+				Map.of("viscolink/pom.xml", modulePom("10.3.1-20261201.abc123def")), Map.of("CI_COMMIT_BRANCH", "release/2.0"));
+		assertEquals(1, r.exit());
+		assertTrue(r.err().contains("not a Frank!Framework release") && r.err().contains("viscolink/pom.xml"), r.err());
+	}
 }

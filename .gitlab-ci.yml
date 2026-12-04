@@ -99,6 +99,8 @@ test:
   tags: [docker]
   script:
     - sh scripts/ci/check-changelog.sh
+    # Version numbers follow the release line in release-line.properties (viscoFoundry docs/ops/release-numbering.md).
+    - sh scripts/ci/check-release-line.sh
     # Every Frank!Framework classpath override under viscolink/src/main/java/org/frankframework/ is
     # registered in VISCO-OVERRIDES.md with its version, reason and removal condition.
     - sh scripts/ci/check-overrides.sh
