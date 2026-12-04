@@ -18,7 +18,7 @@
 		     (ladybug.version is read by the dependencyManagement block copied below.) -->
 		<frankframework.version>10.4.0-20261125.5e30e4cbe</frankframework.version>
 		<ladybug.version>4.1-20261105.111401</ladybug.version>
-		<hapi.version>8.12.1</hapi.version>
+		<hapi.version>9.0.0</hapi.version>
 		<junit.version>5.14.4</junit.version>
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
@@ -232,6 +232,18 @@
 		<dependency>
 			<groupId>com.fasterxml.jackson.datatype</groupId>
 			<artifactId>jackson-datatype-jsr310</artifactId>
+			<scope>provided</scope>
+		</dependency>
+		<!-- Jackson 3: HAPI FHIR 9 uses it; the WAR ships it already (jackson-core 3 goes with this
+		     subtree). HAPI also names jackson-annotations directly, so that one is listed too. -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>tools.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>

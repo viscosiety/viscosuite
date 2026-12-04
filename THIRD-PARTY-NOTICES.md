@@ -413,7 +413,7 @@ mark parts under different licences. See also `NOTICE`.
 
 | Library | Version | Licence |
 |---|---|---|
-| com.fasterxml.jackson.core:jackson-annotations | 2.22 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-annotations | 2.21 | Apache-2.0 |
 | io.fabric8:kubernetes-client-api | 8.0.0 | Apache-2.0 |
 | io.fabric8:kubernetes-client | 8.0.0 | Apache-2.0 |
 | io.fabric8:kubernetes-httpclient-jdk | 8.0.0 | Apache-2.0 |
@@ -877,30 +877,30 @@ mark parts under different licences. See also `NOTICE`.
 
 | Library | Version | Licence |
 |---|---|---|
-| ca.uhn.hapi.fhir:hapi-fhir-base | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-converter | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation | 8.12.1 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.convertors | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2016may | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3.support | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.model | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.r4 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.r4b | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.r5 | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.support | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.utilities | 6.9.12 | Apache-2.0 |
-| ca.uhn.hapi.fhir:org.hl7.fhir.validation | 6.9.12 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-base | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-converter | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.convertors | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2016may | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu2 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3.support | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.dstu3 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.model | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.r4 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.r4b | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.r5 | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.support | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.utilities | 6.10.3 | Apache-2.0 |
+| ca.uhn.hapi.fhir:org.hl7.fhir.validation | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi:hapi-base | 2.5.1 | MPL-1.1 |
 | ca.uhn.hapi:hapi-structures-v23 | 2.5.1 | MPL-1.1 |
 | ca.uhn.hapi:hapi-structures-v24 | 2.5.1 | MPL-1.1 |
@@ -7939,7 +7939,7 @@ Apache License
    limitations under the License.
 ```
 
-### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
+### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
 
 ```text
 Apache License
@@ -14318,7 +14318,7 @@ You may obtain a copy of the License at:
 http://www.apache.org/licenses/LICENSE-2.0
 ```
 
-### com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, tools.jackson.dataformat:jackson-dataformat-yaml
+### com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, com.visco:viscorunner, tools.jackson.dataformat:jackson-dataformat-yaml
 
 ```text
 This copy of Jackson JSON processor YAML module is licensed under the
@@ -15031,7 +15031,7 @@ in some artifacts (usually source distributions); but is always available
 from the source code management (SCM) system project uses.
 ```
 
-### com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-databind, com.visco:viscorunner
+### com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-databind
 
 ```text
 # Jackson JSON processor
@@ -15214,7 +15214,7 @@ Copyright 2018-2020 Raffaello Giulietti
 See Schubfach-LICENSE.
 ```
 
-### com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-properties, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, tools.jackson.dataformat:jackson-dataformat-yaml
+### com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-properties, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, com.visco:viscorunner, tools.jackson.dataformat:jackson-dataformat-yaml
 
 ```text
 # Jackson JSON processor

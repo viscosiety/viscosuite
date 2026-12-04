@@ -11,7 +11,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 - ViscoStore runs on HAPI FHIR 9.0.0 (was 8.12.1), which brings Spring Framework 7, Spring Boot 4 and
   Hibernate 7. This removes two critical weaknesses in the web framework (CVE-2026-47884, CVE-2026-47890)
   that had no fix on the older line. An existing ViscoStore database needs no migration: it is used as it
-  is. The healthcare pack inside the runtime stays on HAPI FHIR 8.12.1.
+  is. The healthcare pack inside the runtime moves to HAPI FHIR 9.0.0 too, so store and pack stay on one
+  version.
 - `THIRD-PARTY-NOTICES.md` lists every third-party library each component ships, with its licence, the
   licence texts and the NOTICE files the libraries carry. It is generated from the built artifacts
   (`sh scripts/third-party-notices.sh`), checked in CI, shipped in the images at
@@ -101,6 +102,11 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   afterwards. From HAPI's notes: a code from a CodeSystem the store does not hold no longer counts as
   valid; ValueSets expanded before the upgrade keep their stored expansion until
   `$invalidate-expansion`; resources with a `Timing` need `$reindex` for correct date searches.
+- Healthcare pack: HAPI FHIR `8.12.1` → `9.0.0` (`hapi.version`), FHIR core `6.9.12` → `6.10.3`. The pack
+  marks Jackson 3 (`tools.jackson.core:jackson-databind`) and `jackson-annotations` as provided: HAPI 9
+  brings them, and the runtime already ships them. The health class-path golden changes in 24 version
+  lines (12 `hapi-fhir-*`, 12 `org.hl7.fhir.*`); no jar added or removed. `FhirValidatorPipe` follows
+  HAPI 9's rule that a code from a CodeSystem it does not know is not valid.
 - CI: the package and integration-test jobs build with `-DskipTests -DskipITs`; with the HAPI 9 parent
   `-DskipTests` alone no longer skips ViscoStore's integration tests.
 - Version numbers follow Frank!Framework (README, "Version numbers"): `main` is now 2.1.0, the line on

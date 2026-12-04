@@ -107,7 +107,7 @@
       "dependencyDashboardApproval": false
     },
     {
-      "description": "HAPI FHIR patch and minor updates in one merge request: the store (its hapi-fhir parent, 9.x) and the healthcare pack (hapi.version, 8.x until the pack moves to Spring 7 libraries); ViscoForge's pack must follow the healthcare pack by hand.",
+      "description": "HAPI FHIR is one version for the store (its hapi-fhir parent in viscostore/pom.xml) and the healthcare pack (hapi.version); ViscoForge's pack must follow it by hand.",
       "matchPackageNames": [
         "/^ca\\.uhn\\.hapi\\.fhir:/"
       ],
