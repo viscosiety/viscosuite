@@ -521,12 +521,12 @@ mark parts under different licences. See also `NOTICE`.
 | com.carrotsearch:hppc | 0.10.0 | Apache-2.0 |
 | com.ethlo.time:itu | 1.14.0 | Apache-2.0 |
 | com.fasterxml.jackson.core:jackson-annotations | 2.21 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-core | 2.21.6 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-databind | 2.21.6 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-core | 2.21.7 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-databind | 2.21.7 | Apache-2.0 |
 | com.fasterxml.jackson.dataformat:jackson-dataformat-toml | 2.15.2 | Apache-2.0 |
-| com.fasterxml.jackson.dataformat:jackson-dataformat-yaml | 2.21.6 | Apache-2.0 |
+| com.fasterxml.jackson.dataformat:jackson-dataformat-yaml | 2.21.7 | Apache-2.0 |
 | com.fasterxml.jackson.datatype:jackson-datatype-jdk8 | 2.21.4 | Apache-2.0 |
-| com.fasterxml.jackson.datatype:jackson-datatype-jsr310 | 2.21.6 | Apache-2.0 |
+| com.fasterxml.jackson.datatype:jackson-datatype-jsr310 | 2.21.7 | Apache-2.0 |
 | com.fasterxml.jackson.module:jackson-module-jsonSchema | 2.21.4 | Apache-2.0 |
 | com.fasterxml.jackson.module:jackson-module-parameter-names | 2.21.4 | Apache-2.0 |
 | com.fasterxml.woodstox:woodstox-core | 6.4.0 | Apache-2.0 |
@@ -856,8 +856,8 @@ mark parts under different licences. See also `NOTICE`.
 | software.amazon.awssdk:utils | 2.26.4 | Apache-2.0 |
 | software.amazon.eventstream:eventstream | 1.0.1 | Apache-2.0 |
 | spring-boot-jarmode-tools-3.5.15.jar | | Apache-2.0 |
-| tools.jackson.core:jackson-core | 3.1.6 | Apache-2.0 |
-| tools.jackson.core:jackson-databind | 3.1.6 | Apache-2.0 |
+| tools.jackson.core:jackson-core | 3.1.7 | Apache-2.0 |
+| tools.jackson.core:jackson-databind | 3.1.7 | Apache-2.0 |
 
 ## Healthcare pack (overlay)
 

@@ -23,6 +23,13 @@
         <postgresql.version>42.7.15</postgresql.version>
         <tomcat_embed_version>10.1.62</tomcat_embed_version>
         <logback_version>1.5.25</logback_version>
+        <!-- Jackson above the HAPI 8.12.1 parent's 2.21.6 / 3.1.6: 2.21.7 and 3.1.7 are the first patch
+             releases with the fixes for CVE-2026-89407, -89425, -91776 and -91777 (denial of service on
+             crafted JSON). These are the parent's own property names. Drop the three lines once the HAPI
+             parent manages these versions or newer. -->
+        <jackson_version>2.21.7</jackson_version>
+        <jackson_databind_version>2.21.7</jackson_databind_version>
+        <jackson3_version>3.1.7</jackson3_version>
     </properties>
 
     <parent>
