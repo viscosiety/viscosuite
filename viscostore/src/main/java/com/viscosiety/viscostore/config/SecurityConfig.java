@@ -23,7 +23,7 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 /**
  * HTTP Basic auth for all FHIR endpoints.
@@ -56,19 +56,23 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        // Paths are relative to the context path and independent of which servlet serves them
+        // (the FHIR servlet at /fhir, the DispatcherServlet at /tester). Spring Security 7 removed
+        // AntPathRequestMatcher; PathPatternRequestMatcher matches the same way for these patterns.
+        PathPatternRequestMatcher.Builder path = PathPatternRequestMatcher.withDefaults();
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    new AntPathRequestMatcher("/fhir/metadata"),
-                    new AntPathRequestMatcher("/tester/actuator/health"),
-                    new AntPathRequestMatcher("/tester/actuator/health/**"))
+                    path.matcher("/fhir/metadata"),
+                    path.matcher("/tester/actuator/health"),
+                    path.matcher("/tester/actuator/health/**"))
                 .permitAll()
                 // First match wins: these sit under /tester but are not the tester UI
                 .requestMatchers(
-                    new AntPathRequestMatcher("/tester/actuator/**"),
-                    new AntPathRequestMatcher("/tester/websocket/**"))
+                    path.matcher("/tester/actuator/**"),
+                    path.matcher("/tester/websocket/**"))
                 .authenticated()
-                .requestMatchers(new AntPathRequestMatcher("/tester/**"))
+                .requestMatchers(path.matcher("/tester/**"))
                 .permitAll()
                 .anyRequest().authenticated()
             )

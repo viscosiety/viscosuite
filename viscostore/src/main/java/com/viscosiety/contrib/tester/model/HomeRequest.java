@@ -33,6 +33,7 @@ import com.viscosiety.contrib.tester.Controller;
 import com.viscosiety.contrib.tester.TesterConfig;
 import jakarta.annotation.Nullable;
 import jakarta.servlet.http.HttpServletRequest;
+import org.apache.commons.lang3.Validate;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.ArrayList;
@@ -102,6 +103,8 @@ public class HomeRequest {
 		} else {
 			retVal = theConfig.getIdToServerBase().get(myServerId);
 		}
+
+		Validate.notNull(retVal, "No definition for server: %s", myServerId);
 
 		if (retVal.contains("${serverBase}")) {
 			IncomingRequestAddressStrategy strategy = new IncomingRequestAddressStrategy();
