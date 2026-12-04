@@ -1,11 +1,21 @@
 # Changelog
 
 All notable changes to ViscoSuite are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com); versions follow
-[semantic versioning](https://semver.org) (from 1.0.0: breaking changes bump the
-major version).
+[Keep a Changelog](https://keepachangelog.com). Versions up to 1.x followed
+[semantic versioning](https://semver.org); from 2.0.0 on the first two numbers follow
+the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
+
+## [2.0.0] — 2026-12-04
+
+### In short
+Same code as ViscoSuite 1.3.8, with a new number: from now on ViscoSuite and ViscoForge carry one
+version number, following Frank!Framework (2.0 is built on Frank!Framework 10.3). Nothing to do.
+
+### Changed
+- Version numbers follow Frank!Framework (README, "Version numbers"); CI checks them against
+  `release-line.properties`.
 
 ## [1.3.8] — 2026-12-04
 
