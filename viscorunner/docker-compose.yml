@@ -89,7 +89,7 @@ services:
       - ladybug-testtool:/usr/local/tomcat/logs
 
   postgres:
-    image: postgres:16
+    image: registry.git.viscosiety.com/public-applications/viscosuite/viscodb:latest
     container_name: postgres
     environment:
       POSTGRES_USER: visco
