@@ -319,9 +319,9 @@ that keep their own licences (see License).
 
 ## Version numbers
 
-ViscoSuite and ViscoForge are released together, with one number: ViscoSuite 2.0.3 and ViscoForge 2.0.3
-are built on the same ViscoSuite code. The first two numbers follow the Frank!Framework minor the release
-is built on:
+From 2.0.0 on (planned; the first 2.x release is not out yet) ViscoSuite and ViscoForge are released
+together, with one number: ViscoSuite 2.0.3 and ViscoForge 2.0.3 will be built on the same ViscoSuite code.
+The first two numbers follow the Frank!Framework minor the release is built on:
 
 | Frank!Framework | ViscoSuite / ViscoForge |
 |-----------------|-------------------------|
@@ -342,8 +342,11 @@ is built on:
 
 ## Versioning and compatibility
 
-ViscoSuite follows semantic versioning (from 1.0.0: breaking changes bump the major version).
-The latest release is **v1.3.0** (2026-11-22). It builds on Frank!Framework 10.3.0 and runs on Java 25. Each release documents what changed in the
+Releases up to 1.x followed semantic versioning (breaking changes bumped the major version). From 2.0.0 on
+the numbers follow the Frank!Framework minor instead (see "Version numbers"); a change that breaks existing
+configurations comes with a new Frank!Framework minor, so with a new line. The released versions, their
+Frank!Framework and Java versions are listed on the
+[releases page](https://github.com/viscosiety/viscosuite/releases). Each release documents what changed in the
 [changelog](https://github.com/viscosiety/viscosuite/blob/main/CHANGELOG.md); every version there starts
 with a short plain-language summary ("In short"). The changelog is also published with each release as its
 release notes (`viscosuite-release-<version>-notes.md` beside the release's component list).

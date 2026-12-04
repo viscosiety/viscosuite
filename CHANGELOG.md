@@ -1,9 +1,9 @@
 # Changelog
 
 All notable changes to ViscoSuite are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com); versions follow
-[semantic versioning](https://semver.org) (from 1.0.0: breaking changes bump the
-major version).
+[Keep a Changelog](https://keepachangelog.com). Versions up to 1.x followed
+[semantic versioning](https://semver.org); from 2.0.0 on the first two numbers follow
+the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
