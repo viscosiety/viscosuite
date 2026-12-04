@@ -41,7 +41,7 @@
     {
       "id": "postgres",
       "kind": "container",
-      "image": "docker.io/library/postgres",
+      "image": "${POSTGRES_IMAGE}",
       "version": "16",
       "digest": "${POSTGRES_DIGEST}",
       "requires": [],

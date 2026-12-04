@@ -13,6 +13,10 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   that had no fix on the older line. An existing ViscoStore database needs no migration: it is used as it
   is. The healthcare pack inside the runtime moves to HAPI FHIR 9.0.0 too, so store and pack stay on one
   version.
+- The suite stack's database runs a new image, `viscodb` (PostgreSQL 16 on Ubuntu 24.04, without gosu, as an
+  ordinary user from the start). The first start on an existing database reindexes it once. Going back to an
+  older release afterwards needs a manual reindex. The release list's `postgres` entry points at it instead of
+  Docker Hub's `postgres:16`.
 - `THIRD-PARTY-NOTICES.md` lists every third-party library each component ships, with its licence, the
   licence texts and the NOTICE files the libraries carry. It is generated from the built artifacts
   (`sh scripts/third-party-notices.sh`), checked in CI, shipped in the images at
@@ -109,6 +113,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   HAPI 9's rule that a code from a CodeSystem it does not know is not valid.
 - CI: the package and integration-test jobs build with `-DskipTests -DskipITs`; with the HAPI 9 parent
   `-DskipTests` alone no longer skips ViscoStore's integration tests.
+- New image `viscodb` (`viscodb/`), built and smoke-tested in CI; the release list's `postgres` entry points at it
+  instead of Docker Hub's `postgres:16`.
 - Version numbers follow Frank!Framework (README, "Version numbers"): `main` is now 2.1.0, the line on
   Frank!Framework 10.4. CI checks the poms against `release-line.properties`.
 - Frank!Framework `10.3.0` → `10.4.0-20261125.5e30e4cbe`, Ladybug `4.1-20261005.165608` →

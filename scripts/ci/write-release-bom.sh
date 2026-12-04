@@ -6,7 +6,7 @@
 #                    none as on GitLab 19.4, of the file as downloaded), so the BOM pins what the registry
 #                    really serves, not what we uploaded
 #   BASE_DIGEST      the multi-arch manifest digest of viscobase:<version> (container registry API)
-#   POSTGRES_DIGEST  docker buildx imagetools inspect of postgres:16 at release time
+#   POSTGRES_IMAGE   $CI_REGISTRY_IMAGE/viscodb; POSTGRES_DIGEST its multi-arch manifest digest of :<version>
 # Then proves anonymous pull (a public project; the Standard edition fetches without a token): one
 # package file is fetched WITHOUT a token and must answer 200 with the pinned sha256.
 # Last, CHANGELOG.md is uploaded beside the BOM as viscosuite-release-<version>-notes.md (the release notes
@@ -29,13 +29,16 @@ BASE_IMAGE="${CI_REGISTRY_IMAGE:?}/viscobase"
 repo_id=$(api "$API/registry/repositories" | jq -r '.[] | select(.name == "viscobase") | .id')
 BASE_DIGEST=$(api "$API/registry/repositories/$repo_id/tags/$VERSION" | jq -r '.digest')
 case "$BASE_DIGEST" in sha256:*) ;; *) echo "write-release-bom: no digest for viscobase:$VERSION" >&2; exit 1 ;; esac
-POSTGRES_DIGEST=$(docker buildx imagetools inspect docker.io/library/postgres:16 --format '{{json .Manifest.Digest}}' | tr -d '"')
-case "$POSTGRES_DIGEST" in sha256:*) ;; *) echo "write-release-bom: no digest for postgres:16" >&2; exit 1 ;; esac
+POSTGRES_IMAGE="${CI_REGISTRY_IMAGE:?}/viscodb"
+db_repo_id=$(api "$API/registry/repositories" | jq -r '.[] | select(.name == "viscodb") | .id')
+POSTGRES_DIGEST=$(api "$API/registry/repositories/$db_repo_id/tags/$VERSION" | jq -r '.digest')
+case "$POSTGRES_DIGEST" in sha256:*) ;; *) echo "write-release-bom: no digest for viscodb:$VERSION" >&2; exit 1 ;; esac
 
-jq --arg v "$VERSION" --arg img "$BASE_IMAGE" --arg bd "$BASE_DIGEST" --arg ss "$SHA_STORE" --arg sp "$SHA_PACK_HEALTH" --arg pd "$POSTGRES_DIGEST" '
+jq --arg v "$VERSION" --arg img "$BASE_IMAGE" --arg bd "$BASE_DIGEST" --arg ss "$SHA_STORE" --arg sp "$SHA_PACK_HEALTH" --arg pd "$POSTGRES_DIGEST" --arg pi "$POSTGRES_IMAGE" '
   walk(if type == "string" then
          gsub("\\$\\{VERSION\\}"; $v) | gsub("\\$\\{BASE_IMAGE\\}"; $img) | gsub("\\$\\{BASE_DIGEST\\}"; $bd)
          | gsub("\\$\\{SHA_STORE\\}"; $ss) | gsub("\\$\\{SHA_PACK_HEALTH\\}"; $sp) | gsub("\\$\\{POSTGRES_DIGEST\\}"; $pd)
+         | gsub("\\$\\{POSTGRES_IMAGE\\}"; $pi)
        else . end)' viscorunner/release/viscosuite-release.template.json > "$out"
 grep -q '\${' "$out" && { echo "write-release-bom: unfilled placeholder in $out" >&2; grep -n '\${' "$out" >&2; exit 1; }
 

@@ -302,6 +302,7 @@ pulls. The published images:
 | `viscolink` | Healthcare pack, no store (ViscoLink only) | `<sha>`, `<version>`, `latest` |
 | `viscolink` | Core: `viscobase` under another name | `<sha>-core`, `<version>-core`, `latest-core` |
 | `viscostore` | the standalone FHIR server | `<sha>`, `<version>`, `latest` |
+| `viscodb` | the suite stack's database: PostgreSQL 16, see `viscodb/README.md` | `<sha>`, `<version>`, `latest` |
 
 The image name `viscorunner` means the suite (ViscoLink plus ViscoStore), not the packaging in
 general. Other combinations, such as Core with ViscoStore, are not published as images; a hosted platform composes them from the same components.

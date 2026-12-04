@@ -99,7 +99,10 @@ class ReleaseTemplateTest {
     @Test
     void postgresIsPinnedByDigestAtReleaseTime() throws IOException {
         JsonNode pg = template().get("components").get(2);
-        assertEquals("docker.io/library/postgres", pg.get("image").asText());
+        // viscodb (viscodb/), image and digest filled in by write-release-bom.sh at release time
+        assertEquals("postgres", pg.get("id").asText());
+        assertEquals("container", pg.get("kind").asText());
+        assertEquals("${POSTGRES_IMAGE}", pg.get("image").asText());
         assertEquals("16", pg.get("version").asText());
         assertEquals("${POSTGRES_DIGEST}", pg.get("digest").asText());
     }
