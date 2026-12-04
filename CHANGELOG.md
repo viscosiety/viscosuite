@@ -77,6 +77,8 @@ major version).
   needed no re-sync.
 
 ### Changed
+- Version numbers follow Frank!Framework (README, "Version numbers"): `main` is now 2.1.0, the line on
+  Frank!Framework 10.4. CI checks the poms against `release-line.properties`.
 - Frank!Framework `10.3.0` → `10.4.0-20261125.5e30e4cbe`, Ladybug `4.1-20261005.165608` →
   `4.1-20261105.111401` (the build that commit uses); `FrankConfig.xsd` refreshed in all three copies;
   the health class-path golden follows the transitive version moves (no jar added or removed).
