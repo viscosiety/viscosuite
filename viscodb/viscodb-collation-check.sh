@@ -16,6 +16,8 @@ if ! pg_ctl -D "${PGDATA:?}" -w -t 600 -l "$sock/check.log" \
 fi
 trap 'pg_ctl -D "$PGDATA" -m fast -w stop >/dev/null' EXIT
 psql_() { psql -X -v ON_ERROR_STOP=1 -h "$sock" -U "$user" -Atq "$@"; }
+# Capture first: a failure inside a process substitution would not stop the script.
+rows=$(psql_ -d postgres -c "select datname, datcollversion, pg_database_collation_actual_version(oid) from pg_database where datcollversion is not null and datcollversion <> pg_database_collation_actual_version(oid) order by datname")
 while IFS='|' read -r db old new; do
   [ -n "$db" ] || continue
   t0=$(date +%s)
@@ -24,4 +26,4 @@ while IFS='|' read -r db old new; do
   fi
   printf 'ALTER DATABASE :"db" REFRESH COLLATION VERSION;\n' | psql_ -d postgres -v db="$db" >/dev/null
   echo "viscodb: $db collation $old -> $new, reindexed in $(( $(date +%s) - t0 )) s"
-done < <(psql_ -d postgres -c "select datname, datcollversion, pg_database_collation_actual_version(oid) from pg_database where datcollversion is not null and datcollversion <> pg_database_collation_actual_version(oid) order by datname")
+done <<< "$rows"

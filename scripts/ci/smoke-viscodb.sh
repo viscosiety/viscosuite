@@ -30,7 +30,7 @@ docker network create "$net" >/dev/null
 
 # 4. image facts
 [ "$(docker run --rm --entrypoint id "$IMAGE" -u)" = 999 ] || fail "image user is not 999"
-[ -z "$(docker run --rm --entrypoint find "$IMAGE" / -xdev -type f -perm /6000 2>/dev/null)" ] || fail "setuid/setgid files present"
+[ -z "$(docker run --rm --user 0 --entrypoint find "$IMAGE" / -xdev -type f -perm /6000)" ] || fail "setuid/setgid files present"
 minor=$(docker run --rm --entrypoint postgres "$IMAGE" --version | sed -n 's/.* 16\.\([0-9][0-9]*\).*/\1/p')
 [ "${minor:-0}" -ge 10 ] || fail "PostgreSQL 16.10 or newer needed, got 16.${minor:-?}"
 want=$(sed -n 's/^sha256=//p' viscodb/SOURCE)
