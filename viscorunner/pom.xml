@@ -128,18 +128,34 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- HAPI FHIR REST client + R4 model (used by LabEnrichmentIT to seed/read resources) -->
+		<!-- HAPI FHIR REST client + R4 model (used by LabEnrichmentIT to seed/read resources).
+		     WITHOUT their jackson-annotations, like jackson-databind below: HAPI FHIR 9 names
+		     jackson-annotations 2.21 directly, and even from test scope that wins Maven's nearest-wins
+		     mediation over the 2.22 that fabric8's Jackson 3 needs on the shaded jar (SharedJarIsolationIT:
+		     NoClassDefFoundError JsonApplyView). The newer annotations jar is backward compatible. -->
 		<dependency>
 			<groupId>ca.uhn.hapi.fhir</groupId>
 			<artifactId>hapi-fhir-client</artifactId>
 			<version>${hapi.version}</version>
 			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>com.fasterxml.jackson.core</groupId>
+					<artifactId>jackson-annotations</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>ca.uhn.hapi.fhir</groupId>
 			<artifactId>hapi-fhir-structures-r4</artifactId>
 			<version>${hapi.version}</version>
 			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>com.fasterxml.jackson.core</groupId>
+					<artifactId>jackson-annotations</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 
 		<!-- HAPI HL7v2 — used by Hl7v2ToFhirIT to convert pipe-delimited messages to
