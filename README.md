@@ -317,10 +317,36 @@ reports `core`, and its demo is a one-adapter echo (`viscolink/demo-configuratio
 then `docker compose -f docker-compose.core.yml up`. All images contain third-party components
 that keep their own licences (see License).
 
+## Version numbers
+
+From 2.0.0 on (planned; the first 2.x release is not out yet) ViscoSuite and ViscoForge are released
+together, with one number: ViscoSuite 2.0.3 and ViscoForge 2.0.3 will be built on the same ViscoSuite code.
+The first two numbers follow the Frank!Framework minor the release is built on:
+
+| Frank!Framework | ViscoSuite / ViscoForge |
+|-----------------|-------------------------|
+| 10.3            | 2.0                     |
+| 10.4            | 2.1                     |
+| 11.0            | 3.0                     |
+| 11.1            | 3.1                     |
+
+- The last number moves with every release of a line: fixes, security updates, features that break no
+  existing configuration, and a Frank!Framework patch release (Frank!Framework 10.3.1 becomes the next 2.0.x).
+- `main` builds the next line on Frank!Framework master builds: pre-releases `2.1.0-<pipeline>`.
+- Each released line has a branch `release/M.m`. Two released lines get fixes at a time; the newest also
+  gets features.
+- `release-line.properties` names the line and the Frank!Framework minor of the branch; CI checks the poms
+  against it.
+- Releases before 2.0.0 (1.x) used their own numbers: ViscoSuite 1.3.x and ViscoForge 1.6.x were built on
+  the same code with different numbers.
+
 ## Versioning and compatibility
 
-ViscoSuite follows semantic versioning (from 1.0.0: breaking changes bump the major version).
-The latest release is **v1.3.0** (2026-11-22). It builds on Frank!Framework 10.3.0 and runs on Java 25. Each release documents what changed in the
+Releases up to 1.x followed semantic versioning (breaking changes bumped the major version). From 2.0.0 on
+the numbers follow the Frank!Framework minor instead (see "Version numbers"); a change that breaks existing
+configurations comes with a new Frank!Framework minor, so with a new line. The released versions, their
+Frank!Framework and Java versions are listed on the
+[releases page](https://github.com/viscosiety/viscosuite/releases). Each release documents what changed in the
 [changelog](https://github.com/viscosiety/viscosuite/blob/main/CHANGELOG.md); every version there starts
 with a short plain-language summary ("In short"). The changelog is also published with each release as its
 release notes (`viscosuite-release-<version>-notes.md` beside the release's component list).
