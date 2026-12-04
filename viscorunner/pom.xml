@@ -16,6 +16,8 @@
 	<name>ViscoRunner</name>
 
 	<properties>
+		<!-- How many integration test classes run at the same time (failsafe below). -->
+		<it.parallel.classes>3</it.parallel.classes>
 		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
@@ -259,6 +261,23 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<version>3.6.1</version>
+				<!-- The integration test classes run side by side (the tests inside one class still run one
+				     after another). Each class starts its own runtime, and on the CI runner that start is
+				     about 40 seconds of the 43 a class takes; no two classes use the same security settings,
+				     so they cannot share one runtime. Every class works in its own temp directories and on
+				     free ports, and only reads target/. it.parallel.classes=1 runs them one by one again. -->
+				<configuration>
+					<properties>
+						<configurationParameters>
+							junit.jupiter.execution.parallel.enabled = true
+							junit.jupiter.execution.parallel.mode.default = same_thread
+							junit.jupiter.execution.parallel.mode.classes.default = concurrent
+							junit.jupiter.execution.parallel.config.strategy = fixed
+							junit.jupiter.execution.parallel.config.fixed.parallelism = ${it.parallel.classes}
+							junit.jupiter.execution.parallel.config.fixed.max-pool-size = ${it.parallel.classes}
+						</configurationParameters>
+					</properties>
+				</configuration>
 				<executions>
 					<execution>
 						<goals>
