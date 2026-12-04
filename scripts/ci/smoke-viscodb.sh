@@ -7,7 +7,9 @@
 # Named volumes only (a host bind mount is not visible under docker-in-docker). Everything is removed.
 set -eu
 IMAGE="${1:?usage: smoke-viscodb.sh <image>}"
-OFFICIAL="${OFFICIAL_POSTGRES:-postgres:16}"
+# Default: the exact image digest viscodb/SOURCE records, i.e. what existing instances' data was made by.
+OFFICIAL="${OFFICIAL_POSTGRES:-$(sed -n 's/.* from \(docker\.io\/library\/postgres@sha256:[0-9a-f]*\).*/\1/p' viscodb/SOURCE | head -n1)}"
+[ -n "$OFFICIAL" ] || { echo "smoke-viscodb: FAIL: no official image digest in viscodb/SOURCE" >&2; exit 1; }
 id=$$
 net="vdb-$id"; fresh="vdb-fresh-$id"; old="vdb-old-$id"; init="vdb-init-$id"
 cleanup() {
@@ -30,7 +32,8 @@ docker network create "$net" >/dev/null
 
 # 4. image facts
 [ "$(docker run --rm --entrypoint id "$IMAGE" -u)" = 999 ] || fail "image user is not 999"
-[ -z "$(docker run --rm --user 0 --entrypoint find "$IMAGE" / -xdev -type f -perm /6000)" ] || fail "setuid/setgid files present"
+suid=$(docker run --rm --user 0 --entrypoint find "$IMAGE" / -xdev -type f -perm /6000)
+[ -z "$suid" ] || fail "setuid/setgid files present"
 minor=$(docker run --rm --entrypoint postgres "$IMAGE" --version | sed -n 's/.* 16\.\([0-9][0-9]*\).*/\1/p')
 [ "${minor:-0}" -ge 10 ] || fail "PostgreSQL 16.10 or newer needed, got 16.${minor:-?}"
 want=$(sed -n 's/^sha256=//p' viscodb/SOURCE)
