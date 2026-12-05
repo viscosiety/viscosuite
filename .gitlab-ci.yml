@@ -42,6 +42,7 @@ workflow:
     - when: always
 
 stages:
+  - ci-image
   - test
   - package
   - integration-test
@@ -66,6 +67,14 @@ variables:
   IMAGE_VISCOLINK: $CI_REGISTRY_IMAGE/viscolink     # health, no store; its -core tags are viscobase
   IMAGE_VISCOSTORE: $CI_REGISTRY_IMAGE/viscostore   # the store-only image
   IMAGE_VISCODB:    $CI_REGISTRY_IMAGE/viscodb      # the suite stack's database (viscodb/)
+  # The image the Maven jobs run in (ci/build-image/Dockerfile: Maven, Java 25, Node, pnpm, curl, jq, unzip).
+  # The tag is `sha-` plus the first 12 characters of that Dockerfile's sha256; scripts/ci/check-ci-image.sh
+  # checks it. The `sha-` keeps the tag out of reach of the registry clean-up rule (plain hex tags, 7 days).
+  IMAGE_CI_BUILD: $CI_REGISTRY_IMAGE/ci-build
+  CI_BUILD_IMAGE_TAG: "sha-24d93f9a0944"
+  # How many integration test classes run side by side (viscorunner/pom.xml, it.parallel.classes).
+  # Each class starts its own runtime; 2 fits the one-job-at-a-time builder. 1 = one after another.
+  IT_PARALLEL_CLASSES: "2"
   VERSIONS_PLUGIN: org.codehaus.mojo:versions-maven-plugin:2.18.0
   # Disable TLS for Docker-in-Docker on self-hosted runners
   DOCKER_TLS_CERTDIR: ""
@@ -86,14 +95,8 @@ variables:
       - .m2/repository/
     policy: pull-push
 
-# Node + pnpm for the UI builds, unzip for the fetcher's script tests, jq for publish.sh's registry lookups.
-.maven-before: &maven-before
-  - apt-get update
-  - apt-get install -y curl ca-certificates unzip jq
-  - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-  - apt-get install -y nodejs
-  - corepack enable
-  - corepack prepare pnpm@9.14.2 --activate
+# The Maven jobs' tools (Node + pnpm for the UI builds, unzip for the fetcher's script tests, jq for
+# publish.sh's registry lookups) are part of their image, $IMAGE_CI_BUILD: no job installs them.
 
 # main commits and release tags publish; everything else only tests.
 .on-main-or-release: &on-main-or-release
@@ -105,22 +108,68 @@ variables:
     - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
 
 # ---------------------------------------------------------------------------
+# Stage: ci-image — the image the Maven jobs run in. Built only when ci/build-image/ changes (a merge
+# request that changes it builds it first, so its own jobs already run in the new image), for both
+# processor types, under the tag CI_BUILD_IMAGE_TAG. An unchanged Dockerfile is never rebuilt.
+# ---------------------------------------------------------------------------
+.ci-image-rules: &ci-image-rules
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - changes:
+        - ci/build-image/**/*
+
+.ci-image-build:
+  stage: ci-image
+  image: docker:27
+  services:
+    - docker:27-dind
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build --platform "linux/$ARCH" -t "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG-$ARCH" ci/build-image/
+    - docker run --rm "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG-$ARCH" sh -c 'mvn -v && node --version && pnpm --version && jq --version && curl --version && unzip -v'
+    - docker push "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG-$ARCH"
+  <<: *ci-image-rules
+
+ci-image:amd64: { extends: .ci-image-build, tags: [docker, x86-64, dind], variables: { ARCH: amd64 } }
+ci-image:arm64: { extends: .ci-image-build, tags: [docker, arm64, dind],  variables: { ARCH: arm64 } }
+
+ci-image:manifest:
+  stage: ci-image
+  image: docker:27
+  tags: [dind]
+  services:
+    - docker:27-dind
+  needs:
+    - ci-image:amd64
+    - ci-image:arm64
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker buildx imagetools create -t "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG"
+        "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG-amd64"
+        "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG-arm64"
+  <<: *ci-image-rules
+
+# ---------------------------------------------------------------------------
 # Stage: test — every push, merge request and tag.
 # One `install` (tests on) runs the three modules' tests and leaves their artifacts in .m2/, which
 # viscorunner's copy-dependencies and unpack resolve from (not the reactor — see CLAUDE.md).
 # `verify -pl viscorunner` runs its unit tests (Dockerfile contract, the fetcher and CI scripts, the
 # release template, the event publisher) and the fast ITs, among them DraftRefSwitchIT: a draft that does not
 # load must fail a merge request (a Frank!Framework bump above all), not only main's integration-test stage.
+# SharedJarIsolationIT is in the list for the same reason: a library bump (HAPI, Jackson) can break the shared
+# Kubernetes-client jar, and that showed only on main (2026-12-04).
 # ---------------------------------------------------------------------------
 test:
   stage: test
-  image: maven:3.9-eclipse-temurin-25
+  image: "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG"
   # One heavy test job at a time in this project (shared with integration-test): two of them side by
   # side starve the one runner and time out. A newer push to the same ref cancels a running `test`.
   resource_group: heavy-tests
   interruptible: true
   <<: *maven-cache
-  before_script: *maven-before
   # `heavy` alone: the builder's one-job-at-a-time runner entry carries no other tag, so only
   # heavy jobs of any project fit it. Never add a second tag here.
   tags: [heavy]
@@ -131,8 +180,10 @@ test:
     # Every Frank!Framework classpath override under viscolink/src/main/java/org/frankframework/ is
     # registered in VISCO-OVERRIDES.md with its version, reason and removal condition.
     - sh scripts/ci/check-overrides.sh
+    # The image this job runs in was built from the ci/build-image/Dockerfile of this commit.
+    - sh scripts/ci/check-ci-image.sh
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore
-    - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,DraftRefSwitchIT
+    - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.parallel.classes=$IT_PARALLEL_CLASSES -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,DraftRefSwitchIT,SharedJarIsolationIT
     - sh scripts/third-party-notices.sh --check
   # On a stale THIRD-PARTY-NOTICES.md the check writes the regenerated file here: download it instead of rebuilding.
   artifacts:
@@ -155,9 +206,8 @@ test:
 # ---------------------------------------------------------------------------
 package:
   stage: package
-  image: maven:3.9-eclipse-temurin-25
+  image: "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG"
   <<: *maven-cache-push
-  before_script: *maven-before
   tags: [docker]
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
@@ -191,11 +241,10 @@ package:
 # ---------------------------------------------------------------------------
 integration-test:
   stage: integration-test
-  image: maven:3.9-eclipse-temurin-25
+  image: "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG"
   # Never beside another heavy test job (see `test`). Not interruptible: main and tag pipelines finish.
   resource_group: heavy-tests
   <<: *maven-cache
-  before_script: *maven-before
   # `heavy` alone: the builder's one-job-at-a-time runner entry carries no other tag, so only
   # heavy jobs of any project fit it. Never add a second tag here.
   tags: [heavy]
@@ -203,7 +252,7 @@ integration-test:
     - VERSION=$(sh scripts/ci/version.sh)
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests -DskipITs
-    - ./mvnw $MAVEN_CLI_OPTS verify   -pl viscorunner
+    - ./mvnw $MAVEN_CLI_OPTS verify   -pl viscorunner -Dit.parallel.classes=$IT_PARALLEL_CLASSES
   <<: *on-main-or-release
 
 # ---------------------------------------------------------------------------
@@ -212,9 +261,8 @@ integration-test:
 # ---------------------------------------------------------------------------
 publish:
   stage: publish
-  image: maven:3.9-eclipse-temurin-25
+  image: "$IMAGE_CI_BUILD:$CI_BUILD_IMAGE_TAG"
   <<: *maven-cache
-  before_script: *maven-before
   tags: [docker]
   needs:
     - job: package
