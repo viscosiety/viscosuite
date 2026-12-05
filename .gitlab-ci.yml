@@ -162,7 +162,12 @@ package:
   stage: package
   image: "$IMAGE_CI_BUILD"
   <<: *maven-cache-push
-  tags: [docker]
+  # `dind` is here only to choose the runner: this job moves the package artifact (about 900 MB), and
+  # runner "Game PC" (tags docker, heavy, x86-64) could not: its upload ran into the one-hour limit and
+  # its downloads broke off nine times with `unexpected EOF` (pipeline 2923, 2026-12-05), while the two
+  # runners that carry `dind` moved the same file in about a minute. Back to [docker] once that
+  # machine reaches GitLab over the local network.
+  tags: [docker, dind]
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
@@ -173,7 +178,6 @@ package:
     reports:
       dotenv: version.env
     paths:
-      - viscorunner/target/viscolink.war
       - viscorunner/target/drivers/
       - viscorunner/target/native/
       - viscorunner/target/demo/
@@ -181,6 +185,8 @@ package:
       - viscorunner/target/viscorunner-*.jar
       - viscorunner/target/publish/
       - packs/health/target/viscolink-pack-health-*.jar
+    # target/viscolink.war is not shipped a second time: publish/ holds the same bytes and the image jobs
+    # copy it from there (it made the artifact about 300 MB larger, 1.2 GB in all).
     # target/viscostore.war and target/packs/ are no longer shipped: the images fetch the store and the pack
     # from the registry (publish.sh), and the ITs rebuild their own staging in integration-test.
     expire_in: 1 hour
@@ -219,7 +225,8 @@ publish:
   stage: publish
   image: "$IMAGE_CI_BUILD"
   <<: *maven-cache
-  tags: [docker]
+  # See `package`: off the runner that cannot move the package artifact.
+  tags: [docker, dind]
   needs:
     - job: package
       artifacts: true
@@ -254,6 +261,8 @@ publish:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
     - VERSION=$(sh scripts/ci/version.sh)
+    # The Dockerfile copies target/viscolink.war; the artifact carries it once, under publish/.
+    - cp viscorunner/target/publish/viscolink.war viscorunner/target/viscolink.war
     # The fat stage bind-mounts target/components/ (local artifacts for file:// lists); CI lists carry registry URLs, so it is empty here.
     - mkdir -p viscorunner/target/components
     - |
