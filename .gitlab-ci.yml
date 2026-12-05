@@ -78,6 +78,10 @@ variables:
   VERSIONS_PLUGIN: org.codehaus.mojo:versions-maven-plugin:2.18.0
   # Disable TLS for Docker-in-Docker on self-hosted runners
   DOCKER_TLS_CERTDIR: ""
+  # The package artifact is about 1.2 GB and a download from the coordinator sometimes ends in
+  # "unexpected EOF" (mostly when several jobs fetch it at once). The runner retries inside one attempt;
+  # this makes it start the whole download again up to three times before the job fails.
+  ARTIFACT_DOWNLOAD_ATTEMPTS: "3"
 
 # Maven dependency cache — ONE shared key across all branches (see the comment in git history: the
 # local repo is append-only in practice). Branch/MR jobs pull; only the main-only package job pushes.
@@ -248,6 +252,8 @@ integration-test:
   # `heavy` alone: the builder's one-job-at-a-time runner entry carries no other tag, so only
   # heavy jobs of any project fit it. Never add a second tag here.
   tags: [heavy]
+  # It rebuilds every module itself, so it fetches no artifact (the package artifact is about 1.2 GB).
+  dependencies: []
   script:
     - VERSION=$(sh scripts/ci/version.sh)
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
