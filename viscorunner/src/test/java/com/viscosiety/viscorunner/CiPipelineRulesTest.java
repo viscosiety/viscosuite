@@ -131,4 +131,16 @@ class CiPipelineRulesTest {
 		assertTrue(p.contains("- examples/add-on/target/example-add-on-web.zip"), p);
 		assertTrue(p.contains("- examples/add-on/target/example-add-on-overlay.zip"), p);
 	}
+
+	@Test
+	void theBaseImageOnAmd64RunsTheAddOnSmoke() throws IOException {
+		String build = job(".docker-build");
+		assertTrue(build.contains("- if [ \"${ADD_ON_SMOKE:-}\" = 1 ]; then sh scripts/ci/smoke-add-on.sh"
+				+ " \"$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH\" examples/add-on/target; fi"), build);
+		assertTrue(build.indexOf("smoke-add-on.sh") < build.indexOf("docker push"), "the smoke runs before the push: " + build);
+		assertTrue(job("docker:viscobase:amd64").contains("ADD_ON_SMOKE: \"1\""), job("docker:viscobase:amd64"));
+		for (String other : List.of("docker:viscobase:arm64", "docker:viscosuite:amd64", "docker:viscolink:amd64")) {
+			assertFalse(job(other).contains("ADD_ON_SMOKE"), other);
+		}
+	}
 }

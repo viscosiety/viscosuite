@@ -290,6 +290,8 @@ publish:
         -t "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH"
         viscorunner/
     - sh scripts/ci/smoke-image.sh "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH" $SMOKE_COMPONENTS
+    # The example add-on (docs/add-ons.md) on the base image: fetched, placed and checked per extension point.
+    - if [ "${ADD_ON_SMOKE:-}" = 1 ]; then sh scripts/ci/smoke-add-on.sh "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH" examples/add-on/target; fi
     - docker push "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH"
   <<: *on-main-or-release
 
@@ -309,7 +311,7 @@ publish:
   COMPONENTS_LIST: components-registry-viscolink.list
   SMOKE_COMPONENTS: "pack-health"
 
-docker:viscobase:amd64:   { extends: .docker-build, tags: [docker, x86-64, dind], variables: { <<: *viscobase, ARCH: amd64 } }
+docker:viscobase:amd64:   { extends: .docker-build, tags: [docker, x86-64, dind], variables: { <<: *viscobase, ARCH: amd64, ADD_ON_SMOKE: "1" } }
 docker:viscobase:arm64:   { extends: .docker-build, tags: [docker, arm64, dind],  variables: { <<: *viscobase, ARCH: arm64, SMOKE_TIMEOUT: "480" } }
 docker:viscosuite:amd64:  { extends: .docker-build, tags: [docker, x86-64, dind], variables: { <<: *suite,     ARCH: amd64 } }
 docker:viscosuite:arm64:  { extends: .docker-build, tags: [docker, arm64, dind],  variables: { <<: *suite,     ARCH: arm64, SMOKE_TIMEOUT: "480" } }
