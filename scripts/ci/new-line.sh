@@ -27,6 +27,8 @@ remote="${RELEASE_PUSH_URL:-origin}"
 exists() { [ -n "$(git ls-remote --heads "$remote" "$1")" ]; }
 push() { if [ "${NEW_LINE_DRY_RUN:-}" = 1 ]; then say "dry run: would push $1"; else rel_push "HEAD:refs/heads/$1" || fail "could not push $1"; fi; }
 
+[ "$(rel_pom_base pom.xml)" = "$line.0" ] || fail "main's poms are not at $line.0-SNAPSHOT"
+
 # 1. the release line
 if exists "release/$line"; then
   say "release/$line exists already"
@@ -45,9 +47,25 @@ if [ -z "$next_ff" ]; then say "no master build of the Frank!Framework minor aft
 next_frank=$(echo "$next_ff" | awk -F. '{ print $1 "." $2 }')
 next=$(rel_next_line "$line" "$frank" "$next_frank")
 mr="auto/next-line-$next"
-if exists "$mr"; then say "$mr exists already"; exit 0; fi
+title="Move main to line $next (Frank!Framework $next_ff)"
+body="Release line $line started on Frank!Framework $release (branch release/$line). This moves main, the bleeding edge, to line $next on the newest Frank!Framework $next_frank master build. Made by scripts/ci/new-line.sh; check the pipeline before merging."
+open_mr() {
+  json=$(jq -n --arg s "$mr" --arg b "$body" --arg t "$title" '{source_branch: $s, target_branch: "main", title: $t, description: $b, remove_source_branch: true}')
+  if [ "${NEW_LINE_DRY_RUN:-}" = 1 ]; then say "dry run: would open a merge request: $title"; exit 0; fi
+  rel_api POST "/merge_requests" "$json" || fail "could not open the merge request for $mr"
+  say "opened a merge request: $title"
+}
+if exists "$mr"; then
+  # the branch may be there while its merge request failed to open: look, and open it when none is
+  if [ -n "${NEW_LINE_OPEN_MRS_FILE:-}" ]; then open=$(cat "$NEW_LINE_OPEN_MRS_FILE") || fail "could not read $NEW_LINE_OPEN_MRS_FILE"
+  else open=$(rel_api GET "/merge_requests?source_branch=$mr&state=opened") || fail "could not list the merge requests of $mr"; fi
+  count=$(printf '%s' "$open" | jq 'length') || fail "could not read the merge requests of $mr"
+  if [ "$count" -gt 0 ]; then say "$mr exists already"; exit 0; fi
+  say "$mr exists already, without an open merge request"
+  open_mr
+  exit 0
+fi
 git checkout -q -b "$mr" "$start"
-[ "$(rel_pom_base pom.xml)" = "$line.0" ] || fail "main's poms are not at $line.0-SNAPSHOT"
 # the two values change; comment lines of release-line.properties stay
 awk -v l="$next" -v fr="$next_frank" '/^visco\.line=/ { print "visco.line=" l; next } /^frank\.line=/ { print "frank.line=" fr; next } { print }' \
   release-line.properties > release-line.properties.new && cat release-line.properties.new > release-line.properties && rm -f release-line.properties.new
@@ -58,9 +76,4 @@ git commit -q -am "Move main to line $next (Frank!Framework $next_ff)" -m "Auto-
 CI_COMMIT_BRANCH=main sh "$here/check-release-line.sh" >/dev/null || fail "$mr does not pass check-release-line.sh"
 sh "$here/check-changelog.sh" >/dev/null || fail "$mr does not pass check-changelog.sh"
 push "$mr"
-title="Move main to line $next (Frank!Framework $next_ff)"
-body="Release line $line started on Frank!Framework $release (branch release/$line). This moves main, the bleeding edge, to line $next on the newest Frank!Framework $next_frank master build. Made by scripts/ci/new-line.sh; check the pipeline before merging."
-json=$(jq -n --arg s "$mr" --arg b "$body" --arg t "$title" '{source_branch: $s, target_branch: "main", title: $t, description: $b, remove_source_branch: true}')
-if [ "${NEW_LINE_DRY_RUN:-}" = 1 ]; then say "dry run: would open a merge request: $title"; exit 0; fi
-rel_api POST "/merge_requests" "$json" || fail "could not open the merge request for $mr"
-say "opened a merge request: $title"
+open_mr

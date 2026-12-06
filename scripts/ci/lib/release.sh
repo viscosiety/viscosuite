@@ -147,26 +147,43 @@ rel_supported_lines() {
 }
 
 # rel_ff_versions: every published Frank!Framework version of our F!F copy, one per line (FF_VERSIONS_FILE in tests).
-# The copy's registry is public: no token.
+# The copy's registry is public: no token. Reads page after page (the mirror publishes a build for every upstream
+# day, so one page does not reach back to the last minor release); a failed request fails the function.
 rel_ff_versions() {
   if [ -n "${FF_VERSIONS_FILE:-}" ]; then cat "$FF_VERSIONS_FILE"; return; fi
-  json=$(curl -fsS "${CI_API_V4_URL}/projects/${FF_COPY_PROJECT:-public-applications%2Ffrankframework}/packages?package_type=maven&package_name=org/frankframework/frankframework-core&per_page=100&order_by=created_at&sort=desc") || return 1
-  printf '%s' "$json" | jq -r '.[].version'
+  page=1
+  while [ "$page" -le 50 ]; do
+    json=$(curl -fsS "${CI_API_V4_URL}/projects/${FF_COPY_PROJECT:-public-applications%2Ffrankframework}/packages?package_type=maven&package_name=org/frankframework/frankframework-core&per_page=100&order_by=created_at&sort=desc&page=$page") || return 1
+    names=$(printf '%s' "$json" | jq -r '.[].version') || return 1
+    [ -n "$names" ] || return 0
+    printf '%s\n' "$names"
+    page=$((page + 1))
+  done
+  echo "rel_ff_versions: more than 50 pages of versions; refusing to guess" >&2
+  return 1
 }
 
 # rel_set_ff <version>: every literal frankframework.version in the repository's poms (${...} references stay)
 rel_set_ff() {
-  git ls-files '*pom.xml' | while IFS= read -r f; do
-    sed "s|<frankframework.version>[^\$<][^<]*</frankframework.version>|<frankframework.version>$1</frankframework.version>|" "$f" > "$f.rel" \
-      && cat "$f.rel" > "$f" && rm -f "$f.rel"
-  done
+  poms=$(git ls-files '*pom.xml')
+  while IFS= read -r f; do
+    sed "s|<frankframework.version>[^\$<][^<]*</frankframework.version>|<frankframework.version>$1</frankframework.version>|" "$f" > "$f.rel" || return 1
+    cat "$f.rel" > "$f" && rm -f "$f.rel"
+  done <<POMS
+$poms
+POMS
 }
 
 # rel_set_version <old> <new>: every <version>old</version> in the repository's poms
 rel_set_version() {
-  git ls-files '*pom.xml' | while IFS= read -r f; do
-    sed "s|<version>$1</version>|<version>$2</version>|g" "$f" > "$f.rel" && cat "$f.rel" > "$f" && rm -f "$f.rel"
-  done
+  esc=$(printf '%s' "$1" | sed 's/\./\\./g')
+  poms=$(git ls-files '*pom.xml')
+  while IFS= read -r f; do
+    sed "s|<version>$esc</version>|<version>$2</version>|g" "$f" > "$f.rel" || return 1
+    cat "$f.rel" > "$f" && rm -f "$f.rel"
+  done <<POMS
+$poms
+POMS
 }
 
 # rel_next_minor_build <A.B>: Frank!Framework versions on stdin -> the newest master build X.Y.0-yyyyMMdd.<sha> of

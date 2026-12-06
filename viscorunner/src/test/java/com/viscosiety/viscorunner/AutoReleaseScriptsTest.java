@@ -424,8 +424,11 @@ class AutoReleaseScriptsTest {
 	static Run newLine(Fixture f, String versions, Map<String, String> extra) throws Exception {
 		Path file = f.work().getParent().resolve("ff-versions.txt");
 		Files.writeString(file, versions);
+		Path mrs = f.work().getParent().resolve("open-mrs.json");
+		Files.writeString(mrs, "[{\"iid\":1}]");
 		Map<String, String> env = new HashMap<>(Map.of(
 			"FF_VERSIONS_FILE", file.toString(),
+			"NEW_LINE_OPEN_MRS_FILE", mrs.toString(),
 			"RELEASE_PUSH_URL", f.remote().toString(),
 			"RELEASE_API_DRY_RUN", "1",
 			"CI_COMMIT_BRANCH", "main"));
@@ -496,5 +499,32 @@ class AutoReleaseScriptsTest {
 		assertTrue(again.out().contains("release/2.1 exists already"), again.out());
 		assertTrue(again.out().contains("auto/next-line-2.2 exists already"), again.out());
 		assertFalse(again.out().contains("would POST"), again.out());
+	}
+
+	@Test
+	void aBranchWithoutAnOpenMergeRequestGetsOne() throws Exception {
+		Fixture f = mainBranch();
+		String versions = "10.4.0\n10.5.0-20261210.abc123def\n";
+		// the push lands, the API call fails (no token): the run fails
+		Run first = newLine(f, versions, Map.of("RELEASE_API_DRY_RUN", ""));
+		assertTrue(first.exit() != 0, first.out() + first.err());
+		assertTrue(remoteHasBranch(f, "auto/next-line-2.2"));
+		// the next run finds the branch without a merge request and opens it
+		git(f.work(), "checkout", "-q", "main");
+		Path none = f.work().getParent().resolve("none.json");
+		Files.writeString(none, "[]");
+		Run again = newLine(f, versions, Map.of("NEW_LINE_OPEN_MRS_FILE", none.toString()));
+		assertEquals(0, again.exit(), again.err());
+		assertTrue(again.out().contains("would POST /merge_requests"), again.out());
+	}
+
+	@Test
+	void aFailedListOfMergeRequestsStopsTheRun() throws Exception {
+		Fixture f = mainBranch();
+		String versions = "10.4.0\n10.5.0-20261210.abc123def\n";
+		assertEquals(0, newLine(f, versions, Map.of()).exit());
+		git(f.work(), "checkout", "-q", "main");
+		Run again = newLine(f, versions, Map.of("NEW_LINE_OPEN_MRS_FILE", "/nonexistent/mrs.json"));
+		assertTrue(again.exit() != 0, again.out() + again.err());
 	}
 }
