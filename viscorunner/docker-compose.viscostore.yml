@@ -27,7 +27,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:16
+    image: registry.git.viscosiety.com/public-applications/viscosuite/viscodb:latest
     environment:
       POSTGRES_DB: viscostore
       POSTGRES_USER: visco

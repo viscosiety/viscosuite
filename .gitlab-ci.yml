@@ -5,7 +5,7 @@
 #   package           versions:set to this pipeline's version, full Maven build, the staged publish files (main + release tags)
 #   integration-test  viscorunner's launcher ITs (main + release tags)
 #   publish           the three component artifacts to this project's Maven package registry + the registry components lists
-#   docker            viscobase, viscorunner (fat), viscolink (fat), viscostore — per architecture, each smoke-tested before its push
+#   docker            viscobase, viscorunner (fat), viscolink (fat), viscostore, viscodb — per architecture, each smoke-tested before its push
 #   manifest          multi-arch manifests; viscolink:<v>-core is viscobase under another name
 #   release           the release BOM viscosuite-release:<v> (and the anonymous-pull proof)
 #   downstream        trigger viscoForge on a push to main (UPSTREAM_RELEASE + UPSTREAM_TAG); the GitHub
@@ -26,6 +26,7 @@
 #   viscorunner  fat        store + pack-health                :<sha> :<version> :latest
 #   viscolink    fat        pack-health                        :<sha> :<version> :latest
 #   viscostore   -          -                                  :<sha> :<version> :latest  (viscorunner/Dockerfile.viscostore)
+#   viscodb      -          -                                  :<sha> :<version> :latest  (viscodb/Dockerfile, the suite stack's PostgreSQL)
 # Per-arch build intermediates are <sha>-<pipeline id>-amd64 / -arm64: keyed by PIPELINE, because a tag and a main
 # pipeline run on the same commit at once and each cleanup:arch-tags deletes its own intermediates (the v1.0.0 pipeline lost its
 # amd64 halves to the main pipeline's cleanup, 2026-11-04).
@@ -49,6 +50,7 @@ variables:
   IMAGE:           $CI_REGISTRY_IMAGE/viscorunner   # the suite image (health + store)
   IMAGE_VISCOLINK: $CI_REGISTRY_IMAGE/viscolink     # health, no store; its -core tags are viscobase
   IMAGE_VISCOSTORE: $CI_REGISTRY_IMAGE/viscostore   # the store-only image
+  IMAGE_VISCODB:    $CI_REGISTRY_IMAGE/viscodb      # the suite stack's database (viscodb/)
   VERSIONS_PLUGIN: org.codehaus.mojo:versions-maven-plugin:2.18.0
   # Disable TLS for Docker-in-Docker on self-hosted runners
   DOCKER_TLS_CERTDIR: ""
@@ -96,7 +98,7 @@ test:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache
   before_script: *maven-before
-  tags: [docker]
+  tags: [heavy]
   script:
     - sh scripts/ci/check-changelog.sh
     # Version numbers follow the release line in release-line.properties (viscoFoundry docs/ops/release-numbering.md).
@@ -122,7 +124,7 @@ package:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache-push
   before_script: *maven-before
-  tags: [docker]
+  tags: [docker, dind]
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
@@ -157,7 +159,7 @@ integration-test:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache
   before_script: *maven-before
-  tags: [docker]
+  tags: [heavy]
   script:
     - VERSION=$(sh scripts/ci/version.sh)
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
@@ -174,7 +176,7 @@ publish:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache
   before_script: *maven-before
-  tags: [docker]
+  tags: [docker, dind]
   needs:
     - job: package
       artifacts: true
@@ -277,6 +279,26 @@ docker:viscostore:amd64: { extends: .docker-viscostore, tags: [docker, x86-64, d
 docker:viscostore:arm64: { extends: .docker-viscostore, tags: [docker, arm64, dind],  variables: { ARCH: arm64 } }
 
 # ---------------------------------------------------------------------------
+# Stage: docker — the database image (viscodb/). Needs no Maven artifact; smoke-tested before its push.
+# ---------------------------------------------------------------------------
+.docker-viscodb:
+  stage: docker
+  image: docker:27
+  services:
+    - docker:27-dind
+  needs: []
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build --platform "linux/$ARCH" -t "$IMAGE_VISCODB:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH" viscodb/
+    - sh scripts/ci/smoke-viscodb.sh "$IMAGE_VISCODB:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH"
+    - docker push "$IMAGE_VISCODB:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH"
+  <<: *on-main-or-release
+
+docker:viscodb:amd64: { extends: .docker-viscodb, tags: [docker, x86-64, dind], variables: { ARCH: amd64 } }
+docker:viscodb:arm64: { extends: .docker-viscodb, tags: [docker, arm64, dind],  variables: { ARCH: arm64 } }
+
+# ---------------------------------------------------------------------------
 # Stage: manifest — multi-arch manifests. viscobase is also tagged as viscolink:…-core (the core IS the
 # bare image). If imagetools cannot tag across repositories on this registry, replace the two
 # viscolink -core lines with: docker pull/tag/push of each per-arch viscobase image under
@@ -341,6 +363,18 @@ manifest:viscostore:
         "$IMAGE_VISCOSTORE:$CI_COMMIT_SHA-$CI_PIPELINE_ID-amd64"
         "$IMAGE_VISCOSTORE:$CI_COMMIT_SHA-$CI_PIPELINE_ID-arm64"
 
+manifest:viscodb:
+  extends: .manifest
+  needs:
+    - docker:viscodb:amd64
+    - docker:viscodb:arm64
+  script:
+    - VERSION=$(sh scripts/ci/version.sh)
+    - docker buildx imagetools create
+        -t "$IMAGE_VISCODB:$CI_COMMIT_SHA" -t "$IMAGE_VISCODB:$VERSION" -t "$IMAGE_VISCODB:latest"
+        "$IMAGE_VISCODB:$CI_COMMIT_SHA-$CI_PIPELINE_ID-amd64"
+        "$IMAGE_VISCODB:$CI_COMMIT_SHA-$CI_PIPELINE_ID-arm64"
+
 # ---------------------------------------------------------------------------
 # Stage: release — the BOM. Pins the registry's own sha256 of each package file and viscobase's manifest
 # digest, uploads viscosuite-release:<version>, and proves one package file is pullable without a token.
@@ -355,6 +389,7 @@ release:bom:
     - manifest:viscobase
     - manifest:viscosuite
     - manifest:viscolink
+    - manifest:viscodb
     - job: publish
       artifacts: false
   before_script:
@@ -409,13 +444,14 @@ cleanup:arch-tags:
     - manifest:viscosuite
     - manifest:viscolink
     - manifest:viscostore
+    - manifest:viscodb
   before_script:
     - apk add --no-cache curl jq
   script:
     - |
       REPOS=$(curl --silent --header "JOB-TOKEN: $CI_JOB_TOKEN" \
         "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/registry/repositories")
-      for IMAGE_NAME in viscobase viscorunner viscolink viscostore; do
+      for IMAGE_NAME in viscobase viscorunner viscolink viscostore viscodb; do
         REPO_ID=$(echo "$REPOS" | jq -r ".[] | select(.name == \"${IMAGE_NAME}\") | .id")
         if [ -z "$REPO_ID" ] || [ "$REPO_ID" = "null" ]; then
           echo "WARNING: repo not found for ${IMAGE_NAME}, skipping"

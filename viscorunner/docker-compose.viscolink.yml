@@ -42,7 +42,7 @@ services:
       - ./configurations:/opt/frank/configurations
 
   postgres:
-    image: postgres:16
+    image: registry.git.viscosiety.com/public-applications/viscosuite/viscodb:latest
     environment:
       POSTGRES_DB: viscolink
       POSTGRES_USER: visco

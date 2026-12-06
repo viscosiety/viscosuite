@@ -7,6 +7,18 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+### In short
+- The suite stack's database runs a new image, `viscodb` (PostgreSQL 16 on Ubuntu 24.04, without gosu, as an
+  ordinary user from the start), instead of Docker Hub's `postgres:16`: about 33 known weaknesses instead of
+  more than 200, none critical or high. The first start on an existing database reindexes it once (seconds);
+  going back to 2.0.0 afterwards needs a manual `REINDEX DATABASE` and `ALTER DATABASE ... REFRESH COLLATION
+  VERSION` per database. Same image as on the 2.1 line.
+
+### Changed
+- The release list's `postgres` entry points at `viscodb`; the compose files use it too.
+- CI: `package` and `publish` run on runners that can move their artifacts; the full test jobs run one at a
+  time on the `heavy` runner (as on main).
+
 ## [2.0.0] — 2026-12-04
 
 ### In short

@@ -1,0 +1,3 @@
+docker-entrypoint.sh: copied unchanged from docker.io/library/postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+(github.com/docker-library/postgres, MIT, see LICENSE.docker-library-postgres)
+sha256=48647812e68165e2943abe82a1a7cb8364d6e9f8b6b6aefc179868b66a327c46
