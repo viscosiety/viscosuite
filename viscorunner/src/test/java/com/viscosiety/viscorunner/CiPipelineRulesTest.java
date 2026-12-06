@@ -1,0 +1,118 @@
+/*
+ * Copyright 2026 Viscosiety B.V.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.viscosiety.viscorunner;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
+/** Rules of .gitlab-ci.yml jobs whose mistakes would only show in a release pipeline, read as text. */
+class CiPipelineRulesTest {
+
+	static final Path REPO = Path.of("..").toAbsolutePath().normalize();
+	static final String TAG_RULE = "- if: '$CI_COMMIT_TAG =~ /^v\\d+\\.\\d+\\.\\d+$/'";
+	static final String SCHEDULE_NEVER = "- if: '$CI_PIPELINE_SOURCE == \"schedule\"'\n      when: never";
+
+	/** The lines of one top-level job: its own line up to the next top-level key. */
+	static String job(String name) throws IOException {
+		List<String> lines = Files.readAllLines(REPO.resolve(".gitlab-ci.yml"));
+		StringBuilder b = new StringBuilder();
+		boolean in = false;
+		for (String l : lines) {
+			if (!in) {
+				if (l.startsWith(name + ":")) {
+					in = true;
+					b.append(l).append('\n');
+				}
+				continue;
+			}
+			if (!l.isEmpty() && !l.startsWith(" ") && !l.startsWith("#")) {
+				break;
+			}
+			b.append(l).append('\n');
+		}
+		assertTrue(in, name + " is a job in .gitlab-ci.yml");
+		return b.toString();
+	}
+
+	static final String EXACT_RULES = "  rules:\n    " + SCHEDULE_NEVER.replace("\n      ", "\n      ") + "\n    " + TAG_RULE + "\n";
+
+	/** The whole rules list of a job (the last key of the job), compared exactly: no extra rule, no changed one. */
+	static void assertExactRules(String name, String job) {
+		int at = job.indexOf("\n  rules:\n");
+		assertTrue(at >= 0, name + " has rules: " + job);
+		StringBuilder r = new StringBuilder();
+		for (String l : job.substring(at + 1).split("\n")) {
+			if (l.isBlank() || l.startsWith("#")) {
+				break;
+			}
+			r.append(l).append('\n');
+		}
+		String rules = r.toString();
+		assertTrue(rules.equals(EXACT_RULES), name + " has exactly the schedule-never and the release-tag rule, found:\n" + rules);
+		assertFalse(job.contains("extends:"), name + " does not extend another job (rules could come from there)");
+		assertFalse(job.contains("<<:"), name + " has no YAML merge key (rules could come from there)");
+	}
+
+	@Test
+	void theForgeReleaseIsTriggeredOnAReleaseTagOnlyAndWaitedFor() throws IOException {
+		String t = job("trigger:viscoforge-release");
+		assertTrue(t.contains("project: commercial/viscoforge"), t);
+		assertTrue(t.contains("branch: $FORGE_BRANCH"), t);
+		assertTrue(t.contains("strategy: depend"), t);
+		assertTrue(t.contains("UPSTREAM_RELEASE: \"$FORGE_RELEASE\""), t);
+		assertTrue(t.contains("FORGE_AUTO_RELEASE: \"1\""), t);
+		assertTrue(t.contains("job: prepare:viscoforge-release"), t);
+		assertTrue(t.matches("(?s).*\\n  inherit:\\n    variables: false\\n.*"), "global variables are not passed downstream: " + t);
+		assertTrue(t.indexOf("inherit:") < t.indexOf("\n  rules:\n"), "inherit comes before rules: " + t);
+		assertTrue(t.contains(TAG_RULE), t);
+		assertTrue(t.contains(SCHEDULE_NEVER), t);
+		assertFalse(t.contains("allow_failure"), "a failed add-on release fails the tag pipeline: " + t);
+		assertFalse(t.contains("merge_request"), t);
+		assertFalse(t.contains("CI_COMMIT_BRANCH"), t);
+		assertExactRules("trigger:viscoforge-release", t);
+	}
+
+	@Test
+	void theBranchIsPreparedOnAReleaseTagOnlyAfterTheBom() throws IOException {
+		String p = job("prepare:viscoforge-release");
+		assertTrue(p.contains("job: release:bom"), p);
+		assertTrue(p.contains("sh scripts/ci/home-branch.sh \"$VERSION\""), p);
+		assertTrue(p.contains("dotenv: forge-release.env"), p);
+		assertTrue(p.contains(TAG_RULE), p);
+		assertTrue(p.contains(SCHEDULE_NEVER), p);
+		assertFalse(p.contains("merge_request"), p);
+		assertFalse(p.contains("CI_COMMIT_BRANCH"), p);
+		assertFalse(p.contains("allow_failure"), p);
+		assertExactRules("prepare:viscoforge-release", p);
+	}
+
+	@Test
+	void theMainTriggerIsUnchanged() throws IOException {
+		String m = job("trigger:viscoforge");
+		assertTrue(m.contains("allow_failure: true"), m);
+		assertTrue(m.contains("branch: main"), m);
+		assertTrue(m.contains("- if: '$CI_COMMIT_BRANCH == \"main\"'"), m);
+		assertFalse(m.contains("CI_COMMIT_TAG"), m);
+	}
+}

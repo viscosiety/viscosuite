@@ -339,6 +339,9 @@ is built on:
   gets features.
 - `release-line.properties` names the line and the Frank!Framework minor of the branch; CI checks the poms
   against it.
+- ViscoForge is an add-on (`docs/add-ons.md` lists what an add-on may use). A ViscoSuite release tag starts the
+  ViscoForge release with the same number, and the ViscoSuite release pipeline waits for it. A fix to ViscoForge
+  alone is a revision on the same ViscoSuite release: `2.0.3.2` after `2.0.3`.
 - Releases before 2.0.0 (1.x) used their own numbers: ViscoSuite 1.3.x and ViscoForge 1.6.x were built on
   the same code with different numbers.
 
@@ -374,7 +377,7 @@ this repository.) Viscosiety, the company behind ViscoSuite, additionally offers
 commercial, proprietary overlay on top of ViscoLink — an operator console for organisations
 that *run* flows rather than build them (message triage, journey timelines, audited
 retry/resolve with hash-chained audit logging, deployment manifests). ViscoForge is not part
-of this repository; the suite is fully usable without it, forever, and does not depend on it.
+of this repository; the suite is fully usable without it, forever, and does not depend on it. What any add-on may rely on is documented in [docs/add-ons.md](docs/add-ons.md).
 
 ## Support & services
 
