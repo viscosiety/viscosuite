@@ -139,7 +139,7 @@ test:
     # Every Frank!Framework classpath override under viscolink/src/main/java/org/frankframework/ is
     # registered in VISCO-OVERRIDES.md with its version, reason and removal condition.
     - sh scripts/ci/check-overrides.sh
-    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore
+    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore,examples/add-on
     - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.parallel.classes=$IT_PARALLEL_CLASSES -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,DraftRefSwitchIT,SharedJarIsolationIT
     # The licence list (THIRD-PARTY-NOTICES.md): a release tag must ship the list of what it is built from, so the tag
     # pipeline checks it. Everywhere else the list is only written and kept, for release:auto on a release branch
@@ -184,7 +184,7 @@ package:
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
-    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests -DskipITs
+    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore,examples/add-on -DskipTests -DskipITs
     - ./mvnw $MAVEN_CLI_OPTS package -pl viscorunner -DskipTests
     - sh scripts/ci/stage-publish.sh "$VERSION"
   artifacts:
@@ -198,6 +198,9 @@ package:
       - viscorunner/target/viscorunner-*.jar
       - viscorunner/target/publish/
       - packs/health/target/viscolink-pack-health-*.jar
+      # The example add-on (docs/add-ons.md), for the add-on smoke in docker:viscobase:amd64; never published.
+      - examples/add-on/target/example-add-on-web.zip
+      - examples/add-on/target/example-add-on-overlay.zip
     # target/viscolink.war is not shipped a second time: publish/ holds the same bytes and the image jobs
     # copy it from there (it made the artifact about 300 MB larger, 1.2 GB in all).
     # target/viscostore.war and target/packs/ are no longer shipped: the images fetch the store and the pack

@@ -101,4 +101,13 @@ class CiPipelineRulesTest {
 			assertTrue(j.contains("resource_group: heavy-tests"), name + ": " + j);
 		}
 	}
+
+	@Test
+	void theExampleAddOnIsBuiltAndHandedToTheImageJobs() throws IOException {
+		assertTrue(job("test").contains("install -pl viscolink,packs/health,viscostore,examples/add-on"), job("test"));
+		String p = job("package");
+		assertTrue(p.contains("install -pl viscolink,packs/health,viscostore,examples/add-on -DskipTests -DskipITs"), p);
+		assertTrue(p.contains("- examples/add-on/target/example-add-on-web.zip"), p);
+		assertTrue(p.contains("- examples/add-on/target/example-add-on-overlay.zip"), p);
+	}
 }

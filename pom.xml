@@ -37,6 +37,7 @@
 		<module>packs/health</module>
 		<module>packs/health/util/hl7util</module>
 		<module>viscostore</module>
+		<module>examples/add-on</module>
 		<module>viscorunner</module>
 	</modules>
 
