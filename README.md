@@ -341,6 +341,19 @@ The first two numbers follow the Frank!Framework minor the release is built on:
 - Releases before 2.0.0 (1.x) used their own numbers: ViscoSuite 1.3.x and ViscoForge 1.6.x were built on
   the same code with different numbers.
 
+### How releases are made
+
+Releases of a release line (`release/M.m`) are made by CI (`scripts/ci/auto-release.sh`):
+
+- after a Frank!Framework patch is merged on the branch (Renovate proposes it 3 days after Frank!Framework's release);
+- every Tuesday, when the branch changed since its last release;
+- the first release of a new line, when Frank!Framework releases the minor `main` is built for
+  (`scripts/ci/new-line.sh` cuts `release/M.m`; moving `main` to the next line is a merge request a person merges).
+
+The job writes the CHANGELOG section (text written under `[Unreleased]` is kept), regenerates
+`THIRD-PARTY-NOTICES.md`, tags `vM.m.p` and moves the poms to the next `-SNAPSHOT`. A release by hand still
+works: a merge request with the CHANGELOG section, then a tag.
+
 ## Versioning and compatibility
 
 Releases up to 1.x followed semantic versioning (breaking changes bumped the major version). From 2.0.0 on
