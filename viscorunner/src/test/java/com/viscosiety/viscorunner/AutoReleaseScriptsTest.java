@@ -502,6 +502,16 @@ class AutoReleaseScriptsTest {
 	}
 
 	@Test
+	void autoReleaseDryRunPushesNothingFromNewLine() throws Exception {
+		Fixture f = mainBranch();
+		Run r = newLine(f, "10.4.0\n10.5.0-20261210.abc123def\n", Map.of("AUTO_RELEASE_DRY_RUN", "1"));
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(r.out().contains("dry run: would push"), r.out());
+		assertFalse(remoteHasBranch(f, "release/2.1"));
+		assertFalse(remoteHasBranch(f, "auto/next-line-2.2"));
+	}
+
+	@Test
 	void aBranchWithoutAnOpenMergeRequestGetsOne() throws Exception {
 		Fixture f = mainBranch();
 		String versions = "10.4.0\n10.5.0-20261210.abc123def\n";

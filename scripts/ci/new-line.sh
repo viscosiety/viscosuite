@@ -9,6 +9,7 @@
 # Each step is skipped when its branch exists. Env: FF_VERSIONS_FILE (tests), NEW_LINE_DRY_RUN=1 (no push, no
 # merge request), RELEASE_PUSH_URL / RELEASE_API_DRY_RUN (tests).
 set -eu
+[ "${AUTO_RELEASE_DRY_RUN:-}" != 1 ] || NEW_LINE_DRY_RUN=1
 here=$(dirname "$0")
 . "$here/lib/release.sh"
 fail() { echo "new-line: $*" >&2; exit 1; }
