@@ -8,6 +8,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 ## [Unreleased]
 
 ### In short
+- A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
+  add-on builders, `docs/add-ons.md`, lists what an add-on may use; a small open example add-on shows each point
+  and is checked on every build.
 - ViscoStore runs on HAPI FHIR 9.0.0 (was 8.12.1), which brings Spring Framework 7, Spring Boot 4 and
   Hibernate 7. This removes two critical weaknesses in the web framework (CVE-2026-47884, CVE-2026-47890)
   that had no fix on the older line. An existing ViscoStore database needs no migration: it is used as it
@@ -67,6 +70,12 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   and can go in a later release.
 
 ### Added
+- `docs/add-ons.md` and `examples/add-on/` (a war with one page, an overlay jar with one gated servlet, one property),
+  checked by `scripts/ci/smoke-add-on.sh` on the `viscobase` image.
+- CI: on a release tag `vA.B.C`, `prepare:viscoforge-release` and `trigger:viscoforge-release` start the ViscoForge
+  release `A.B.C` on the branch that carries the line and wait for it (`strategy: depend`).
+- `scripts/ci/check-release-line.sh` refuses a four-part tag in ViscoSuite and checks an add-on's release tags:
+  `vA.B.C` only once that release is published, `vA.B.C.R` only as the next revision of a published ViscoSuite release.
 - **Breaking change for endpoint groups:** one API servlet now owns all groups. Replace
   `visco.api.groups` and `servlet.api-<name>.*` before upgrading. The release capability is
   `groupedApi` and the pack feature is `grouped-api`. See [migration and configuration](docs/api-groups.md).
