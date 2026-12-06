@@ -98,7 +98,7 @@ test:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache
   before_script: *maven-before
-  tags: [docker]
+  tags: [heavy]
   script:
     - sh scripts/ci/check-changelog.sh
     # Version numbers follow the release line in release-line.properties (viscoFoundry docs/ops/release-numbering.md).
@@ -124,7 +124,7 @@ package:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache-push
   before_script: *maven-before
-  tags: [docker]
+  tags: [docker, dind]
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
@@ -159,7 +159,7 @@ integration-test:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache
   before_script: *maven-before
-  tags: [docker]
+  tags: [heavy]
   script:
     - VERSION=$(sh scripts/ci/version.sh)
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
@@ -176,7 +176,7 @@ publish:
   image: maven:3.9-eclipse-temurin-25
   <<: *maven-cache
   before_script: *maven-before
-  tags: [docker]
+  tags: [docker, dind]
   needs:
     - job: package
       artifacts: true
