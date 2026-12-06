@@ -87,6 +87,7 @@ check_add_on_release() {
 check_revision() {
   case "$rev" in
     0*) fail "tag $raw_tag: a revision is a number from 2 up, without a leading zero" ;;
+    ??????*) fail "tag $raw_tag: revision $rev is too large; a revision is a number from 2 to 99999" ;;
     1) fail "tag $raw_tag: revision 1 is the plain v$tag, made by ViscoSuite's tag; the first ViscoForge-only fix is v$tag.2" ;;
   esac
   is_published "$(suite_release_url "$tag")" "" "ViscoSuite's package registry" \
@@ -97,7 +98,7 @@ check_revision() {
   newest=1
   for _t in $_tags; do
     _r=${_t#v$tag.}
-    case "$_r" in ''|*[!0-9]*|0*) continue ;; esac
+    case "$_r" in ''|*[!0-9]*|0*|??????*) continue ;; esac
     [ "$_t" != "$raw_tag" ] || continue
     if [ "$_r" -gt "$newest" ]; then newest="$_r"; fi
   done

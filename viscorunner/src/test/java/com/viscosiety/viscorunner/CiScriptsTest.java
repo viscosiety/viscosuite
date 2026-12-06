@@ -636,6 +636,27 @@ class CiScriptsTest {
 	}
 
 	@Test
+	void anOverLongRevisionIsRefusedBeforeAnyComparison() throws Exception {
+		for (String r : List.of("v2.0.1.99999999999999999999", "v2.0.1.100000")) {
+			TagRun t = addOnTag(r, List.of("v2.0.1", r), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+			assertEquals(1, t.run().exit(), r + ": " + t.run().out());
+			assertTrue(t.run().err().contains("too large"), t.run().err());
+			assertEquals(List.of(), t.calls());
+		}
+	}
+
+	@Test
+	void anOverLongExistingRevisionTagIsNotCountedAndNeverBreaksTheComparison() throws Exception {
+		TagRun t = addOnTag("v2.0.1.3", List.of("v2.0.1", "v2.0.1.2", "v2.0.1.3", "v2.0.1.99999999999999999999"),
+				List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(0, t.run().exit(), t.run().err());
+		TagRun skip = addOnTag("v2.0.1.4", List.of("v2.0.1", "v2.0.1.2", "v2.0.1.99999999999999999999", "v2.0.1.4"),
+				List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(1, skip.run().exit());
+		assertTrue(skip.run().err().contains("skips a revision"), skip.run().err());
+	}
+
+	@Test
 	void aRevisionBelowAnExistingOneIsRefused() throws Exception {
 		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2", "v2.0.1.3"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
 		assertEquals(1, t.run().exit());
