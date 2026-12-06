@@ -89,4 +89,21 @@ class AddOnListTest {
 		assertEquals(1, r.exit());
 		assertTrue(r.err().contains("example-add-on-overlay.zip not found"), r.err());
 	}
+
+	/** A failing hash tool stops the script before anything is printed. */
+	@Test
+	void aFailingHashPrintsNoList() throws Exception {
+		Path dir = Files.createTempDirectory("add-on");
+		zipWith(dir.resolve("example-add-on-web.zip"), "index.html", "x");
+		zipWith(dir.resolve("example-add-on-overlay.zip"), "WEB-INF/lib/a.jar", "y");
+		Path fake = Files.createTempDirectory("fakehash");
+		for (String n : List.of("sha256sum", "shasum")) {
+			Path f = fake.resolve(n);
+			Files.writeString(f, "#!/bin/sh\nexit 1\n");
+			assertTrue(f.toFile().setExecutable(true));
+		}
+		Run r = sh(REPO, Map.of("PATH", fake + ":" + System.getenv("PATH")), "/bin/sh", ADD_ON_LIST_SH, dir.toString(), "smoke");
+		assertTrue(r.exit() != 0, "exit " + r.exit());
+		assertEquals("", r.out());
+	}
 }

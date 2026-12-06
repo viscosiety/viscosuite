@@ -552,6 +552,12 @@ class CiScriptsTest {
 	 */
 	static TagRun addOnTag(String tag, List<String> tags, List<String> published, List<String> broken, Map<String, String> extra)
 			throws Exception {
+		return addOnTag(tag, tags, published, broken, extra, null);
+	}
+
+	/** As above; {@code curlBody} (a whole fake curl script, with the log path as its first argument) replaces the registry fake. */
+	static TagRun addOnTag(String tag, List<String> tags, List<String> published, List<String> broken, Map<String, String> extra,
+			String curlBody) throws Exception {
 		assumeTrue(Files.isExecutable(Path.of("/usr/bin/git")), "needs git");
 		Path dir = Files.createTempDirectory("release-line-addon");
 		Files.writeString(dir.resolve("release-line.properties"), LINE_20);
@@ -570,7 +576,9 @@ class CiScriptsTest {
 		Path log = fake.resolve("calls.log");
 		Files.writeString(log, "");
 		Path curl = fake.resolve("curl");
-		Files.writeString(curl, "#!/bin/sh\n"
+		if (curlBody != null) {
+			Files.writeString(curl, curlBody.replace("@LOG@", log.toString()));
+		} else Files.writeString(curl, "#!/bin/sh\n"
 				+ "all=\"$*\"; url=''; cfg=''\n"
 				+ "while [ $# -gt 0 ]; do case \"$1\" in --config) cfg=$2; shift 2 ;; --output|--write-out) shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac; done\n"
 				+ "case \"$all\" in *" + JOB_TOKEN + "*) echo TOKEN-ON-COMMAND-LINE >> '" + log + "' ;; esac\n"
@@ -786,5 +794,17 @@ class CiScriptsTest {
 				Map.of("viscolink/pom.xml", modulePom("10.3.1-20261201.abc123def")), Map.of("CI_COMMIT_BRANCH", "release/2.0"));
 		assertEquals(1, r.exit());
 		assertTrue(r.err().contains("not a Frank!Framework release") && r.err().contains("viscolink/pom.xml"), r.err());
+	}
+
+	/** Every registry call of the guard is time-limited, and a call that times out (curl exit 28) is refused, never read as "not published". */
+	@Test
+	void aRegistryCallThatTimesOutIsRefusedAndTimeLimited() throws Exception {
+		TagRun t = addOnTag("v2.0.1", List.of("v2.0.1"), List.of(), List.of(), Map.of(),
+				"#!/bin/sh\necho \"$*\" >> '@LOG@'\nexit 28\n");
+		assertEquals(1, t.run().exit(), t.run().err());
+		assertFalse(t.calls().isEmpty(), "curl was called");
+		for (String c : t.calls()) {
+			assertTrue(c.contains("--max-time 20"), "time-limited: " + c);
+		}
 	}
 }

@@ -14,7 +14,7 @@ ab=$(printf '%s\n' "$v" | sed -n 's/^\([0-9][0-9]*\.[0-9][0-9]*\)\.[0-9][0-9]*$/
 [ -n "$ab" ] || fail "expected A.B.C, got '$v'"
 api="${CI_API_V4_URL:?}/projects/${CI_PROJECT_ID:?}/repository"
 
-st=$(curl --silent --output /dev/null --write-out '%{http_code}' "$api/branches/release%2F$ab") || st=000
+st=$(curl --silent --max-time 20 --output /dev/null --write-out '%{http_code}' "$api/branches/release%2F$ab") || st=000
 case "$st" in
   200) echo "release/$ab"; exit 0 ;;
   404) ;;
@@ -23,7 +23,7 @@ esac
 
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
-st=$(curl --silent --output "$tmp" --write-out '%{http_code}' "$api/files/release-line.properties/raw?ref=main") || st=000
+st=$(curl --silent --max-time 20 --output "$tmp" --write-out '%{http_code}' "$api/files/release-line.properties/raw?ref=main") || st=000
 [ "$st" = 200 ] || fail "cannot read main's release-line.properties (HTTP $st)"
 main=$(sed -n 's/^visco.line=\(.*\)$/\1/p' "$tmp" | head -1 | tr -d ' \r')
 [ "$main" = "$ab" ] || fail "line $ab has no branch release/$ab and main is on line ${main:-?}; create release/$ab before tagging v$v"

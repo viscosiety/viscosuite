@@ -13,9 +13,13 @@ for f in example-add-on-web.zip example-add-on-overlay.zip; do
 done
 base="${3:-file://$(cd "$dir" && pwd)}"
 sha_of() {
-  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
-  else shasum -a 256 "$1" | cut -d' ' -f1; fi
+  if command -v sha256sum >/dev/null 2>&1; then _o=$(sha256sum "$1") || return 1
+  else _o=$(shasum -a 256 "$1") || return 1; fi
+  [ -n "$_o" ] || return 1
+  printf '%s\n' "${_o%% *}"
 }
+web_sha=$(sha_of "$dir/example-add-on-web.zip")
+ov_sha=$(sha_of "$dir/example-add-on-overlay.zip")
 echo "release example-$version"
-echo "example-web war $version $base/example-add-on-web.zip $(sha_of "$dir/example-add-on-web.zip") example-add-on"
-echo "example-overlay overlay $version $base/example-add-on-overlay.zip $(sha_of "$dir/example-add-on-overlay.zip") overlay/runtime"
+echo "example-web war $version $base/example-add-on-web.zip $web_sha example-add-on"
+echo "example-overlay overlay $version $base/example-add-on-overlay.zip $ov_sha overlay/runtime"

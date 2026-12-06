@@ -83,6 +83,8 @@ class CiPipelineRulesTest {
 		assertTrue(t.contains("UPSTREAM_RELEASE: \"$FORGE_RELEASE\""), t);
 		assertTrue(t.contains("FORGE_AUTO_RELEASE: \"1\""), t);
 		assertTrue(t.contains("job: prepare:viscoforge-release"), t);
+		assertTrue(t.matches("(?s).*\\n  inherit:\\n    variables: false\\n.*"), "global variables are not passed downstream: " + t);
+		assertTrue(t.indexOf("inherit:") < t.indexOf("\n  rules:\n"), "inherit comes before rules: " + t);
 		assertTrue(t.contains(TAG_RULE), t);
 		assertTrue(t.contains(SCHEDULE_NEVER), t);
 		assertFalse(t.contains("allow_failure"), "a failed add-on release fails the tag pipeline: " + t);

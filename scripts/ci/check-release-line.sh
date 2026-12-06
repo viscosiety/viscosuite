@@ -39,10 +39,10 @@ http_status() {
     _cfg=$(mktemp) || fail "cannot create a temp file"
     chmod 600 "$_cfg"
     printf 'header = "JOB-TOKEN: %s"\n' "$2" > "$_cfg"
-    _st=$(curl --silent --output /dev/null --write-out '%{http_code}' --config "$_cfg" "$1") || _st=000
+    _st=$(curl --silent --max-time 20 --output /dev/null --write-out '%{http_code}' --config "$_cfg" "$1") || _st=000
     rm -f "$_cfg"
   else
-    _st=$(curl --silent --output /dev/null --write-out '%{http_code}' "$1") || _st=000
+    _st=$(curl --silent --max-time 20 --output /dev/null --write-out '%{http_code}' "$1") || _st=000
   fi
   printf '%s\n' "$_st"
 }
@@ -76,7 +76,7 @@ add_on_env() {
 }
 
 # check_add_on_release: a three-part add-on tag exists only after its release was published from ViscoSuite's tag.
-# viscoForge's release:check-published job (the only job of that tag's pipeline) runs this path.
+# an add-on's three-part tag job (the only job of that tag's pipeline) runs this path.
 check_add_on_release() {
   add_on_env
   is_published "$(add_on_url "$tag")" "$CI_JOB_TOKEN" "this project's package registry" \

@@ -527,7 +527,7 @@ prepare:viscoforge-release:
     - VERSION=$(sh scripts/ci/version.sh)
     - BRANCH=$(sh scripts/ci/home-branch.sh "$VERSION")
     - printf 'FORGE_BRANCH=%s\nFORGE_RELEASE=%s\n' "$BRANCH" "$VERSION" > forge-release.env
-    - echo "viscoForge $VERSION is released from its branch $BRANCH. When viscoForge has no such branch the next job fails, and then - ViscoForge has no branch $BRANCH; create it from the previous release branch first."
+    - echo "viscoForge $VERSION is released from its branch $BRANCH. If viscoForge has no branch $BRANCH, the trigger fails: create it from the previous release branch first."
   artifacts:
     reports:
       dotenv: forge-release.env
@@ -544,6 +544,8 @@ trigger:viscoforge-release:
   variables:
     UPSTREAM_RELEASE: "$FORGE_RELEASE"
     FORGE_AUTO_RELEASE: "1"
+  inherit:
+    variables: false
   trigger:
     project: commercial/viscoforge
     branch: $FORGE_BRANCH

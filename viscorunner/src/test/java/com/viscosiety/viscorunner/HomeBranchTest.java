@@ -93,4 +93,19 @@ class HomeBranchTest {
 		assertEquals(1, r.exit());
 		assertTrue(r.err().contains("expected A.B.C"), r.err());
 	}
+
+	/** A curl that times out (exit 28) is refused, and every call carries --max-time 20. */
+	@Test
+	void aTimedOutCurlIsRefusedAndEveryCallIsTimeLimited() throws Exception {
+		Path dir = Files.createTempDirectory("fakecurl-home-timeout");
+		Path log = dir.resolve("calls.log");
+		Path curl = dir.resolve("curl");
+		Files.writeString(curl, "#!/bin/sh\necho \"$*\" >> '" + log + "'\nexit 28\n");
+		assertTrue(curl.toFile().setExecutable(true));
+		Run r = sh(REPO, Map.of("PATH", dir + ":" + System.getenv("PATH"),
+				"CI_API_V4_URL", "https://example.invalid/api/v4", "CI_PROJECT_ID", "2"), "/bin/sh", HOME_BRANCH_SH, "2.0.1");
+		assertEquals(1, r.exit(), r.err());
+		java.util.List<String> calls = Files.readAllLines(log);
+		assertTrue(!calls.isEmpty() && calls.stream().allMatch(c -> c.contains("--max-time 20")), calls.toString());
+	}
 }
