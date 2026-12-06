@@ -55,6 +55,25 @@ class CiPipelineRulesTest {
 		return b.toString();
 	}
 
+	static final String EXACT_RULES = "  rules:\n    " + SCHEDULE_NEVER.replace("\n      ", "\n      ") + "\n    " + TAG_RULE + "\n";
+
+	/** The whole rules list of a job (the last key of the job), compared exactly: no extra rule, no changed one. */
+	static void assertExactRules(String name, String job) {
+		int at = job.indexOf("\n  rules:\n");
+		assertTrue(at >= 0, name + " has rules: " + job);
+		StringBuilder r = new StringBuilder();
+		for (String l : job.substring(at + 1).split("\n")) {
+			if (l.isBlank() || l.startsWith("#")) {
+				break;
+			}
+			r.append(l).append('\n');
+		}
+		String rules = r.toString();
+		assertTrue(rules.equals(EXACT_RULES), name + " has exactly the schedule-never and the release-tag rule, found:\n" + rules);
+		assertFalse(job.contains("extends:"), name + " does not extend another job (rules could come from there)");
+		assertFalse(job.contains("<<:"), name + " has no YAML merge key (rules could come from there)");
+	}
+
 	@Test
 	void theForgeReleaseIsTriggeredOnAReleaseTagOnlyAndWaitedFor() throws IOException {
 		String t = job("trigger:viscoforge-release");
@@ -69,6 +88,7 @@ class CiPipelineRulesTest {
 		assertFalse(t.contains("allow_failure"), "a failed add-on release fails the tag pipeline: " + t);
 		assertFalse(t.contains("merge_request"), t);
 		assertFalse(t.contains("CI_COMMIT_BRANCH"), t);
+		assertExactRules("trigger:viscoforge-release", t);
 	}
 
 	@Test
@@ -82,6 +102,7 @@ class CiPipelineRulesTest {
 		assertFalse(p.contains("merge_request"), p);
 		assertFalse(p.contains("CI_COMMIT_BRANCH"), p);
 		assertFalse(p.contains("allow_failure"), p);
+		assertExactRules("prepare:viscoforge-release", p);
 	}
 
 	@Test
