@@ -10,7 +10,8 @@ here=$(dirname "$0")
 if [ -n "${DISPATCH_BRANCHES_FILE:-}" ]; then
   branches=$(cat "$DISPATCH_BRANCHES_FILE")
 else
-  branches=$(rel_api GET "/repository/branches?search=%5Erelease%2F&per_page=100" | jq -r '.[].name')
+  resp=$(rel_api GET "/repository/branches?search=%5Erelease%2F&per_page=100")
+  branches=$(printf '%s' "$resp" | jq -r '.[].name')
 fi
 lines=$(printf '%s\n' "$branches" | rel_supported_lines)
 [ -n "$lines" ] || { echo "dispatch-releases: no release branch from 2.0 up"; exit 0; }

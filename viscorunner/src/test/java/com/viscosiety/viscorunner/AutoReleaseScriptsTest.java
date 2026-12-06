@@ -392,4 +392,13 @@ class AutoReleaseScriptsTest {
 		assertTrue(r.out().contains("next nightly run"), r.out());
 		assertEquals("A merge", git(remote, "log", "-1", "--format=%s", "main"));
 	}
+
+	@Test
+	void aFailedBranchListingFailsTheDispatch() throws Exception {
+		Path dir = Files.createTempDirectory("dispatch");
+		Run r = run(dir, Map.of("SUITE_RELEASE_TOKEN", "x", "CI_API_V4_URL", "http://127.0.0.1:9", "CI_PROJECT_ID", "2"),
+			"/bin/sh", CI + "/dispatch-releases.sh");
+		assertTrue(r.exit() != 0, r.out() + r.err());
+		assertFalse(r.out().contains("no release branch"), r.out());
+	}
 }
