@@ -95,6 +95,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   SSRF protection is off. Both are reachable only with the store's login.
 
 ### Changed
+- Releases of a release line are made by CI: after a Frank!Framework patch, weekly when the line changed, and the
+  first release of a new line when Frank!Framework releases a new minor. `THIRD-PARTY-NOTICES.md` is checked on
+  release tags only.
 - ViscoStore: HAPI FHIR `8.12.1` → `9.0.0` (Spring Boot 4.0.9, Spring Framework 7.0.10, Spring Security
   7.0.8, Hibernate 7.2.25, FHIR core 6.10.3, Jackson 2.21.8 / 3.1.8), re-synced with
   hapi-fhir-jpaserver-starter `image/v9.0.0-1`; clinical-reasoning `4.13.0` → `4.17.0`, Spring AI
