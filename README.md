@@ -352,7 +352,8 @@ Releases of a release line (`release/M.m`) are made by CI (`scripts/ci/auto-rele
 
 The job writes the CHANGELOG section (text written under `[Unreleased]` is kept), regenerates
 `THIRD-PARTY-NOTICES.md`, tags `vM.m.p` and moves the poms to the next `-SNAPSHOT`. A release by hand still
-works: a merge request with the CHANGELOG section, then a tag.
+works: a merge request with the CHANGELOG section (and the regenerated `THIRD-PARTY-NOTICES.md`), then a tag; while
+that section is there without its tag, the job leaves the release to the person.
 
 ## Versioning and compatibility
 
