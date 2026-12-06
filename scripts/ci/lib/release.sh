@@ -139,3 +139,9 @@ rel_api() {
     curl -fsS --request "$1" --header "PRIVATE-TOKEN: $SUITE_RELEASE_TOKEN" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}$2"
   fi
 }
+
+# rel_supported_lines: release branch names on stdin -> the lines M.m (M >= 2) of the two newest, oldest first.
+# Exactly release/<digits>.<digits>; release/2.0.0-prep and other names are not lines.
+rel_supported_lines() {
+  sed -n 's#^release/\([0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' | awk -F. '$1 >= 2' | sort -t. -k1,1n -k2,2n | tail -2
+}

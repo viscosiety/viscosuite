@@ -319,4 +319,77 @@ class AutoReleaseScriptsTest {
 		assertEquals(0, r.exit(), r.err());
 		assertEquals("2.0.0\ngt\nnotgt\n2.0.10", r.out());
 	}
+
+	@Test
+	void theWeeklyDispatchStartsTheTwoNewestSupportedLines() throws Exception {
+		Path dir = Files.createTempDirectory("dispatch");
+		Path branches = dir.resolve("branches.txt");
+		Files.writeString(branches, "release/1.3\nrelease/2.0\nrelease/2.0.0-prep\nrelease/2.2\nrelease/2.1\nmain\n");
+		Run r = run(dir, Map.of("DISPATCH_BRANCHES_FILE", branches.toString(), "RELEASE_API_DRY_RUN", "1"),
+			"/bin/sh", CI + "/dispatch-releases.sh");
+		assertEquals(0, r.exit(), r.err());
+		List<String> posts = r.out().lines().filter(l -> l.startsWith("would POST")).toList();
+		assertEquals(2, posts.size(), r.out());
+		assertTrue(posts.get(0).contains("\"ref\":\"release/2.1\"") && posts.get(0).contains("\"value\":\"weekly\""), r.out());
+		assertTrue(posts.get(1).contains("\"ref\":\"release/2.2\""), r.out());
+	}
+
+	@Test
+	void aDryRunDispatchAsksTheBranchPipelinesForADryRunToo() throws Exception {
+		Path dir = Files.createTempDirectory("dispatch");
+		Path branches = dir.resolve("branches.txt");
+		Files.writeString(branches, "release/2.0\n");
+		Run r = run(dir, Map.of("DISPATCH_BRANCHES_FILE", branches.toString(), "RELEASE_API_DRY_RUN", "1", "AUTO_RELEASE_DRY_RUN", "1"),
+			"/bin/sh", CI + "/dispatch-releases.sh");
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(r.out().contains("\"key\":\"AUTO_RELEASE_DRY_RUN\",\"value\":\"1\""), r.out());
+	}
+
+	@Test
+	void mainGetsTheNewLicenceListOnlyWhenItChanged() throws Exception {
+		Path root = Files.createTempDirectory("notices");
+		Path remote = root.resolve("remote.git");
+		Path work = root.resolve("work");
+		git(root, "init", "-q", "--bare", remote.toString());
+		git(root, "init", "-q", "-b", "main", work.toString());
+		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list A\n");
+		git(work, "add", "-A");
+		git(work, "commit", "-q", "-m", "Start");
+		git(work, "push", "-q", remote.toString(), "main");
+		Map<String, String> env = Map.of("RELEASE_PUSH_URL", remote.toString());
+
+		Run same = run(work, env, "/bin/sh", CI + "/refresh-notices.sh");
+		assertEquals(0, same.exit(), same.err());
+		assertTrue(same.out().contains("up to date"), same.out());
+
+		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list B\n");
+		Run changed = run(work, env, "/bin/sh", CI + "/refresh-notices.sh");
+		assertEquals(0, changed.exit(), changed.err());
+		assertEquals("Update the licence list [skip ci]", git(remote, "log", "-1", "--format=%s", "main"));
+		assertEquals("list B", git(remote, "show", "main:THIRD-PARTY-NOTICES.md"));
+	}
+
+	@Test
+	void aMainThatMovedDuringTheBuildIsLeftForTheNextNight() throws Exception {
+		Path root = Files.createTempDirectory("notices");
+		Path remote = root.resolve("remote.git");
+		Path work = root.resolve("work");
+		git(root, "init", "-q", "--bare", remote.toString());
+		git(root, "init", "-q", "-b", "main", work.toString());
+		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list A\n");
+		git(work, "add", "-A");
+		git(work, "commit", "-q", "-m", "Start");
+		git(work, "push", "-q", remote.toString(), "main");
+		Path other = root.resolve("other");
+		git(root, "clone", "-q", "-b", "main", remote.toString(), other.toString());
+		Files.writeString(other.resolve("x.txt"), "x\n");
+		git(other, "add", "-A");
+		git(other, "commit", "-q", "-m", "A merge");
+		git(other, "push", "-q", "origin", "main");
+		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list B\n");
+		Run r = run(work, Map.of("RELEASE_PUSH_URL", remote.toString()), "/bin/sh", CI + "/refresh-notices.sh");
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(r.out().contains("next nightly run"), r.out());
+		assertEquals("A merge", git(remote, "log", "-1", "--format=%s", "main"));
+	}
 }
