@@ -518,17 +518,209 @@ class CiScriptsTest {
 		assertTrue(r.err().contains("1.4.0-2618") && r.err().contains("2.1"), r.err());
 	}
 
-	@Test
-	void aViscoForgeTagOnTheSameSuiteNumberPasses() throws Exception {
-		Run r = checkLine(LINE_20, linePom("2.0.0-SNAPSHOT", "10.3.0", "2.0.0"), Map.of("CI_COMMIT_TAG", "v2.0.0"));
-		assertEquals(0, r.exit(), r.err());
+	// ---- add-on release tags: vA.B.C is made by ViscoSuite's tag, vA.B.C.R (R >= 2) is an add-on-only revision.
+	// ViscoSuite's registry and the add-on's own registry go through a fake curl (200 for a listed URL, 500 for a
+	// broken one, else 404); revisions are counted from the tags of a temporary git repository.
+
+	static final String SUITE_PACKAGES = "https://suite.invalid/api/v4/projects/public-applications%2Fviscosuite/packages/maven";
+	static final String ADDON_API = "https://addon.invalid/api/v4";
+	static final String ADDON_PACKAGE = "com/example/addon-release";
+	static final String JOB_TOKEN = "secret-job-token";
+
+	static String suiteRelease(String v) {
+		return SUITE_PACKAGES + "/com/visco/viscosuite-release/" + v + "/viscosuite-release-" + v + ".json";
+	}
+
+	static String addOnRelease(String v) {
+		return ADDON_API + "/projects/7/packages/maven/" + ADDON_PACKAGE + "/" + v + "/addon-release-" + v + ".json";
+	}
+
+	record TagRun(Run run, List<String> calls) {}
+
+	static void git(Path dir, String... args) throws Exception {
+		List<String> cmd = new java.util.ArrayList<>(List.of("git", "-c", "user.name=test", "-c", "user.email=test@example.invalid",
+				"-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"));
+		cmd.addAll(List.of(args));
+		Process p = new ProcessBuilder(cmd).directory(dir.toFile()).redirectErrorStream(true).start();
+		String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+		assertEquals(0, p.waitFor(), "git " + String.join(" ", args) + ": " + out);
+	}
+
+	/**
+	 * The guard on an add-on's release tag (line 2.0, pom pin 2.0.0) in a git repository holding {@code tags}, with the
+	 * given registry state. The tag under test is in {@code tags} when the test wants it to exist, as in a tag pipeline.
+	 */
+	static TagRun addOnTag(String tag, List<String> tags, List<String> published, List<String> broken, Map<String, String> extra)
+			throws Exception {
+		assumeTrue(Files.isExecutable(Path.of("/usr/bin/git")), "needs git");
+		Path dir = Files.createTempDirectory("release-line-addon");
+		Files.writeString(dir.resolve("release-line.properties"), LINE_20);
+		Files.writeString(dir.resolve("pom.xml"), linePom("2.0.1-SNAPSHOT", "10.3.0", "2.0.0"));
+		git(dir, "init", "-q");
+		git(dir, "add", ".");
+		git(dir, "commit", "-q", "-m", "release line 2.0");
+		for (String t : tags) {
+			git(dir, "tag", t);
+		}
+		Path fake = Files.createTempDirectory("fakecurl-registry");
+		Path pub = fake.resolve("published.txt");
+		Files.write(pub, published);
+		Path brk = fake.resolve("broken.txt");
+		Files.write(brk, broken);
+		Path log = fake.resolve("calls.log");
+		Files.writeString(log, "");
+		Path curl = fake.resolve("curl");
+		Files.writeString(curl, "#!/bin/sh\n"
+				+ "all=\"$*\"; url=''; cfg=''\n"
+				+ "while [ $# -gt 0 ]; do case \"$1\" in --config) cfg=$2; shift 2 ;; --output|--write-out) shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac; done\n"
+				+ "case \"$all\" in *" + JOB_TOKEN + "*) echo TOKEN-ON-COMMAND-LINE >> '" + log + "' ;; esac\n"
+				+ "tok=-; if [ -n \"$cfg\" ] && grep -q 'JOB-TOKEN: " + JOB_TOKEN + "' \"$cfg\"; then tok=token; fi\n"
+				+ "printf '%s %s\\n' \"$url\" \"$tok\" >> '" + log + "'\n"
+				+ "if grep -qxF \"$url\" '" + brk + "'; then printf 500; exit 0; fi\n"
+				+ "if grep -qxF \"$url\" '" + pub + "'; then printf 200; else printf 404; fi\n");
+		assertTrue(curl.toFile().setExecutable(true));
+		Map<String, String> env = new java.util.HashMap<>(Map.of(
+				"PATH", fake + ":" + System.getenv("PATH"),
+				"CI_COMMIT_TAG", tag,
+				"CI_API_V4_URL", ADDON_API,
+				"CI_PROJECT_ID", "7",
+				"CI_JOB_TOKEN", JOB_TOKEN,
+				"ADDON_RELEASE_PACKAGE", ADDON_PACKAGE,
+				"VISCOSUITE_PACKAGES", SUITE_PACKAGES,
+				"SUITE_VERSION", ""));
+		env.putAll(extra);
+		Run r = sh(dir, env, "/bin/sh", CHECK_LINE_SH);
+		return new TagRun(r, Files.readAllLines(log));
 	}
 
 	@Test
-	void aViscoForgeTagOnAnotherSuiteNumberIsRefused() throws Exception {
-		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.0", "2.0.0"), Map.of("CI_COMMIT_TAG", "v2.0.1"));
+	void aFourPartTagOnViscoSuiteIsRefused() throws Exception {
+		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.0", null), Map.of("CI_COMMIT_TAG", "v2.0.1.2"));
 		assertEquals(1, r.exit());
-		assertTrue(r.err().contains("same number"), r.err());
+		assertTrue(r.err().contains("four parts") && r.err().contains("vA.B.C"), r.err());
+	}
+
+	@Test
+	void aThreePartAddOnTagThatIsPublishedPasses() throws Exception {
+		TagRun t = addOnTag("v2.0.1", List.of("v2.0.1"), List.of(addOnRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(0, t.run().exit(), t.run().err());
+	}
+
+	@Test
+	void aHandMadeThreePartAddOnTagIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1", List.of("v2.0.1"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("ViscoForge 2.0.1 is made by ViscoSuite's tag; for a ViscoForge-only fix tag v2.0.1.2"), t.run().err());
+	}
+
+	/** Counted from git tags: the add-on's registry is not asked (its old packages may have been cleaned up). */
+	@Test
+	void aRevisionAfterThePlainReleasePasses() throws Exception {
+		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(0, t.run().exit(), t.run().err());
+		assertEquals(List.of(suiteRelease("2.0.1") + " -"), t.calls());
+	}
+
+	@Test
+	void theNextRevisionAfterSeveralPasses() throws Exception {
+		TagRun t = addOnTag("v2.0.1.4", List.of("v2.0.1", "v2.0.1.2", "v2.0.1.3", "v2.0.1.4", "v2.0.2"),
+				List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(0, t.run().exit(), t.run().err());
+	}
+
+	@Test
+	void aRevisionThatSkipsOneIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1.3", List.of("v2.0.1", "v2.0.1.3"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("skips a revision") && t.run().err().contains("v2.0.1.2"), t.run().err());
+	}
+
+	@Test
+	void aRevisionBelowAnExistingOneIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2", "v2.0.1.3"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("v2.0.1.3 already exists") && t.run().err().contains("v2.0.1.4"), t.run().err());
+	}
+
+	@Test
+	void tagsThatAreNotRevisionsAreNotCounted() throws Exception {
+		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2", "v2.0.1.x", "v2.0.1.07"), List.of(suiteRelease("2.0.1")),
+				List.of(), Map.of());
+		assertEquals(0, t.run().exit(), t.run().err());
+	}
+
+	@Test
+	void revisionOneIsRefusedWithoutAskingTheRegistry() throws Exception {
+		TagRun t = addOnTag("v2.0.1.1", List.of("v2.0.1", "v2.0.1.1"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("revision 1") && t.run().err().contains("v2.0.1.2"), t.run().err());
+		assertEquals(List.of(), t.calls());
+	}
+
+	@Test
+	void aRevisionWithALeadingZeroIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1.02", List.of("v2.0.1", "v2.0.1.02"), List.of(), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("leading zero"), t.run().err());
+	}
+
+	@Test
+	void aRevisionOnAMissingViscoSuiteReleaseIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2"), List.of(), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("ViscoSuite 2.0.1 is not published"), t.run().err());
+	}
+
+	/** No tag v2.0.1 in the checkout: ViscoSuite's tag has not made the plain release yet, or the job did not fetch tags. */
+	@Test
+	void aRevisionBeforeThePlainReleaseIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1.2"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("there is no tag v2.0.1") && t.run().err().contains("--tags"), t.run().err());
+	}
+
+	/** A revision tagged where release/A.B does not exist sits on another line: refused before any registry or tag read. */
+	@Test
+	void aRevisionOnAnotherLineIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.1.0.2", List.of("v2.1.0", "v2.1.0.2"), List.of(), List.of(), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("not on line 2.0"), t.run().err());
+		assertEquals(List.of(), t.calls());
+	}
+
+	@Test
+	void anUnreadableRegistryStopsTheCheck() throws Exception {
+		TagRun t = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2"), List.of(), List.of(suiteRelease("2.0.1")), Map.of());
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("cannot read ViscoSuite's package registry") && t.run().err().contains("HTTP 500"), t.run().err());
+	}
+
+	@Test
+	void theJobTokenGoesOnlyToThisProjectsRegistry() throws Exception {
+		TagRun plain = addOnTag("v2.0.1", List.of("v2.0.1"), List.of(addOnRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(0, plain.run().exit(), plain.run().err());
+		assertEquals(List.of(addOnRelease("2.0.1") + " token"), plain.calls());
+		TagRun revision = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
+		assertEquals(0, revision.run().exit(), revision.run().err());
+		assertEquals(List.of(suiteRelease("2.0.1") + " -"), revision.calls());
+	}
+
+	@Test
+	void aThreePartAddOnTagWithoutItsReleasePackageIsRefused() throws Exception {
+		TagRun t = addOnTag("v2.0.1", List.of("v2.0.1"), List.of(), List.of(), Map.of("ADDON_RELEASE_PACKAGE", ""));
+		assertEquals(1, t.run().exit());
+		assertTrue(t.run().err().contains("ADDON_RELEASE_PACKAGE"), t.run().err());
+	}
+
+	@Test
+	void theSuiteVersionOfATagPipelineMustBeTheTagsRelease() throws Exception {
+		TagRun wrong = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2"), List.of(suiteRelease("2.0.1")), List.of(),
+				Map.of("SUITE_VERSION", "2.0.0"));
+		assertEquals(1, wrong.run().exit());
+		assertTrue(wrong.run().err().contains("builds on ViscoSuite 2.0.1"), wrong.run().err());
+		TagRun right = addOnTag("v2.0.1.2", List.of("v2.0.1", "v2.0.1.2"), List.of(suiteRelease("2.0.1")), List.of(),
+				Map.of("SUITE_VERSION", "2.0.1"));
+		assertEquals(0, right.run().exit(), right.run().err());
 	}
 
 	static String modulePom(String ff) {
