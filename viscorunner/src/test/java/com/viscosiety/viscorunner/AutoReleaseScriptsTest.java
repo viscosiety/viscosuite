@@ -246,10 +246,105 @@ class AutoReleaseScriptsTest {
 	@Test
 	void anExistingTagMeansNothingToDo() throws Exception {
 		Fixture f = releaseLine();
+		// the tag is on the remote; this checkout does not have it (the remote decides)
 		git(f.work(), "tag", "v2.0.1");
+		git(f.work(), "push", "-q", f.remote().toString(), "v2.0.1");
+		git(f.work(), "tag", "-d", "v2.0.1");
 		Run r = autoRelease(f, "release/2.0", "weekly", Map.of());
 		assertEquals(0, r.exit(), r.err());
 		assertTrue(r.out().contains("v2.0.1 exists"), r.out());
+	}
+
+	@Test
+	void aStaleLocalTagThatTheRemoteLacksDoesNotStopTheRelease() throws Exception {
+		Fixture f = releaseLine();
+		mergeRequest(f, "release/2.0", "Update Frank!Framework to v10.3.1", () -> writePoms(f.work(), "2.0.1-SNAPSHOT", "10.3.1", "1.2.3"));
+		// left behind by an earlier run whose push was refused (a cached build directory)
+		git(f.work(), "tag", "-a", "v2.0.1", "-m", "stale");
+		Run r = autoRelease(f, "release/2.0", null, Map.of());
+		assertEquals(0, r.exit(), r.out() + r.err());
+		assertTrue(r.out().contains("released 2.0.1"), r.out());
+		assertTrue(remoteHasTag(f, "v2.0.1"));
+	}
+
+	@Test
+	void missingTagsAreAnErrorNotAFirstRelease() throws Exception {
+		Fixture f = releaseLine();
+		mergeRequest(f, "release/2.0", "Update Frank!Framework to v10.3.1", () -> writePoms(f.work(), "2.0.1-SNAPSHOT", "10.3.1", "1.2.3"));
+		git(f.work(), "tag", "-d", "v2.0.0");
+		Run r = autoRelease(f, "release/2.0", "weekly", Map.of());
+		assertEquals(1, r.exit(), r.out());
+		assertTrue(r.err().contains("no v2.0.* tag found; are tags fetched?"), r.err());
+		assertFalse(remoteHasTag(f, "v2.0.1"));
+	}
+
+	@Test
+	void aHandWrittenSectionForTheVersionWaitsForItsTag() throws Exception {
+		Fixture f = releaseLine();
+		mergeRequest(f, "release/2.0", "Release 2.0.1 by hand", () -> {
+			writePoms(f.work(), "2.0.1-SNAPSHOT", "10.3.1", "1.2.3");
+			Files.writeString(f.work().resolve("CHANGELOG.md"),
+				CHANGELOG_20.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [2.0.1] — 2026-12-07\n\n### In short\n- By hand.\n"));
+		});
+		Run r = autoRelease(f, "release/2.0", null, Map.of());
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(r.out().contains("a hand-written section for 2.0.1 exists; waiting for its tag"), r.out());
+		assertFalse(remoteHasTag(f, "v2.0.1"));
+	}
+
+	@Test
+	void withoutMergeTitlesTheSummaryPromisesNoChangedList() throws Exception {
+		Fixture f = releaseLine();
+		// a commit straight on the branch: no merge commit, so no title
+		Files.createDirectories(f.work().resolve("viscostore/src/main/java"));
+		Files.writeString(f.work().resolve("viscostore/src/main/java/S.java"), "class S {}\n");
+		git(f.work(), "add", "-A");
+		git(f.work(), "commit", "-q", "-m", "A fix");
+		git(f.work(), "push", "-q", f.remote().toString(), "release/2.0");
+		Run r = autoRelease(f, "release/2.0", "weekly", Map.of());
+		assertEquals(0, r.exit(), r.err());
+		String changelog = git(f.remote(), "show", "v2.0.1:CHANGELOG.md");
+		assertTrue(changelog.contains("### In short\nLibrary updates and fixes.\n"), changelog);
+		assertFalse(changelog.contains("listed under Changed"), changelog);
+		assertFalse(changelog.contains("### Changed"), changelog);
+	}
+
+	@Test
+	void aDependencyVersionThatStartsWithTheLineIsAChange() throws Exception {
+		Path work = Files.createTempDirectory("has-changes");
+		git(work.getParent(), "init", "-q", "-b", "release/2.0", work.toString());
+		String pom = """
+			<project>
+				<version>%s</version>
+				<dependencies>
+					<dependency>
+						<artifactId>jakarta.json</artifactId>
+						<version>%s</version>
+					</dependency>
+				</dependencies>
+			</project>
+			""";
+		Files.writeString(work.resolve("pom.xml"), pom.formatted("2.0.0-SNAPSHOT", "2.0.4"));
+		git(work, "add", "-A");
+		git(work, "commit", "-q", "-m", "2.0.0");
+		git(work, "tag", "v2.0.0");
+		Files.writeString(work.resolve("pom.xml"), pom.formatted("2.0.1-SNAPSHOT", "2.0.4"));
+		git(work, "commit", "-q", "-am", "next snapshot");
+		String lib = CI + "/lib/release.sh";
+		String probe = ". " + lib + "; if rel_has_changes 2.0.0 2.0.1; then echo changed; else echo none; fi";
+		assertEquals("none", run(work, Map.of(), "/bin/sh", "-c", probe).out());
+		Files.writeString(work.resolve("pom.xml"), pom.formatted("2.0.1-SNAPSHOT", "2.0.5"));
+		git(work, "commit", "-q", "-am", "jakarta.json 2.0.5");
+		assertEquals("changed", run(work, Map.of(), "/bin/sh", "-c", probe).out());
+	}
+
+	@Test
+	void theTokenPushUrlKeepsSchemeAndPort() throws Exception {
+		Path dir = Files.createTempDirectory("push-url");
+		Run r = run(dir, Map.of("CI_SERVER_URL", "https://git.example.com:8443", "CI_PROJECT_PATH", "group/viscosuite"),
+			"/bin/sh", "-c", ". " + CI + "/lib/release.sh; rel_push_url");
+		assertEquals(0, r.exit(), r.err());
+		assertEquals("https://oauth2@git.example.com:8443/group/viscosuite.git", r.out());
 	}
 
 	@Test
@@ -356,13 +451,15 @@ class AutoReleaseScriptsTest {
 		git(work, "add", "-A");
 		git(work, "commit", "-q", "-m", "Start");
 		git(work, "push", "-q", remote.toString(), "main");
-		Map<String, String> env = Map.of("RELEASE_PUSH_URL", remote.toString());
+		Path built = root.resolve("built-notices.md");
+		Map<String, String> env = Map.of("RELEASE_PUSH_URL", remote.toString(), "NOTICES_FILE", built.toString());
 
+		Files.writeString(built, "list A\n");
 		Run same = run(work, env, "/bin/sh", CI + "/refresh-notices.sh");
 		assertEquals(0, same.exit(), same.err());
 		assertTrue(same.out().contains("up to date"), same.out());
 
-		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list B\n");
+		Files.writeString(built, "list B\n");
 		Run changed = run(work, env, "/bin/sh", CI + "/refresh-notices.sh");
 		assertEquals(0, changed.exit(), changed.err());
 		assertEquals("Update the licence list [skip ci]", git(remote, "log", "-1", "--format=%s", "main"));
@@ -386,11 +483,49 @@ class AutoReleaseScriptsTest {
 		git(other, "add", "-A");
 		git(other, "commit", "-q", "-m", "A merge");
 		git(other, "push", "-q", "origin", "main");
-		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list B\n");
-		Run r = run(work, Map.of("RELEASE_PUSH_URL", remote.toString()), "/bin/sh", CI + "/refresh-notices.sh");
+		Path built = root.resolve("built-notices.md");
+		Files.writeString(built, "list B\n");
+		Run r = run(work, Map.of("RELEASE_PUSH_URL", remote.toString(), "NOTICES_FILE", built.toString()), "/bin/sh", CI + "/refresh-notices.sh");
 		assertEquals(0, r.exit(), r.err());
 		assertTrue(r.out().contains("next nightly run"), r.out());
 		assertEquals("A merge", git(remote, "log", "-1", "--format=%s", "main"));
+	}
+
+	@Test
+	void aRefusedPushWhileMainStayedPutFailsTheJob() throws Exception {
+		Path root = Files.createTempDirectory("notices");
+		Path remote = root.resolve("remote.git");
+		Path work = root.resolve("work");
+		git(root, "init", "-q", "--bare", remote.toString());
+		git(root, "init", "-q", "-b", "main", work.toString());
+		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list A\n");
+		git(work, "add", "-A");
+		git(work, "commit", "-q", "-m", "Start");
+		git(work, "push", "-q", remote.toString(), "main");
+		// the remote refuses every push (as GitLab does for an expired token); main does not move
+		Path hook = remote.resolve("hooks/pre-receive");
+		Files.createDirectories(hook.getParent());
+		Files.writeString(hook, "#!/bin/sh\nexit 1\n");
+		assertEquals(0, run(root, Map.of(), "chmod", "755", hook.toString()).exit());
+		Path built = root.resolve("built-notices.md");
+		Files.writeString(built, "list B\n");
+		Run r = run(work, Map.of("RELEASE_PUSH_URL", remote.toString(), "NOTICES_FILE", built.toString()), "/bin/sh", CI + "/refresh-notices.sh");
+		assertEquals(1, r.exit(), r.out() + r.err());
+		assertTrue(r.err().contains("main did not move"), r.err());
+		assertEquals("Start", git(remote, "log", "-1", "--format=%s", "main"));
+	}
+
+	@Test
+	void withoutTheBuiltListTheNoticesJobFails() throws Exception {
+		Path root = Files.createTempDirectory("notices");
+		Path work = root.resolve("work");
+		git(root, "init", "-q", "-b", "main", work.toString());
+		Files.writeString(work.resolve("THIRD-PARTY-NOTICES.md"), "list A\n");
+		git(work, "add", "-A");
+		git(work, "commit", "-q", "-m", "Start");
+		Run r = run(work, Map.of("NOTICES_FILE", "/nonexistent/list.md"), "/bin/sh", CI + "/refresh-notices.sh");
+		assertEquals(1, r.exit(), r.out());
+		assertTrue(r.err().contains("no licence list"), r.err());
 	}
 
 	@Test
@@ -410,6 +545,13 @@ class AutoReleaseScriptsTest {
 		Path remote = root.resolve("remote.git");
 		Path work = root.resolve("work");
 		git(root, "init", "-q", "--bare", remote.toString());
+		// like GitLab, the remote takes push options; the hook logs "<ref> <first option>" per pushed ref
+		git(remote, "config", "receive.advertisePushOptions", "true");
+		Path hook = remote.resolve("hooks/pre-receive");
+		Files.createDirectories(hook.getParent());
+		Files.writeString(hook, "#!/bin/sh\nwhile read old new ref; do echo \"$ref ${GIT_PUSH_OPTION_0:-}\" >> '"
+			+ root.resolve("push-log.txt") + "'; done\n");
+		assertEquals(0, run(root, Map.of(), "chmod", "755", hook.toString()).exit());
 		git(root, "init", "-q", "-b", "main", work.toString());
 		Files.writeString(work.resolve("release-line.properties"), "visco.line=2.1\nfrank.line=10.4\n");
 		writePoms(work, "2.1.0-SNAPSHOT", MAIN_FF, "1.2.3");
@@ -424,11 +566,11 @@ class AutoReleaseScriptsTest {
 	static Run newLine(Fixture f, String versions, Map<String, String> extra) throws Exception {
 		Path file = f.work().getParent().resolve("ff-versions.txt");
 		Files.writeString(file, versions);
-		Path mrs = f.work().getParent().resolve("open-mrs.json");
-		Files.writeString(mrs, "[{\"iid\":1}]");
+		Path mrs = f.work().getParent().resolve("mrs.json");
+		Files.writeString(mrs, "[{\"iid\":1,\"state\":\"opened\"}]");
 		Map<String, String> env = new HashMap<>(Map.of(
 			"FF_VERSIONS_FILE", file.toString(),
-			"NEW_LINE_OPEN_MRS_FILE", mrs.toString(),
+			"NEW_LINE_MRS_FILE", mrs.toString(),
 			"RELEASE_PUSH_URL", f.remote().toString(),
 			"RELEASE_API_DRY_RUN", "1",
 			"CI_COMMIT_BRANCH", "main"));
@@ -467,6 +609,35 @@ class AutoReleaseScriptsTest {
 		String changelog = git(f.remote(), "show", "auto/next-line-2.2:CHANGELOG.md");
 		assertTrue(changelog.contains("## [Unreleased]\n\n## [2.1.0]\n\n### In short\n- ViscoStore runs on HAPI FHIR 9."), changelog);
 		assertTrue(r.out().contains("would POST /merge_requests") && r.out().contains("Move main to line 2.2"), r.out());
+		// the release line's push starts its pipeline (the first release); the proposal's push skips CI
+		String log = Files.readString(f.work().getParent().resolve("push-log.txt"));
+		assertTrue(log.contains("refs/heads/release/2.1 \n"), log);
+		assertTrue(log.contains("refs/heads/auto/next-line-2.2 ci.skip\n"), log);
+	}
+
+	@Test
+	void staleLocalBranchesFromAFailedPushDoNotStopTheRun() throws Exception {
+		Fixture f = mainBranch();
+		// left behind by an earlier run whose pushes were refused (a cached build directory)
+		git(f.work(), "branch", "release/2.1");
+		git(f.work(), "branch", "auto/next-line-2.2");
+		Run r = newLine(f, "10.4.0\n10.5.0-20261210.abc123def\n", Map.of());
+		assertEquals(0, r.exit(), r.out() + r.err());
+		assertTrue(remoteHasBranch(f, "release/2.1"), r.out());
+		assertTrue(remoteHasBranch(f, "auto/next-line-2.2"), r.out());
+	}
+
+	@Test
+	void aClosedMergeRequestIsNotOpenedAgain() throws Exception {
+		Fixture f = mainBranch();
+		String versions = "10.4.0\n10.5.0-20261210.abc123def\n";
+		assertEquals(0, newLine(f, versions, Map.of()).exit());
+		git(f.work(), "checkout", "-q", "main");
+		Path closed = f.work().getParent().resolve("closed.json");
+		Files.writeString(closed, "[{\"iid\":1,\"state\":\"closed\"}]");
+		Run again = newLine(f, versions, Map.of("NEW_LINE_MRS_FILE", closed.toString()));
+		assertEquals(0, again.exit(), again.err());
+		assertFalse(again.out().contains("would POST"), again.out());
 	}
 
 	@Test
@@ -523,7 +694,7 @@ class AutoReleaseScriptsTest {
 		git(f.work(), "checkout", "-q", "main");
 		Path none = f.work().getParent().resolve("none.json");
 		Files.writeString(none, "[]");
-		Run again = newLine(f, versions, Map.of("NEW_LINE_OPEN_MRS_FILE", none.toString()));
+		Run again = newLine(f, versions, Map.of("NEW_LINE_MRS_FILE", none.toString()));
 		assertEquals(0, again.exit(), again.err());
 		assertTrue(again.out().contains("would POST /merge_requests"), again.out());
 	}
@@ -534,7 +705,7 @@ class AutoReleaseScriptsTest {
 		String versions = "10.4.0\n10.5.0-20261210.abc123def\n";
 		assertEquals(0, newLine(f, versions, Map.of()).exit());
 		git(f.work(), "checkout", "-q", "main");
-		Run again = newLine(f, versions, Map.of("NEW_LINE_OPEN_MRS_FILE", "/nonexistent/mrs.json"));
+		Run again = newLine(f, versions, Map.of("NEW_LINE_MRS_FILE", "/nonexistent/mrs.json"));
 		assertTrue(again.exit() != 0, again.out() + again.err());
 	}
 }

@@ -31,19 +31,22 @@ rel_version_gt() {
   [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | rel_sort_versions | tail -1)" = "$1" ]
 }
 
-# rel_has_changes <tag> <line> [ignore-ff]: exit 0 when something that ships changed since tag. Not counted: the
-# release bookkeeping (CHANGELOG.md, THIRD-PARTY-NOTICES.md, the project version lines <version>M.m.p[-SNAPSHOT]</version>
-# of this line in the poms) and what does not ship (.gitlab-ci.yml, renovate.json, scripts/, docs/, *.md, tests).
+# rel_has_changes <last> <version> [ignore-ff]: exit 0 when something that ships changed since tag v<last>, HEAD's poms
+# being at <version>-SNAPSHOT. Not counted: the release bookkeeping (CHANGELOG.md, THIRD-PARTY-NOTICES.md, and exactly the
+# project version lines of the tag and HEAD: <version>last-SNAPSHOT</version>, <version>last</version> and
+# <version>version-SNAPSHOT</version>; a dependency version that happens to start with the line still counts) and what
+# does not ship (.gitlab-ci.yml, renovate.json, scripts/, docs/, *.md, tests).
 # With ignore-ff the Frank!Framework and Ladybug version lines do not count either.
 rel_has_changes() {
-  other=$(git diff --name-only "$1" HEAD -- . \
+  other=$(git diff --name-only "v$1" HEAD -- . \
       ':(exclude).gitlab-ci.yml' ':(exclude)renovate.json' ':(exclude)scripts/*' ':(exclude)docs/*' \
       ':(exclude)*.md' ':(exclude)*/src/test/*' \
     | grep -v 'pom\.xml$' || true)
   [ -z "$other" ] || return 0
-  esc=$(printf '%s' "$2" | sed 's/\./\\./g')
-  lines=$(git diff -U0 "$1" HEAD -- '*pom.xml' | grep -E '^[-+]' | grep -vE '^(\+\+\+|---)' \
-    | grep -vE "^[-+][[:space:]]*<version>$esc\.[0-9]+(-SNAPSHOT)?</version>[[:space:]]*\$" || true)
+  last_esc=$(printf '%s' "$1" | sed 's/\./\\./g')
+  version_esc=$(printf '%s' "$2" | sed 's/\./\\./g')
+  lines=$(git diff -U0 "v$1" HEAD -- '*pom.xml' | grep -E '^[-+]' | grep -vE '^(\+\+\+|---)' \
+    | grep -vE "^[-+][[:space:]]*<version>($last_esc(-SNAPSHOT)?|$version_esc-SNAPSHOT)</version>[[:space:]]*\$" || true)
   if [ "${3:-}" = ignore-ff ]; then
     lines=$(printf '%s\n' "$lines" | grep -vE '<(frankframework|ladybug)\.version>' || true)
   fi
@@ -52,6 +55,7 @@ rel_has_changes() {
 
 # rel_merged_titles <tag>: the title of each merge request merged into this branch since tag, oldest first
 # (GitLab's merge commit has the title as the first line of its body).
+# A fast-forward merge has no merge commit and is not listed (this project merges with merge commits).
 rel_merged_titles() {
   git log --first-parent --merges --reverse --format='%H' "$1..HEAD" | while read -r c; do
     git log -1 --format=%b "$c" | sed -n '/[^[:space:]]/{p;q;}'
@@ -108,18 +112,28 @@ rel_identity() {
   export GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
 }
 
+# rel_remote: where the jobs push and look: RELEASE_PUSH_URL (tests), else origin (the job's own checkout)
+rel_remote() { printf '%s\n' "${RELEASE_PUSH_URL:-origin}"; }
+
+# rel_push_url: this project's https address with the user oauth2 and no password, built from CI_SERVER_URL (which
+# carries the scheme and any port)
+rel_push_url() { printf '%s\n' "${CI_SERVER_URL%%://*}://oauth2@${CI_SERVER_URL#*://}/${CI_PROJECT_PATH}.git"; }
+
 # rel_push <refspec>...: one atomic push: to RELEASE_PUSH_URL (tests), else to this project as the release token.
-# The token reaches git through GIT_ASKPASS, never through the URL or the command line.
+# The token reaches git through GIT_ASKPASS, never through the URL or the command line; no credential helper and no
+# prompt. REL_PUSH_OPTIONS: push options, separated by spaces (each becomes -o <option>, e.g. ci.skip).
 rel_push() {
-  if [ -n "${RELEASE_PUSH_URL:-}" ]; then git push -q --atomic "$RELEASE_PUSH_URL" "$@"; return; fi
+  opts=""
+  for o in ${REL_PUSH_OPTIONS:-}; do opts="$opts -o $o"; done
+  if [ -n "${RELEASE_PUSH_URL:-}" ]; then git push -q --atomic $opts "$RELEASE_PUSH_URL" "$@"; return; fi
   if [ -z "${SUITE_RELEASE_TOKEN:-}" ]; then
-    echo "SUITE_RELEASE_TOKEN is not set (a protected variable: only protected branches and their schedules get it)" >&2
+    echo "SUITE_RELEASE_TOKEN is not set (scoped to the environment automatic-release, protected: only the release jobs on protected branches get it)" >&2
     return 1
   fi
   ask=$(mktemp)
   printf '#!/bin/sh\nprintf "%%s\\n" "$SUITE_RELEASE_TOKEN"\n' > "$ask"
   chmod 700 "$ask"
-  if GIT_ASKPASS="$ask" git push -q --atomic "https://oauth2@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "$@"; then rc=0; else rc=$?; fi
+  if GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$ask" git -c credential.helper= push -q --atomic $opts "$(rel_push_url)" "$@"; then rc=0; else rc=$?; fi
   rm -f "$ask"
   return $rc
 }
@@ -129,7 +143,7 @@ rel_push() {
 rel_api() {
   if [ "${RELEASE_API_DRY_RUN:-}" = 1 ]; then echo "would $1 $2 ${3:-}"; return 0; fi
   if [ -z "${SUITE_RELEASE_TOKEN:-}" ]; then
-    echo "SUITE_RELEASE_TOKEN is not set (a protected variable: only protected branches and their schedules get it)" >&2
+    echo "SUITE_RELEASE_TOKEN is not set (scoped to the environment automatic-release, protected: only the release jobs on protected branches get it)" >&2
     return 1
   fi
   if [ -n "${3:-}" ]; then

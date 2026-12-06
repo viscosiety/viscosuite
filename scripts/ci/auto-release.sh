@@ -9,6 +9,8 @@
 # A release: commit "Release M.m.p" (CHANGELOG.md + THIRD-PARTY-NOTICES.md), tag vM.m.p on it, commit
 # "Next snapshot M.m.(p+1)-SNAPSHOT [skip ci]", one atomic push (scripts/ci/lib/release.sh, rel_push). The tag
 # pipeline publishes the release. Exit 0 = released, or nothing due (one line says which); 1 = a problem.
+# The release tag is looked up on the remote (RELEASE_PUSH_URL, else origin), not in this checkout; a CHANGELOG section
+# for the version that a person wrote means the release is made by hand: nothing is done.
 set -eu
 here=$(dirname "$0")
 . "$here/lib/release.sh"
@@ -22,20 +24,34 @@ version=$(rel_pom_base pom.xml)
 [ -n "$version" ] || fail "pom.xml has no A.B.C-SNAPSHOT version"
 mode="${AUTO_RELEASE:-push}"
 
-if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then say "v$version exists; nothing to do"; exit 0; fi
+# The remote decides whether the release exists: a tag left in this checkout by an earlier run whose push was refused
+# (a cached build directory) is not a release, and is dropped.
+remote=$(rel_remote)
+remote_tag=$(git ls-remote --tags "$remote" "refs/tags/v$version") || fail "could not read the tags of $remote"
+if [ -n "$remote_tag" ]; then say "v$version exists; nothing to do"; exit 0; fi
+if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+  say "dropping the local tag v$version, which $remote does not have (left by an earlier run)"
+  git tag -d "v$version" >/dev/null
+fi
+
+# A release section a person wrote for this version: the release is being made by hand.
+version_esc=$(printf '%s' "$version" | sed 's/\./\\./g')
+if grep -qE "^## \[$version_esc\]" CHANGELOG.md; then say "a hand-written section for $version exists; waiting for its tag"; exit 0; fi
 
 last=$(rel_last_tag "$line")
 ff=$(rel_ff_pin)
 ff_last=""
 reason=""
 if [ -z "$last" ]; then
+  # only a line still at its first version has no tag yet; anything else means the tags are missing here
+  [ "$version" = "$line.0" ] || fail "no v$line.* tag found; are tags fetched? (pom.xml is at $version-SNAPSHOT)"
   reason="first release of line $line"
 else
   rel_version_gt "$version" "$last" || fail "pom.xml is at $version-SNAPSHOT, which is not after v$last"
   ff_last=$(rel_ff_pin "v$last")
   if [ "$ff" != "$ff_last" ]; then
     reason="Frank!Framework $ff_last -> $ff"
-  elif [ "$mode" = weekly ] && rel_has_changes "v$last" "$line"; then
+  elif [ "$mode" = weekly ] && rel_has_changes "$last" "$version"; then
     reason="changes since v$last"
   fi
 fi
@@ -55,12 +71,18 @@ trap 'rm -rf "$tmp"' EXIT
 if [ -z "$last" ]; then
   echo "First release of ViscoSuite $line, built on Frank!Framework $ff." >> "$tmp/short"
 else
+  rel_merged_titles "v$last" > "$tmp/titles"
+  # a Changed list is written when there are merge titles, or a person wrote one under [Unreleased]
+  hand_changed=$(awk '/^## \[Unreleased\]/ { s = 1; next } s && /^## / { exit } s && /^### Changed[[:space:]]*$/ { print "yes"; exit }' CHANGELOG.md)
   [ "$ff" = "$ff_last" ] || echo "Built on Frank!Framework $ff (was $ff_last)." >> "$tmp/short"
-  if rel_has_changes "v$last" "$line" ignore-ff; then
-    echo "Library updates and fixes, listed under Changed." >> "$tmp/short"
+  if rel_has_changes "$last" "$version" ignore-ff; then
+    if grep -q . "$tmp/titles" || [ -n "$hand_changed" ]; then
+      echo "Library updates and fixes, listed under Changed." >> "$tmp/short"
+    else
+      echo "Library updates and fixes." >> "$tmp/short"
+    fi
   fi
   [ -s "$tmp/short" ] || echo "Maintenance release." >> "$tmp/short"
-  rel_merged_titles "v$last" > "$tmp/titles"
 fi
 
 date="${RELEASE_DATE:-$(date -u +%Y-%m-%d)}"
@@ -75,11 +97,11 @@ git commit -q -m "Release $version" -m "$reason" -m "Auto-release: yes"
 git tag -a "v$version" -m "ViscoSuite $version"
 
 next=$(rel_next_patch "$version")
-git ls-files '*pom.xml' | while IFS= read -r f; do
-  sed "s|<version>$version-SNAPSHOT</version>|<version>$next-SNAPSHOT</version>|g" "$f" > "$tmp/pom" && cp "$tmp/pom" "$f"
-done
+rel_set_version "$version-SNAPSHOT" "$next-SNAPSHOT" || fail "could not move the poms to $next-SNAPSHOT"
 [ "$(rel_pom_base pom.xml)" = "$next" ] || fail "could not move the poms to $next-SNAPSHOT"
-git commit -q -am "Next snapshot $next-SNAPSHOT [skip ci]" -m "Auto-release: yes"
+if git grep -q -F "$version-SNAPSHOT" -- '*pom.xml'; then fail "a pom still has $version-SNAPSHOT after the move to $next-SNAPSHOT"; fi
+git add -- '*pom.xml'
+git commit -q -m "Next snapshot $next-SNAPSHOT [skip ci]" -m "Auto-release: yes"
 
 if [ "${AUTO_RELEASE_DRY_RUN:-}" = 1 ]; then
   say "dry run: would push $branch and v$version ($reason)"
