@@ -145,3 +145,67 @@ rel_api() {
 rel_supported_lines() {
   sed -n 's#^release/\([0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' | awk -F. '$1 >= 2' | sort -t. -k1,1n -k2,2n | tail -2
 }
+
+# rel_ff_versions: every published Frank!Framework version of our F!F copy, one per line (FF_VERSIONS_FILE in tests).
+# The copy's registry is public: no token.
+rel_ff_versions() {
+  if [ -n "${FF_VERSIONS_FILE:-}" ]; then cat "$FF_VERSIONS_FILE"; return; fi
+  json=$(curl -fsS "${CI_API_V4_URL}/projects/${FF_COPY_PROJECT:-public-applications%2Ffrankframework}/packages?package_type=maven&package_name=org/frankframework/frankframework-core&per_page=100&order_by=created_at&sort=desc") || return 1
+  printf '%s' "$json" | jq -r '.[].version'
+}
+
+# rel_set_ff <version>: every literal frankframework.version in the repository's poms (${...} references stay)
+rel_set_ff() {
+  git ls-files '*pom.xml' | while IFS= read -r f; do
+    sed "s|<frankframework.version>[^\$<][^<]*</frankframework.version>|<frankframework.version>$1</frankframework.version>|" "$f" > "$f.rel" \
+      && cat "$f.rel" > "$f" && rm -f "$f.rel"
+  done
+}
+
+# rel_set_version <old> <new>: every <version>old</version> in the repository's poms
+rel_set_version() {
+  git ls-files '*pom.xml' | while IFS= read -r f; do
+    sed "s|<version>$1</version>|<version>$2</version>|g" "$f" > "$f.rel" && cat "$f.rel" > "$f" && rm -f "$f.rel"
+  done
+}
+
+# rel_next_minor_build <A.B>: Frank!Framework versions on stdin -> the newest master build X.Y.0-yyyyMMdd.<sha> of
+# the smallest minor X.Y after A.B; empty when there is none yet
+rel_next_minor_build() {
+  awk -F'[.-]' -v cur="$1" '
+    BEGIN { split(cur, c, ".") }
+    $0 ~ /^[0-9]+\.[0-9]+\.0-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]\.[0-9a-f]+$/ {
+      if ($1 + 0 < c[1] + 0 || ($1 + 0 == c[1] + 0 && $2 + 0 <= c[2] + 0)) next
+      k = sprintf("%05d%05d", $1, $2)
+      if (best == "" || k < best || (k == best && $4 > date)) { best = k; date = $4; v = $0 }
+    }
+    END { if (v != "") print v }'
+}
+
+# rel_next_line <M.m> <A.B> <X.Y>: the ViscoSuite line after M.m when Frank!Framework moves from A.B to X.Y:
+# M.(m+1) within one Frank!Framework major, (M+1).0 on a new major
+rel_next_line() {
+  if [ "${2%%.*}" = "${3%%.*}" ]; then echo "$1" | awk -F. '{ print $1 "." $2 + 1 }'
+  else echo "$1" | awk -F. '{ print $1 + 1 ".0" }'; fi
+}
+
+# rel_changelog_on_branch <file> <M.m.0>: on stdout, the changelog with [Unreleased]'s text moved under "## [M.m.0]"
+# (no date: that release is made on its own branch). Nothing is added when [Unreleased] is empty.
+rel_changelog_on_branch() {
+  awk -v v="$2" '
+    function section(   i, s) {
+      while (n > 0 && hand[n] ~ /^[[:space:]]*$/) n--
+      s = 1; while (s <= n && hand[s] ~ /^[[:space:]]*$/) s++
+      print "## [Unreleased]"; print ""
+      if (s <= n) { print "## [" v "]"; print ""; for (i = s; i <= n; i++) print hand[i]; print "" }
+    }
+    state == 0 && /^## \[Unreleased\]/ { state = 1; next }
+    state == 1 && /^## / { section(); state = 2 }
+    state == 1 { hand[++n] = $0; next }
+    { print }
+    END {
+      if (state == 1) section()
+      if (state == 0) { print "rel_changelog_on_branch: no ## [Unreleased] section" > "/dev/stderr"; exit 1 }
+    }
+  ' "$1"
+}

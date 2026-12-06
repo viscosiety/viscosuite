@@ -401,4 +401,100 @@ class AutoReleaseScriptsTest {
 		assertTrue(r.exit() != 0, r.out() + r.err());
 		assertFalse(r.out().contains("no release branch"), r.out());
 	}
+
+	static final String MAIN_FF = "10.4.0-20261125.5e30e4cbe";
+
+	/** main on line 2.1 (Frank!Framework 10.4, a master build), with notes under [Unreleased]; pushed to a bare remote. */
+	static Fixture mainBranch() throws Exception {
+		Path root = Files.createTempDirectory("new-line");
+		Path remote = root.resolve("remote.git");
+		Path work = root.resolve("work");
+		git(root, "init", "-q", "--bare", remote.toString());
+		git(root, "init", "-q", "-b", "main", work.toString());
+		Files.writeString(work.resolve("release-line.properties"), "visco.line=2.1\nfrank.line=10.4\n");
+		writePoms(work, "2.1.0-SNAPSHOT", MAIN_FF, "1.2.3");
+		Files.writeString(work.resolve("CHANGELOG.md"),
+			"# Changelog\n\n## [Unreleased]\n\n### In short\n- ViscoStore runs on HAPI FHIR 9.\n\n## [2.0.0] — 2026-12-04\n\n### In short\nLine 2.0.\n");
+		git(work, "add", "-A");
+		git(work, "commit", "-q", "-m", "main");
+		git(work, "push", "-q", remote.toString(), "main");
+		return new Fixture(work, remote, root.resolve("unused"));
+	}
+
+	static Run newLine(Fixture f, String versions, Map<String, String> extra) throws Exception {
+		Path file = f.work().getParent().resolve("ff-versions.txt");
+		Files.writeString(file, versions);
+		Map<String, String> env = new HashMap<>(Map.of(
+			"FF_VERSIONS_FILE", file.toString(),
+			"RELEASE_PUSH_URL", f.remote().toString(),
+			"RELEASE_API_DRY_RUN", "1",
+			"CI_COMMIT_BRANCH", "main"));
+		env.putAll(extra);
+		return run(f.work(), env, "/bin/sh", CI + "/new-line.sh");
+	}
+
+	static boolean remoteHasBranch(Fixture f, String branch) throws Exception {
+		return !git(f.remote(), "branch", "--list", branch).isBlank();
+	}
+
+	@Test
+	void withoutTheFrankFrameworkReleaseMainStaysTheBleedingEdge() throws Exception {
+		Fixture f = mainBranch();
+		Run r = newLine(f, "10.3.0\n" + MAIN_FF + "\n", Map.of());
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(r.out().contains("no Frank!Framework 10.4 release yet"), r.out());
+		assertFalse(remoteHasBranch(f, "release/2.1"));
+	}
+
+	@Test
+	void aFrankFrameworkMinorStartsTheLineAndProposesMainsNextLine() throws Exception {
+		Fixture f = mainBranch();
+		Run r = newLine(f, "10.3.0\n10.4.0\n10.4.1\n" + MAIN_FF + "\n10.5.0-20261210.abc123def\n10.5.0-20261211.fed321cba\n", Map.of());
+		assertEquals(0, r.exit(), r.err());
+		// the new release line, on the newest 10.4 release, with every pom moved
+		assertTrue(remoteHasBranch(f, "release/2.1"), r.out());
+		assertTrue(git(f.remote(), "show", "release/2.1:pom.xml").contains("<frankframework.version>10.4.1</frankframework.version>"));
+		assertTrue(git(f.remote(), "show", "release/2.1:viscolink/pom.xml").contains("<frankframework.version>10.4.1</frankframework.version>"));
+		assertTrue(git(f.remote(), "show", "release/2.1:pom.xml").contains("<version>2.1.0-SNAPSHOT</version>"));
+		// main's next line, as a merge request
+		assertTrue(remoteHasBranch(f, "auto/next-line-2.2"), r.out());
+		assertEquals("visco.line=2.2\nfrank.line=10.5", git(f.remote(), "show", "auto/next-line-2.2:release-line.properties"));
+		String pom = git(f.remote(), "show", "auto/next-line-2.2:viscolink/pom.xml");
+		assertTrue(pom.contains("<version>2.2.0-SNAPSHOT</version>") && pom.contains("<frankframework.version>10.5.0-20261211.fed321cba</frankframework.version>"), pom);
+		String changelog = git(f.remote(), "show", "auto/next-line-2.2:CHANGELOG.md");
+		assertTrue(changelog.contains("## [Unreleased]\n\n## [2.1.0]\n\n### In short\n- ViscoStore runs on HAPI FHIR 9."), changelog);
+		assertTrue(r.out().contains("would POST /merge_requests") && r.out().contains("Move main to line 2.2"), r.out());
+	}
+
+	@Test
+	void aNewFrankFrameworkMajorMeansTheNextMajorLine() throws Exception {
+		Fixture f = mainBranch();
+		Run r = newLine(f, "10.4.0\n11.0.0-20261215.0123abcde\n", Map.of());
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(remoteHasBranch(f, "auto/next-line-3.0"), r.out());
+		assertEquals("visco.line=3.0\nfrank.line=11.0", git(f.remote(), "show", "auto/next-line-3.0:release-line.properties"));
+	}
+
+	@Test
+	void withoutAMasterBuildOfTheNextMinorOnlyTheLineStarts() throws Exception {
+		Fixture f = mainBranch();
+		Run r = newLine(f, "10.4.0\n" + MAIN_FF + "\n", Map.of());
+		assertEquals(0, r.exit(), r.err());
+		assertTrue(remoteHasBranch(f, "release/2.1"));
+		assertTrue(r.out().contains("no master build of the Frank!Framework minor after 10.4 yet"), r.out());
+		assertFalse(r.out().contains("would POST"), r.out());
+	}
+
+	@Test
+	void aSecondRunChangesNothing() throws Exception {
+		Fixture f = mainBranch();
+		String versions = "10.4.0\n10.5.0-20261210.abc123def\n";
+		assertEquals(0, newLine(f, versions, Map.of()).exit());
+		git(f.work(), "checkout", "-q", "main");
+		Run again = newLine(f, versions, Map.of());
+		assertEquals(0, again.exit(), again.err());
+		assertTrue(again.out().contains("release/2.1 exists already"), again.out());
+		assertTrue(again.out().contains("auto/next-line-2.2 exists already"), again.out());
+		assertFalse(again.out().contains("would POST"), again.out());
+	}
 }
