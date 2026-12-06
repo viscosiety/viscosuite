@@ -145,4 +145,35 @@ class CiPipelineRulesTest {
 			assertFalse(job(other).contains("ADD_ON_SMOKE"), other);
 		}
 	}
+
+	/**
+	 * A script line written as a plain YAML scalar must not hold ": " (colon and space): YAML then reads the
+	 * line as a key, GitLab refuses the whole file ("script config should be a string") and every pipeline
+	 * fails with no jobs. Happened once with an echo; quote such a line.
+	 */
+	@Test
+	void noPlainScriptLineHoldsAColonAndASpace() throws IOException {
+		List<String> lines = Files.readAllLines(REPO.resolve(".gitlab-ci.yml"));
+		int section = -1;
+		for (int i = 0; i < lines.size(); i++) {
+			String l = lines.get(i);
+			int indent = l.length() - l.stripLeading().length();
+			if (section >= 0 && !l.isBlank() && indent <= section) {
+				section = -1;
+			}
+			if (l.stripLeading().matches("(before_script|script|after_script):\\s*")) {
+				section = indent;
+				continue;
+			}
+			if (section < 0) {
+				continue;
+			}
+			String t = l.stripLeading();
+			if (t.startsWith("- ")) {
+				String item = t.substring(2);
+				boolean plain = !(item.startsWith("'") || item.startsWith("\"") || item.startsWith("|") || item.startsWith(">"));
+				assertFalse(plain && item.contains(": "), ".gitlab-ci.yml line " + (i + 1) + " is read as a key, quote it: " + l);
+			}
+		}
+	}
 }
