@@ -72,4 +72,16 @@ curl --fail --silent --show-error --location --output "$tmp" "$API/packages/mave
 cmp -s "$tmp" "$notes" || { rm -f "$tmp"; echo "write-release-bom: $notes_name reads back with other bytes" >&2; exit 1; }
 rm -f "$tmp"
 echo "write-release-bom: release notes published ($notes_name)"
+
+# The third-party list as it is at this commit, beside the BOM (Foundry spec 2026-12-03 §4.5).
+tpn_name="viscosuite-release-$VERSION-third-party-notices.md"
+tpn="viscorunner/target/$tpn_name"
+cp THIRD-PARTY-NOTICES.md "$tpn"
+upload_file_once com/visco/viscosuite-release "$tpn_name" "$tpn" || exit 1
+tmp=$(mktemp)
+curl --fail --silent --show-error --location --output "$tmp" "$API/packages/maven/com/visco/viscosuite-release/$VERSION/$tpn_name" \
+  || { rm -f "$tmp"; echo "write-release-bom: anonymous read of $tpn_name failed" >&2; exit 1; }
+cmp -s "$tmp" "$tpn" || { rm -f "$tmp"; echo "write-release-bom: $tpn_name reads back with other bytes" >&2; exit 1; }
+rm -f "$tmp"
+echo "write-release-bom: third-party notices published ($tpn_name)"
 cat "$out"

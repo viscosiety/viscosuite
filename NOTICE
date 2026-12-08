@@ -17,3 +17,5 @@ The demo configurations contain a LOINC mapping that includes content from LOINC
 Observation Identifiers Names and Codes (LOINC) Committee and is available at no
 cost under the license at https://loinc.org/license. LOINC(R) is a registered
 United States trademark of Regenstrief Institute, Inc.
+
+A full list of third-party components and their licences is in THIRD-PARTY-NOTICES.md.

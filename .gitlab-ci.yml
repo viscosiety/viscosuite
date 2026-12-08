@@ -108,6 +108,13 @@ test:
     - sh scripts/ci/check-overrides.sh
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore
     - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,SingleServletGroupsIT
+    - sh scripts/third-party-notices.sh --check
+  # On a stale THIRD-PARTY-NOTICES.md the check writes the regenerated file here: download it instead of rebuilding.
+  artifacts:
+    when: on_failure
+    paths:
+      - viscorunner/target/THIRD-PARTY-NOTICES.md
+    expire_in: 1 week
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH'
@@ -139,6 +146,7 @@ package:
       - viscorunner/target/drivers/
       - viscorunner/target/native/
       - viscorunner/target/demo/
+      - viscorunner/target/legal/
       - viscorunner/target/viscorunner-*.jar
       - viscorunner/target/publish/
       - packs/health/target/viscolink-pack-health-*.jar
@@ -401,6 +409,7 @@ release:bom:
     paths:
       - viscorunner/target/viscosuite-release-*.json
       - viscorunner/target/viscosuite-release-*-notes.md
+      - viscorunner/target/viscosuite-release-*-third-party-notices.md
     expire_in: 1 week
   <<: *on-main-or-release
 
