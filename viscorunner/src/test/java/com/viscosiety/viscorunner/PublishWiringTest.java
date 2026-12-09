@@ -27,7 +27,7 @@ class PublishWiringTest {
 
     @Test
     void theModulesThatAreNotComponentsDoNotDeploy() throws IOException {
-        for (String pom : List.of("viscorunner/pom.xml", "packs/health/util/hl7util/pom.xml", "pom.xml")) {
+        for (String pom : List.of("viscorunner/pom.xml", "packs/health/util/hl7util/pom.xml", "pom.xml", "examples/add-on/pom.xml")) {
             String text = Files.readString(REPO.resolve(pom));
             assertTrue(!text.contains("<distributionManagement>"), pom + " is not published");
         }

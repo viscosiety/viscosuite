@@ -8,8 +8,8 @@
 #   docker            viscobase, viscorunner (fat), viscolink (fat), viscostore, viscodb — per architecture, each smoke-tested before its push
 #   manifest          multi-arch manifests; viscolink:<v>-core is viscobase under another name
 #   release           the release BOM viscosuite-release:<v> (and the anonymous-pull proof)
-#   downstream        trigger viscoForge on a push to main (UPSTREAM_RELEASE + UPSTREAM_TAG); the GitHub
-#                     release on a tag
+#   downstream        trigger viscoForge on a push to main (UPSTREAM_RELEASE + UPSTREAM_TAG); on a release tag the
+#                     viscoForge release of the same number (waited for); the GitHub release on a tag
 #   cleanup           per-arch image tags; old main-commit packages
 #
 # Version (scripts/ci/version.sh): a tag vA.B.C publishes A.B.C (it must equal the poms' A.B.C-SNAPSHOT
@@ -139,7 +139,7 @@ test:
     # Every Frank!Framework classpath override under viscolink/src/main/java/org/frankframework/ is
     # registered in VISCO-OVERRIDES.md with its version, reason and removal condition.
     - sh scripts/ci/check-overrides.sh
-    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore
+    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore,examples/add-on
     - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.parallel.classes=$IT_PARALLEL_CLASSES -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,DraftRefSwitchIT,SharedJarIsolationIT
     # The licence list (THIRD-PARTY-NOTICES.md): a release tag must ship the list of what it is built from, so the tag
     # pipeline checks it. Everywhere else the list is only written and kept, for release:auto on a release branch
@@ -184,7 +184,7 @@ package:
   script:
     - VERSION=$(sh scripts/ci/version.sh) && echo "VERSION=$VERSION" > version.env && echo "version $VERSION"
     - ./mvnw $MAVEN_CLI_OPTS -q $VERSIONS_PLUGIN:set -DnewVersion="$VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
-    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests -DskipITs
+    - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore,examples/add-on -DskipTests -DskipITs
     - ./mvnw $MAVEN_CLI_OPTS package -pl viscorunner -DskipTests
     - sh scripts/ci/stage-publish.sh "$VERSION"
   artifacts:
@@ -198,6 +198,9 @@ package:
       - viscorunner/target/viscorunner-*.jar
       - viscorunner/target/publish/
       - packs/health/target/viscolink-pack-health-*.jar
+      # The example add-on (docs/add-ons.md), for the add-on smoke in docker:viscobase:amd64; never published.
+      - examples/add-on/target/example-add-on-web.zip
+      - examples/add-on/target/example-add-on-overlay.zip
     # target/viscolink.war is not shipped a second time: publish/ holds the same bytes and the image jobs
     # copy it from there (it made the artifact about 300 MB larger, 1.2 GB in all).
     # target/viscostore.war and target/packs/ are no longer shipped: the images fetch the store and the pack
@@ -287,6 +290,8 @@ publish:
         -t "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH"
         viscorunner/
     - sh scripts/ci/smoke-image.sh "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH" $SMOKE_COMPONENTS
+    # The example add-on (docs/add-ons.md) on the base image: fetched, placed and checked per extension point.
+    - if [ "${ADD_ON_SMOKE:-}" = 1 ]; then sh scripts/ci/smoke-add-on.sh "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH" examples/add-on/target; fi
     - docker push "$CI_REGISTRY_IMAGE/$IMAGE_NAME:$CI_COMMIT_SHA-$CI_PIPELINE_ID-$ARCH"
   <<: *on-main-or-release
 
@@ -306,7 +311,7 @@ publish:
   COMPONENTS_LIST: components-registry-viscolink.list
   SMOKE_COMPONENTS: "pack-health"
 
-docker:viscobase:amd64:   { extends: .docker-build, tags: [docker, x86-64, dind], variables: { <<: *viscobase, ARCH: amd64 } }
+docker:viscobase:amd64:   { extends: .docker-build, tags: [docker, x86-64, dind], variables: { <<: *viscobase, ARCH: amd64, ADD_ON_SMOKE: "1" } }
 docker:viscobase:arm64:   { extends: .docker-build, tags: [docker, arm64, dind],  variables: { <<: *viscobase, ARCH: arm64, SMOKE_TIMEOUT: "480" } }
 docker:viscosuite:amd64:  { extends: .docker-build, tags: [docker, x86-64, dind], variables: { <<: *suite,     ARCH: amd64 } }
 docker:viscosuite:arm64:  { extends: .docker-build, tags: [docker, arm64, dind],  variables: { <<: *suite,     ARCH: arm64, SMOKE_TIMEOUT: "480" } }
@@ -475,8 +480,7 @@ release:bom:
 # (viscoForge resolves the Suite BOM from it, from M2 on); UPSTREAM_TAG stays for the Forge pipeline as
 # it is today (it builds FROM viscorunner:<sha> until M2). VERSION comes from package's dotenv report.
 # Only a push to main triggers, never a tag: the trigger builds viscoForge's main, which follows this
-# project's main. A hotfix tag on a release branch is on another Frank!Framework version than viscoForge's
-# main, so that build always fails its pin test; the matching viscoForge release is prepared by hand. A
+# project's main. A release tag starts viscoForge's release instead (trigger:viscoforge-release below). A
 # release branch cut from main inherits this rule and never triggers.
 # ---------------------------------------------------------------------------
 trigger:viscoforge:
@@ -499,6 +503,57 @@ trigger:viscoforge:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
     - if: '$CI_COMMIT_BRANCH == "main"'
+
+# ---------------------------------------------------------------------------
+# Stage: downstream — the viscoForge release of a ViscoSuite release (viscoFoundry spec 2026-12-06, section 4.2).
+# Release tags vA.B.C only; never a merge request, a branch or a schedule. prepare:viscoforge-release finds the
+# branch that carries line A.B in this project (scripts/ci/home-branch.sh: release/A.B, or main while main carries
+# that line) and hands it on; viscoForge's branches pair with ours, so the same name is triggered there, with
+# UPSTREAM_RELEASE=A.B.C and FORGE_AUTO_RELEASE=1. strategy: depend: this tag pipeline waits for viscoForge's whole
+# pipeline and is red when that release fails (not allow_failure: the release is done when both editions are).
+# The bridge runs as the person who pushed the tag: they need to be allowed to run pipelines on viscoForge's
+# protected release branches.
+# ---------------------------------------------------------------------------
+prepare:viscoforge-release:
+  stage: downstream
+  image: alpine:3
+  tags: [docker]
+  needs:
+    - job: release:bom
+      artifacts: false
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - VERSION=$(sh scripts/ci/version.sh)
+    - BRANCH=$(sh scripts/ci/home-branch.sh "$VERSION")
+    - printf 'FORGE_BRANCH=%s\nFORGE_RELEASE=%s\n' "$BRANCH" "$VERSION" > forge-release.env
+    - echo "viscoForge $VERSION is released from its branch $BRANCH. If viscoForge has no branch $BRANCH, the trigger fails; create it from the previous release branch first."
+  artifacts:
+    reports:
+      dotenv: forge-release.env
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+
+trigger:viscoforge-release:
+  stage: downstream
+  needs:
+    - job: prepare:viscoforge-release
+      artifacts: true
+  variables:
+    UPSTREAM_RELEASE: "$FORGE_RELEASE"
+    FORGE_AUTO_RELEASE: "1"
+  inherit:
+    variables: false
+  trigger:
+    project: commercial/viscoforge
+    branch: $FORGE_BRANCH
+    strategy: depend
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
 
 # ---------------------------------------------------------------------------
 # Stage: cleanup — per-arch intermediates; old main-commit packages (releases are kept forever).

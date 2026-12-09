@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.visco.example</groupId>
+	<artifactId>example-add-on</artifactId>
+	<version>2.1.0-SNAPSHOT</version>
+	<packaging>jar</packaging>
+
+	<name>ViscoSuite example add-on</name>
+	<description>The smallest add-on (docs/add-ons.md): one war with one page, one overlay jar with one gated servlet
+		and one property. Built and smoke-tested by CI (scripts/ci/smoke-add-on.sh); never published.</description>
+
+	<properties>
+		<junit.version>5.14.4</junit.version>
+		<maven.compiler.source>21</maven.compiler.source>
+		<maven.compiler.target>21</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<dependencies>
+		<!-- Extension point 5: compile against the core's classes with scope provided, never ship them. The
+		     Frank!Framework classes come with them (provided too): the version recorded in the core's
+		     META-INF/viscolink-version.properties. -->
+		<dependency>
+			<groupId>com.visco</groupId>
+			<artifactId>viscolink</artifactId>
+			<version>${project.version}</version>
+			<classifier>classes</classifier>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>6.1.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<!-- Version-free file names: CI's smoke reads them by name. -->
+		<finalName>example-add-on</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.16.0</version>
+			</plugin>
+			<!-- example-add-on-overlay.zip (WEB-INF/lib/example-add-on.jar) and example-add-on-web.zip (the war). -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>3.8.0</version>
+				<executions>
+					<execution>
+						<id>overlay</id>
+						<phase>package</phase>
+						<goals><goal>single</goal></goals>
+						<configuration>
+							<descriptors><descriptor>src/assembly/overlay.xml</descriptor></descriptors>
+							<appendAssemblyId>true</appendAssemblyId>
+						</configuration>
+					</execution>
+					<execution>
+						<id>web</id>
+						<phase>package</phase>
+						<goals><goal>single</goal></goals>
+						<configuration>
+							<descriptors><descriptor>src/assembly/web.xml</descriptor></descriptors>
+							<appendAssemblyId>true</appendAssemblyId>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<!-- The core's own repositories, for the Frank!Framework build it is compiled against (CI resolves everything
+	     through the Maven proxy in .mvn/settings.xml). -->
+	<repositories>
+		<repository>
+			<id>frankframework</id>
+			<name>Frank!Framework</name>
+			<url>https://nexus.frankframework.org/content/repositories/public</url>
+		</repository>
+		<repository>
+			<id>frankframework-mirror</id>
+			<name>Frank!Framework master builds (public-applications/frankframework)</name>
+			<url>https://git.viscosiety.com/api/v4/projects/46/packages/maven</url>
+			<snapshots><enabled>false</enabled></snapshots>
+		</repository>
+	</repositories>
+</project>
