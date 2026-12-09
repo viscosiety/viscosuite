@@ -7,6 +7,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-09
+
 ### In short
 - A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
   add-on builders, `docs/add-ons.md`, lists what an add-on may use.
