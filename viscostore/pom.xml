@@ -26,7 +26,7 @@
              4.0.9 is built for: with server.servlet.register-default-servlet=true the embedded server fails
              with NoSuchMethodError Context.addServletMapping. Same version as the runtime image's Tomcat.
              Only the tests and `java -jar` use the embedded server. -->
-        <tomcat_embed_version>11.0.29</tomcat_embed_version>
+        <tomcat_embed_version>11.0.30</tomcat_embed_version>
     </properties>
 
     <parent>
