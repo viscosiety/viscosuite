@@ -87,6 +87,8 @@ COPY --chown=tomcat conf/Catalina/localhost/viscolink.xml /usr/local/tomcat/conf
 
 # JDBC drivers — shared between the WARs via common.loader in catalina.properties
 COPY --chown=tomcat target/drivers/ /opt/frank/drivers/
+# Licence, notice and the third-party list (THIRD-PARTY-NOTICES.md), copied in by the pom from the repository root.
+COPY --chown=tomcat target/legal/ /opt/frank/
 # Lemma (com.viscosiety.pipes.LemmaPipe): the JNI library for THIS image's architecture, prebuilt so
 # nothing is extracted at run time. The images are built on native runners per architecture
 # (see .gitlab-ci.yml), so uname -m is the target; any other architecture fails the build.
