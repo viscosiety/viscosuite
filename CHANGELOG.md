@@ -7,6 +7,17 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+### In short
+- A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
+  add-on builders, `docs/add-ons.md`, lists what an add-on may use.
+
+### Added
+- `docs/add-ons.md`: the extension points an add-on may use (the worked example lives on the main branch).
+- CI: on a release tag `vA.B.C`, `prepare:viscoforge-release` and `trigger:viscoforge-release` start the ViscoForge
+  release `A.B.C` on the branch that carries the line and wait for it (`strategy: depend`).
+- `scripts/ci/check-release-line.sh` refuses a four-part tag in ViscoSuite and checks an add-on's release tags:
+  `vA.B.C` only once that release is published, `vA.B.C.R` only as the next revision of a published ViscoSuite release.
+
 ## [2.0.1] — 2026-12-08
 
 ### In short
