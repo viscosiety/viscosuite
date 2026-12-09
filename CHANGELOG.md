@@ -7,16 +7,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
-## [2.0.1] — 2026-12-08
-
 ### In short
 - A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
   add-on builders, `docs/add-ons.md`, lists what an add-on may use.
-- The suite stack's database runs a new image, `viscodb` (PostgreSQL 16 on Ubuntu 24.04, without gosu, as an
-  ordinary user from the start), instead of Docker Hub's `postgres:16`: about 33 known weaknesses instead of
-  more than 200, none critical or high. The first start on an existing database reindexes it once (seconds);
-  going back to 2.0.0 afterwards needs a manual `REINDEX DATABASE` and `ALTER DATABASE ... REFRESH COLLATION
-  VERSION` per database. Same image as on the 2.1 line.
 
 ### Added
 - `docs/add-ons.md`: the extension points an add-on may use (the worked example lives on the main branch).
@@ -24,6 +17,15 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   release `A.B.C` on the branch that carries the line and wait for it (`strategy: depend`).
 - `scripts/ci/check-release-line.sh` refuses a four-part tag in ViscoSuite and checks an add-on's release tags:
   `vA.B.C` only once that release is published, `vA.B.C.R` only as the next revision of a published ViscoSuite release.
+
+## [2.0.1] — 2026-12-08
+
+### In short
+- The suite stack's database runs a new image, `viscodb` (PostgreSQL 16 on Ubuntu 24.04, without gosu, as an
+  ordinary user from the start), instead of Docker Hub's `postgres:16`: about 33 known weaknesses instead of
+  more than 200, none critical or high. The first start on an existing database reindexes it once (seconds);
+  going back to 2.0.0 afterwards needs a manual `REINDEX DATABASE` and `ALTER DATABASE ... REFRESH COLLATION
+  VERSION` per database. Same image as on the 2.1 line.
 
 ### Changed
 - The release list's `postgres` entry points at `viscodb`; the compose files use it too.
