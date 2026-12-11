@@ -7,6 +7,16 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.3] — 2026-12-11
+
+### In short
+- A security update of the base image, nothing else. The images run on Tomcat 11.0.30, whose Ubuntu layer has
+  the glibc fix for CVE-2026-136270 (a local privilege escalation through setuid programs). Nothing to do.
+
+### Changed
+- Base image `tomcat:11.0.30-jre25-temurin-noble` (was `tomcat:11.0.29-jre25-temurin-noble`) for the runtime and
+  the store image; glibc 2.39-0ubuntu8.13. Libraries are unchanged.
+
 ## [2.0.2] — 2026-12-09
 
 ### In short
