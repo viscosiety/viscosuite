@@ -5,7 +5,7 @@
 #   fat        FROM viscobase; runs the fetcher at BUILD time against a components list (file:// URLs
 #              into target/components/ from the Maven staging for local builds; registry URLs in CI)
 #              and places the result: the published viscorunner (health + store) and viscolink (health).
-FROM tomcat:11.0.29-jre25-temurin-noble AS viscobase
+FROM tomcat:11.0.30-jre25-temurin-noble AS viscobase
 
 ARG GID=2000
 ARG UID=2000
