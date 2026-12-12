@@ -144,8 +144,9 @@ mark parts under different licences. See also `NOTICE`.
 | io.netty:netty-transport-native-unix-common | 4.2.19.Final | Apache-2.0 |
 | io.netty:netty-transport | 4.2.19.Final | Apache-2.0 |
 | io.opentelemetry.proto:opentelemetry-proto | 1.9.0-alpha | Apache-2.0 |
-| io.opentelemetry:opentelemetry-api | 1.44.1 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-context | 1.44.1 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-api | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-common | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-context | 1.67.0 | Apache-2.0 |
 | io.projectreactor:reactor-core | 3.8.8 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-config | 1.7.0 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-core | 1.7.0 | Apache-2.0 |
@@ -266,7 +267,7 @@ mark parts under different licences. See also `NOTICE`.
 | org.eclipse.angus:logging-mailhandler | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:pop3 | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:smtp | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.jgit:org.eclipse.jgit | 7.1.0.202411261347-r | BSD-3-Clause |
+| org.eclipse.jgit:org.eclipse.jgit | 7.1.1.202505221757-r | BSD-3-Clause |
 | org.eclipse.microprofile.reactive-streams-operators:microprofile-reactive-streams-operators-api | 3.0.1 | Apache-2.0 |
 | org.eclipse.paho:org.eclipse.paho.client.mqttv3 | 1.2.5 | EPL-2.0 |
 | org.frankframework:credentialprovider | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
@@ -608,9 +609,9 @@ mark parts under different licences. See also `NOTICE`.
 | io.modelcontextprotocol.sdk:mcp-json-jackson3 | 2.1.0 | MIT |
 | io.modelcontextprotocol.sdk:mcp | 2.1.0 | MIT |
 | io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations | 2.28.0 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-api | 1.62.0 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-common | 1.62.0 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-context | 1.62.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-api | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-common | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-context | 1.67.0 | Apache-2.0 |
 | io.projectreactor:reactor-core | 3.8.8 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-config | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-core | 1.4.3 | Apache-2.0 |
@@ -642,7 +643,7 @@ mark parts under different licences. See also `NOTICE`.
 | net.sf.saxon:Saxon-HE | 13.0 | MPL-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
 | net.ttddyy:datasource-proxy | 1.10 | MIT |
-| ognl:ognl | 3.3.4 | Apache-2.0 |
+| ognl:ognl | 3.4.17 | Apache-2.0 |
 | org.antlr:ST4 | 4.1 | BSD-3-Clause |
 | org.antlr:antlr-runtime | 3.5.2 | BSD-3-Clause |
 | org.antlr:antlr4-runtime | 4.11.1 | BSD-3-Clause |
@@ -667,8 +668,8 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.jena:jena-iri3986 | 5.5.0 | Apache-2.0 |
 | org.apache.jena:jena-iri | 5.5.0 | Apache-2.0 |
 | org.apache.jena:jena-langtag | 5.5.0 | Apache-2.0 |
-| org.apache.logging.log4j:log4j-api | 2.24.1 | Apache-2.0 |
-| org.apache.logging.log4j:log4j-to-slf4j | 2.24.1 | Apache-2.0 |
+| org.apache.logging.log4j:log4j-api | 2.25.5 | Apache-2.0 |
+| org.apache.logging.log4j:log4j-to-slf4j | 2.25.5 | Apache-2.0 |
 | org.apache.lucene:lucene-analysis-common | 9.12.3 | Apache-2.0 |
 | org.apache.lucene:lucene-analysis-phonetic | 9.12.3 | Apache-2.0 |
 | org.apache.lucene:lucene-backward-codecs | 9.12.3 | Apache-2.0 |
@@ -682,10 +683,10 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.lucene:lucene-sandbox | 9.12.3 | Apache-2.0 |
 | org.apache.santuario:xmlsec | 4.0.4 | Apache-2.0 |
 | org.apache.thrift:libthrift | 0.25.0 | Apache-2.0 |
-| org.apache.tomcat.embed:tomcat-embed-core | 11.0.29 | Apache-2.0 |
-| org.apache.tomcat.embed:tomcat-embed-el | 11.0.29 | Apache-2.0 |
-| org.apache.tomcat.embed:tomcat-embed-websocket | 11.0.29 | Apache-2.0 |
-| org.attoparser:attoparser | 2.0.7.RELEASE | Apache-2.0 |
+| org.apache.tomcat.embed:tomcat-embed-core | 11.0.30 | Apache-2.0 |
+| org.apache.tomcat.embed:tomcat-embed-el | 11.0.30 | Apache-2.0 |
+| org.apache.tomcat.embed:tomcat-embed-websocket | 11.0.30 | Apache-2.0 |
+| org.attoparser:attoparser | 2.0.10.RELEASE | Apache-2.0 |
 | org.checkerframework:checker-qual | 3.55.1 | MIT |
 | org.codehaus.woodstox:stax2-api | 4.2.1 | BSD-2-Clause |
 | org.commonmark:commonmark-ext-gfm-tables | 0.21.0 | BSD-2-Clause |
@@ -702,18 +703,12 @@ mark parts under different licences. See also `NOTICE`.
 | org.cqframework:shared-jvm | 5.8.0 | Apache-2.0 |
 | org.cqframework:ucum | 5.8.0 | Apache-2.0 |
 | org.eclipse.angus:angus-activation | 2.0.2 | BSD-3-Clause |
-| org.eclipse.angus:angus-core | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:angus-core | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:angus-mail | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:angus-mail | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:imap | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:imap | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.angus:jakarta.mail | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:logging-mailhandler | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| org.eclipse.angus:jakarta.mail | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:logging-mailhandler | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:pop3 | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:pop3 | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.angus:smtp | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:smtp | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.jgit:org.eclipse.jgit | 7.4.0.202509020913-r | BSD-3-Clause |
 | org.eclipse.parsson:parsson | 1.1.9 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
@@ -829,9 +824,9 @@ mark parts under different licences. See also `NOTICE`.
 | org.springframework:spring-web | 7.0.10 | Apache-2.0 |
 | org.springframework:spring-webmvc | 7.0.10 | Apache-2.0 |
 | org.springframework:spring-websocket | 7.0.10 | Apache-2.0 |
-| org.thymeleaf:thymeleaf-spring6 | 3.1.5.RELEASE | Apache-2.0 |
-| org.thymeleaf:thymeleaf | 3.1.5.RELEASE | Apache-2.0 |
-| org.unbescape:unbescape | 1.1.6.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf-spring6 | 3.1.7.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf | 3.1.7.RELEASE | Apache-2.0 |
+| org.unbescape:unbescape | 1.1.8.RELEASE | Apache-2.0 |
 | org.webjars.bower:awesome-bootstrap-checkbox | 1.0.2 | MIT |
 | org.webjars.bower:jquery | 3.5.1 | MIT |
 | org.webjars.npm:ace-builds | 1.36.3 | BSD-3-Clause |
@@ -924,17 +919,17 @@ mark parts under different licences. See also `NOTICE`.
 | jakarta-regexp:jakarta-regexp | 1.4 | Apache-2.0 |
 | joda-time:joda-time | 2.1 | Apache-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
-| ognl:ognl | 3.3.4 | Apache-2.0 |
+| ognl:ognl | 3.4.17 | Apache-2.0 |
 | org.apache.commons:commons-compress | 1.28.0 | Apache-2.0 |
-| org.attoparser:attoparser | 2.0.7.RELEASE | Apache-2.0 |
+| org.attoparser:attoparser | 2.0.10.RELEASE | Apache-2.0 |
 | org.fhir:ucum | 1.0.9 | BSD-3-Clause |
 | org.jetbrains.kotlin:kotlin-stdlib | 2.2.21 | Apache-2.0 |
 | org.ogce:xpp3 | 1.1.6 | Apache-2.0 |
 | org.simplejavamail:core-module | 8.12.2 | Apache-2.0 |
 | org.simplejavamail:simple-java-mail | 8.12.2 | Apache-2.0 |
 | org.slf4j:jcl-over-slf4j | 2.0.16 | Apache-2.0 |
-| org.thymeleaf:thymeleaf | 3.1.5.RELEASE | Apache-2.0 |
-| org.unbescape:unbescape | 1.1.6.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf | 3.1.7.RELEASE | Apache-2.0 |
+| org.unbescape:unbescape | 1.1.8.RELEASE | Apache-2.0 |
 | org.xerial:sqlite-jdbc | 3.53.2.0 | Apache-2.0 |
 
 ## Licence texts
@@ -17259,17 +17254,6 @@ The Apache Software Foundation (http://www.apache.org/).
 
 ```text
 Apache Log4j API
-Copyright 1999-2024 The Apache Software Foundation
-
-
-This product includes software developed at
-The Apache Software Foundation (http://www.apache.org/).
-```
-
-### org.apache.logging.log4j:log4j-api
-
-```text
-Apache Log4j API
 Copyright 1999-2026 The Apache Software Foundation
 
 
@@ -17807,7 +17791,7 @@ Copyright (c) 2011-2026 Thymeleaf (http://www.thymeleaf.org)
 ### org.attoparser:attoparser
 
 ```text
-Copyright (c) 2012-2022, The ATTOPARSER team (https://www.attoparser.org)
+Copyright (c) 2012-2026 Attoparser (https://www.attoparser.org)
  
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -17825,7 +17809,7 @@ Copyright (c) 2012-2022, The ATTOPARSER team (https://www.attoparser.org)
 ### org.unbescape:unbescape
 
 ```text
-Copyright (c) 2014-2017, The UNBESCAPE team (http://www.unbescape.org)
+Copyright (c) 2014-2026 Unbescape (https://www.unbescape.org)
  
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -17900,7 +17884,7 @@ Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 
 ```text
 Log4j API to SLF4J Adapter
-Copyright 1999-2024 The Apache Software Foundation
+Copyright 1999-2026 The Apache Software Foundation
 
 
 This product includes software developed at

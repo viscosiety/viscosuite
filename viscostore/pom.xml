@@ -27,6 +27,12 @@
              with NoSuchMethodError Context.addServletMapping. Same version as the runtime image's Tomcat.
              Only the tests and `java -jar` use the embedded server. -->
         <tomcat_embed_version>11.0.30</tomcat_embed_version>
+        <!-- Security fixes over the HAPI 9.0.0 parent's pins (scan 2026-12-12):
+             log4j-api 2.24.1 -> 2.25.5 (follows log4j-to-slf4j);
+             OGNL 3.3.4 -> 3.4.17 through Thymeleaf 3.1.7 (OGNL 3.4 breaks Thymeleaf 3.1.5 with
+             NoSuchMethodError OgnlContext.<init>; 3.1.7 is built for it). Same Thymeleaf as packs/health. -->
+        <log4j_to_slf4j_version>2.25.5</log4j_to_slf4j_version>
+        <thymeleaf-version>3.1.7.RELEASE</thymeleaf-version>
     </properties>
 
     <parent>
@@ -78,6 +84,21 @@
                 <groupId>org.apache.tomcat.embed</groupId>
                 <artifactId>tomcat-embed-el</artifactId>
                 <version>${tomcat_embed_version}</version>
+            </dependency>
+            <!-- Security fix: OpenTelemetry 1.62.0 (via elasticsearch-java) -> 1.67.0; the BOM keeps api,
+                 context and common on one version. -->
+            <dependency>
+                <groupId>io.opentelemetry</groupId>
+                <artifactId>opentelemetry-bom</artifactId>
+                <version>1.67.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Security fix: Angus Mail's jakarta.mail bundle (carries smtp) 2.0.3 (via greenmail) -> 2.0.4. -->
+            <dependency>
+                <groupId>org.eclipse.angus</groupId>
+                <artifactId>jakarta.mail</artifactId>
+                <version>2.0.4</version>
             </dependency>
             <!-- HAPI does not manage Micrometer; the BOM keeps all Micrometer modules on one version. -->
             <dependency>

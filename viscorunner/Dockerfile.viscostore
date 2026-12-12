@@ -6,7 +6,8 @@ ARG UID=2000
 
 # curl for the HEALTHCHECK: the Java 25 base image does not ship it (the Java 21 one did).
 # Installed BEFORE the hardening below (apt cannot run after it).
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
+# tar, libexpat1 and libzstd1 upgraded to Ubuntu's fixed versions, as in Dockerfile (viscobase).
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && apt-get install -y --only-upgrade tar libexpat1 libzstd1 && rm -rf /var/lib/apt/lists/*
 
 # Harden file permissions (CIS-DI-0008)
 RUN chmod -R 751 /usr/bin /usr/sbin
