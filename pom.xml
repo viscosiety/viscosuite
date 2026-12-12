@@ -24,7 +24,7 @@
 		<frankframework.version>10.3.0</frankframework.version>
 		<!-- Check https://central.sonatype.com/namespace/ca.uhn.hapi.fhir for the latest release -->
 		<hapi.version>8.12.1</hapi.version>
-		<postgresql.version>42.7.4</postgresql.version>
+		<postgresql.version>42.7.15</postgresql.version><!-- runtime JDBC driver (/opt/frank/drivers); 42.7.15 = main, fixes CVE-2025-49146, CVE-2026-42198, CVE-2026-54291 -->
 	</properties>
 
 	<!--

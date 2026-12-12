@@ -151,8 +151,9 @@ mark parts under different licences. See also `NOTICE`.
 | io.netty:netty-transport-native-unix-common | 4.2.19.Final | Apache-2.0 |
 | io.netty:netty-transport | 4.2.19.Final | Apache-2.0 |
 | io.opentelemetry.proto:opentelemetry-proto | 1.9.0-alpha | Apache-2.0 |
-| io.opentelemetry:opentelemetry-api | 1.44.1 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-context | 1.44.1 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-api | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-common | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-context | 1.67.0 | Apache-2.0 |
 | io.projectreactor:reactor-core | 3.8.7 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-config | 1.7.0 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-core | 1.7.0 | Apache-2.0 |
@@ -273,7 +274,7 @@ mark parts under different licences. See also `NOTICE`.
 | org.eclipse.angus:logging-mailhandler | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:pop3 | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:smtp | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.jgit:org.eclipse.jgit | 7.1.0.202411261347-r | BSD-3-Clause |
+| org.eclipse.jgit:org.eclipse.jgit | 7.1.1.202505221757-r | BSD-3-Clause |
 | org.eclipse.microprofile.reactive-streams-operators:microprofile-reactive-streams-operators-api | 3.0.1 | Apache-2.0 |
 | org.eclipse.paho:org.eclipse.paho.client.mqttv3 | 1.2.5 | EPL-2.0 |
 | org.frankframework:credentialprovider | 10.3.0 | Apache-2.0 |
@@ -513,8 +514,8 @@ mark parts under different licences. See also `NOTICE`.
 | ca.uhn.hapi.fhir:org.hl7.fhir.support | 6.9.12 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.utilities | 6.9.12 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.validation | 6.9.12 | Apache-2.0 |
-| ch.qos.logback:logback-classic | 1.5.25 | (EPL-1.0 OR LGPL-2.1-only) |
-| ch.qos.logback:logback-core | 1.5.25 | (EPL-1.0 OR LGPL-2.1-only) |
+| ch.qos.logback:logback-classic | 1.5.34 | (EPL-1.0 OR LGPL-2.1-only) |
+| ch.qos.logback:logback-core | 1.5.34 | (EPL-1.0 OR LGPL-2.1-only) |
 | co.elastic.apm:apm-agent-api | 1.52.0 | Apache-2.0 |
 | co.elastic.clients:elasticsearch-java | 8.19.19 | Apache-2.0 |
 | codes.rafael.jaxb2_commons:jaxb2-basics-runtime | 3.0.0 | BSD-2-Clause |
@@ -552,12 +553,12 @@ mark parts under different licences. See also `NOTICE`.
 | com.google.code.gson:gson | 2.12.0 | Apache-2.0 |
 | com.google.code.gson:gson | 2.12.1 | Apache-2.0 |
 | com.google.code.javaparser:javaparser | 1.0.11 | LGPL-3.0-or-later |
-| com.google.errorprone:error_prone_annotations | 2.26.1 | Apache-2.0 |
-| com.google.guava:failureaccess | 1.0.2 | Apache-2.0 |
+| com.google.errorprone:error_prone_annotations | 2.50.0 | Apache-2.0 |
+| com.google.guava:failureaccess | 1.0.3 | Apache-2.0 |
 | com.google.guava:guava | 32.1.2-jre | Apache-2.0 |
-| com.google.guava:guava | 33.2.1-jre | Apache-2.0 |
+| com.google.guava:guava | 33.7.2-jre | Apache-2.0 |
 | com.google.guava:listenablefuture | 9999.0-empty-to-avoid-conflict-with-guava | Apache-2.0 |
-| com.google.j2objc:j2objc-annotations | 3.0.0 | Apache-2.0 |
+| com.google.j2objc:j2objc-annotations | 3.1 | Apache-2.0 |
 | com.google.protobuf:protobuf-java | 4.31.1 | BSD-3-Clause |
 | com.googlecode.javaewah:JavaEWAH | 1.2.3 | Apache-2.0 |
 | com.googlecode.owasp-java-html-sanitizer:java10-shim | 20260102.1 | Apache-2.0 |
@@ -623,9 +624,9 @@ mark parts under different licences. See also `NOTICE`.
 | io.modelcontextprotocol.sdk:mcp-json-jackson2 | 0.18.3 | MIT |
 | io.modelcontextprotocol.sdk:mcp | 0.18.3 | MIT |
 | io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations | 2.28.0 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-api | 1.62.0 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-common | 1.62.0 | Apache-2.0 |
-| io.opentelemetry:opentelemetry-context | 1.62.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-api | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-common | 1.67.0 | Apache-2.0 |
+| io.opentelemetry:opentelemetry-context | 1.67.0 | Apache-2.0 |
 | io.projectreactor:reactor-core | 3.7.19 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-config | 1.4.3 | Apache-2.0 |
 | io.prometheus:prometheus-metrics-core | 1.4.3 | Apache-2.0 |
@@ -663,7 +664,7 @@ mark parts under different licences. See also `NOTICE`.
 | net.sf.saxon:Saxon-HE | 13.0 | MPL-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
 | net.ttddyy:datasource-proxy | 1.10 | MIT |
-| ognl:ognl | 3.3.4 | Apache-2.0 |
+| ognl:ognl | 3.4.17 | Apache-2.0 |
 | org.antlr:ST4 | 4.0.8 | BSD-3-Clause |
 | org.antlr:antlr-runtime | 3.5.2 | BSD-3-Clause |
 | org.antlr:antlr4-runtime | 4.11.1 | BSD-3-Clause |
@@ -685,8 +686,8 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.jena:jena-iri3986 | 5.5.0 | Apache-2.0 |
 | org.apache.jena:jena-iri | 5.5.0 | Apache-2.0 |
 | org.apache.jena:jena-langtag | 5.5.0 | Apache-2.0 |
-| org.apache.logging.log4j:log4j-api | 2.24.1 | Apache-2.0 |
-| org.apache.logging.log4j:log4j-to-slf4j | 2.24.1 | Apache-2.0 |
+| org.apache.logging.log4j:log4j-api | 2.25.5 | Apache-2.0 |
+| org.apache.logging.log4j:log4j-to-slf4j | 2.25.5 | Apache-2.0 |
 | org.apache.lucene:lucene-analysis-common | 9.11.1 | Apache-2.0 |
 | org.apache.lucene:lucene-analysis-phonetic | 9.11.1 | Apache-2.0 |
 | org.apache.lucene:lucene-core | 9.11.1 | Apache-2.0 |
@@ -702,8 +703,8 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.tomcat.embed:tomcat-embed-core | 10.1.59 | Apache-2.0 |
 | org.apache.tomcat.embed:tomcat-embed-el | 10.1.59 | Apache-2.0 |
 | org.apache.tomcat.embed:tomcat-embed-websocket | 10.1.59 | Apache-2.0 |
-| org.attoparser:attoparser | 2.0.7.RELEASE | Apache-2.0 |
-| org.checkerframework:checker-qual | 3.42.0 | MIT |
+| org.attoparser:attoparser | 2.0.10.RELEASE | Apache-2.0 |
+| org.checkerframework:checker-qual | 3.37.0 | MIT |
 | org.codehaus.woodstox:stax2-api | 4.2.1 | BSD-2-Clause |
 | org.commonmark:commonmark-ext-gfm-tables | 0.21.0 | BSD-2-Clause |
 | org.commonmark:commonmark | 0.21.0 | BSD-2-Clause |
@@ -719,18 +720,12 @@ mark parts under different licences. See also `NOTICE`.
 | org.cqframework:shared-jvm | 5.4.0 | Apache-2.0 |
 | org.cqframework:ucum | 5.4.0 | Apache-2.0 |
 | org.eclipse.angus:angus-activation | 2.0.2 | BSD-3-Clause |
-| org.eclipse.angus:angus-core | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:angus-core | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:angus-mail | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:angus-mail | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:imap | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:imap | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.angus:jakarta.mail | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:logging-mailhandler | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| org.eclipse.angus:jakarta.mail | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:logging-mailhandler | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
-| org.eclipse.angus:pop3 | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:pop3 | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.angus:smtp | 2.0.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:smtp | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.jgit:org.eclipse.jgit | 7.4.0.202509020913-r | BSD-3-Clause |
 | org.eclipse.parsson:parsson | 1.1.9 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
@@ -824,9 +819,9 @@ mark parts under different licences. See also `NOTICE`.
 | org.springframework:spring-web | 6.2.19 | Apache-2.0 |
 | org.springframework:spring-webmvc | 6.2.19 | Apache-2.0 |
 | org.springframework:spring-websocket | 6.2.19 | Apache-2.0 |
-| org.thymeleaf:thymeleaf-spring6 | 3.1.5.RELEASE | Apache-2.0 |
-| org.thymeleaf:thymeleaf | 3.1.5.RELEASE | Apache-2.0 |
-| org.unbescape:unbescape | 1.1.6.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf-spring6 | 3.1.7.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf | 3.1.7.RELEASE | Apache-2.0 |
+| org.unbescape:unbescape | 1.1.8.RELEASE | Apache-2.0 |
 | org.webjars.bower:awesome-bootstrap-checkbox | 1.0.2 | MIT |
 | org.webjars.bower:jquery | 3.5.1 | MIT |
 | org.webjars.bower:moment | 2.29.4 | MIT |
@@ -917,17 +912,17 @@ mark parts under different licences. See also `NOTICE`.
 | jakarta-regexp:jakarta-regexp | 1.4 | Apache-2.0 |
 | joda-time:joda-time | 2.1 | Apache-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
-| ognl:ognl | 3.3.4 | Apache-2.0 |
+| ognl:ognl | 3.4.17 | Apache-2.0 |
 | org.apache.commons:commons-compress | 1.28.0 | Apache-2.0 |
-| org.attoparser:attoparser | 2.0.7.RELEASE | Apache-2.0 |
+| org.attoparser:attoparser | 2.0.10.RELEASE | Apache-2.0 |
 | org.fhir:ucum | 1.0.9 | BSD-3-Clause |
 | org.jetbrains.kotlin:kotlin-stdlib | 2.2.21 | Apache-2.0 |
 | org.ogce:xpp3 | 1.1.6 | Apache-2.0 |
 | org.simplejavamail:core-module | 8.12.2 | Apache-2.0 |
 | org.simplejavamail:simple-java-mail | 8.12.2 | Apache-2.0 |
 | org.slf4j:jcl-over-slf4j | 2.0.16 | Apache-2.0 |
-| org.thymeleaf:thymeleaf | 3.1.5.RELEASE | Apache-2.0 |
-| org.unbescape:unbescape | 1.1.6.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf | 3.1.7.RELEASE | Apache-2.0 |
+| org.unbescape:unbescape | 1.1.8.RELEASE | Apache-2.0 |
 | org.xerial:sqlite-jdbc | 3.53.2.0 | Apache-2.0 |
 
 ## Licence texts
@@ -13500,45 +13495,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### postgresql.jar
-
-```text
-Copyright (c) 1997, PostgreSQL Global Development Group
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice,
-   this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGE.
-
-Additional License files can be found in the 'licenses' folder located in the same directory as the LICENSE file (i.e. this file)
-
-- Software produced outside the ASF which is available under other licenses (not Apache-2.0)
-
-BSD-2-Clause
-* com.ongres.scram:scram-client:3.1
-* com.ongres.scram:scram-common:3.1
-* com.ongres.stringprep:saslprep:2.2
-* com.ongres.stringprep:stringprep:2.2
-```
-
-### org.postgresql:postgresql
+### org.postgresql:postgresql, postgresql.jar
 
 ```text
 Copyright (c) 1997, PostgreSQL Global Development Group
@@ -18804,17 +18761,6 @@ The Apache Software Foundation (http://www.apache.org/).
 
 ```text
 Apache Log4j API
-Copyright 1999-2024 The Apache Software Foundation
-
-
-This product includes software developed at
-The Apache Software Foundation (http://www.apache.org/).
-```
-
-### org.apache.logging.log4j:log4j-api
-
-```text
-Apache Log4j API
 Copyright 1999-2026 The Apache Software Foundation
 
 
@@ -19352,7 +19298,7 @@ Copyright (c) 2011-2026 Thymeleaf (http://www.thymeleaf.org)
 ### org.attoparser:attoparser
 
 ```text
-Copyright (c) 2012-2022, The ATTOPARSER team (https://www.attoparser.org)
+Copyright (c) 2012-2026 Attoparser (https://www.attoparser.org)
  
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -19370,7 +19316,7 @@ Copyright (c) 2012-2022, The ATTOPARSER team (https://www.attoparser.org)
 ### org.unbescape:unbescape
 
 ```text
-Copyright (c) 2014-2017, The UNBESCAPE team (http://www.unbescape.org)
+Copyright (c) 2014-2026 Unbescape (https://www.unbescape.org)
  
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -19455,7 +19401,7 @@ Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 
 ```text
 Log4j API to SLF4J Adapter
-Copyright 1999-2024 The Apache Software Foundation
+Copyright 1999-2026 The Apache Software Foundation
 
 
 This product includes software developed at
