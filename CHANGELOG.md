@@ -7,6 +7,25 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.4] — 2026-12-12
+
+### In short
+- A security update, no change in behaviour. The images upgrade three Ubuntu packages (tar, libexpat1,
+  libzstd1), the runtime ships newer OpenTelemetry, JGit and PostgreSQL JDBC driver versions, and the FHIR
+  store and the healthcare pack newer library versions (Thymeleaf with OGNL, Log4j API, Angus Mail, Logback,
+  Guava). Nothing to do.
+
+### Security
+- viscobase and the store image: `tar` 1.35+dfsg-3ubuntu0.5, `libexpat1` 2.6.1-2ubuntu0.9, `libzstd1`
+  1.5.5+dfsg2-2ubuntu0.1 (upgraded in the image; the base image `tomcat:11.0.30-jre25-temurin-noble` still
+  carries the older ones).
+- Runtime: `opentelemetry-api` 1.44.1 -> 1.67.0 (context follows, `opentelemetry-common` 1.67.0 added),
+  `org.eclipse.jgit` 7.1.0 -> 7.1.1, PostgreSQL JDBC driver (`/opt/frank/drivers/postgresql.jar`) 42.7.4 -> 42.7.15.
+- FHIR store: `opentelemetry-api` 1.62.0 -> 1.67.0, `log4j-api` 2.24.1 -> 2.25.5, Angus Mail `jakarta.mail`
+  (smtp) 2.0.3 -> 2.0.4, `logback` 1.5.25 -> 1.5.34, `guava` 33.2.1-jre -> 33.7.2-jre.
+- FHIR store and healthcare pack: Thymeleaf 3.1.5 -> 3.1.7, which brings `ognl` 3.4.17 (was 3.3.4); OGNL 3.4
+  needs Thymeleaf 3.1.7.
+
 ## [2.0.3] — 2026-12-11
 
 ### In short
