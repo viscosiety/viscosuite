@@ -124,7 +124,7 @@
 			<dependency>
 				<groupId>io.opentelemetry</groupId>
 				<artifactId>opentelemetry-api</artifactId>
-				<version>1.44.1</version><!-- would be 1.62.0 (ladybug-common); opentelemetry-context follows the api, and opentelemetry-common is gone with 1.62.0 -->
+				<version>1.67.0</version><!-- security fix (was pinned at 1.44.1; would be 1.62.0 via ladybug-common); opentelemetry-context and opentelemetry-common follow the api -->
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -134,7 +134,7 @@
 		<dependency>
 			<groupId>org.eclipse.jgit</groupId>
 			<artifactId>org.eclipse.jgit</artifactId>
-			<version>7.1.0.202411261347-r</version>
+			<version>7.1.1.202505221757-r</version><!-- 7.1.1: security fix; the Frank!Framework build expects 7.1.x -->
 		</dependency>
 
 		<!-- Equivalent to frankframework-bundle-minimal, with explicit versions -->

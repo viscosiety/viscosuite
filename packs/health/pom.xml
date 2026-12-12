@@ -89,6 +89,14 @@
 				<artifactId>ladybug-frontend-servlet</artifactId>
 				<version>${ladybug.version}</version>
 			</dependency>
+			<!-- Security fix: OGNL 3.3.4 (via HAPI's FHIR validation) -> 3.4.x. OGNL 3.4 breaks Thymeleaf
+			     3.1.5 (NoSuchMethodError OgnlContext.<init>); Thymeleaf 3.1.7 is built for it and brings
+			     ognl 3.4.17. Keep the same version as viscostore/pom.xml's thymeleaf-version. -->
+			<dependency>
+				<groupId>org.thymeleaf</groupId>
+				<artifactId>thymeleaf</artifactId>
+				<version>3.1.7.RELEASE</version>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
@@ -317,7 +325,7 @@
 		<dependency>
 			<groupId>org.eclipse.jgit</groupId>
 			<artifactId>org.eclipse.jgit</artifactId>
-			<version>7.1.0.202411261347-r</version>
+			<version>7.1.1.202505221757-r</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
@@ -393,7 +401,7 @@
 		<dependency>
 			<groupId>io.opentelemetry</groupId>
 			<artifactId>opentelemetry-api</artifactId>
-			<version>1.44.1</version>
+			<version>1.67.0</version>
 			<scope>provided</scope>
 		</dependency>
 

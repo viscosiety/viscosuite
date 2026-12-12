@@ -68,6 +68,11 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   finding at all (Trivy, 26 November 2026). Same Ubuntu 24.04 as before. Java 25.0.5.1 also carries the
   fix for CVE-2026-114938 (Base64 intrinsics); the `-XX:-UseBASE64Intrinsics` start option stays for now
   and can go in a later release.
+- Fixes for weaknesses the nightly scan reported in libraries and system packages with a fixed version
+  available: in the images `tar`, `libexpat1` and `libzstd1` are upgraded to Ubuntu's fixed versions; the runtime
+  ships OpenTelemetry API 1.67.0 (was 1.44.1) and JGit 7.1.1 (was 7.1.0); the store ships OpenTelemetry API
+  1.67.0, Log4j API 2.25.5, Angus Mail 2.0.4 and OGNL 3.4.17; the healthcare pack ships OGNL 3.4.17. The OGNL
+  update needs Thymeleaf 3.1.7 (was 3.1.5) in the store and the pack.
 
 ### Added
 - `docs/add-ons.md` and `examples/add-on/` (a war with one page, an overlay jar with one gated servlet, one property),
@@ -102,6 +107,13 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 - Known, unchanged in behaviour but now logged by HAPI FHIR 9 at start: the package loader accepts
   any package URL ("Allowing all"; HAPI 9 added an allow-list, none is configured) and the validator's
   SSRF protection is off. Both are reachable only with the store's login.
+- `viscorunner/Dockerfile` and `Dockerfile.viscostore` run `apt-get install --only-upgrade tar libexpat1 libzstd1`
+  after the tools (the newest `tomcat:11.0.30-jre25-temurin-noble` still carries the old versions; drop it once
+  the base does). Dependency pins: `io.opentelemetry:opentelemetry-api` 1.67.0 and `org.eclipse.jgit` 7.1.1 in
+  `viscolink/pom.xml` and, `provided`, in `packs/health/pom.xml`; `org.thymeleaf:thymeleaf` 3.1.7.RELEASE in
+  `packs/health/pom.xml`; in `viscostore/pom.xml` `opentelemetry-bom` 1.67.0, `org.eclipse.angus:jakarta.mail`
+  2.0.4, `log4j_to_slf4j_version` 2.25.5 and `thymeleaf-version` 3.1.7.RELEASE. OGNL 3.4 with Thymeleaf 3.1.5
+  fails with `NoSuchMethodError OgnlContext.<init>`, so OGNL follows Thymeleaf 3.1.7 instead of being pinned.
 
 ### Changed
 - Releases of a release line are made by CI: after a Frank!Framework patch, weekly when the line changed, and the
