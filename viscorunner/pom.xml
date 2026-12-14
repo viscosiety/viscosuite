@@ -260,7 +260,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
-				<version>3.6.1</version>
+				<version>3.7.0</version>
 				<!-- The integration test classes run side by side (the tests inside one class still run one
 				     after another). Each class starts its own runtime, and on the CI runner that start is
 				     about 40 seconds of the 43 a class takes; no two classes use the same security settings,

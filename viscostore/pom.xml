@@ -11,7 +11,7 @@
         <clinical-reasoning.version>4.17.0</clinical-reasoning.version>
 
         <!-- Plugins Versions -->
-        <maven.failsafe.version>3.6.1</maven.failsafe.version>
+        <maven.failsafe.version>3.7.0</maven.failsafe.version>
         <maven.dependency.version>3.11.0</maven.dependency.version>
         <maven.compiler.version>3.16.0</maven.compiler.version>
 
@@ -487,7 +487,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.6.1</version>
+                    <version>3.7.0</version>
                 </plugin>
             </plugins>
         </pluginManagement>
