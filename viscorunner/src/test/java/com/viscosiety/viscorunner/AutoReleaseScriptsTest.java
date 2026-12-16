@@ -347,6 +347,61 @@ class AutoReleaseScriptsTest {
 		assertEquals("https://oauth2@git.example.com:8443/group/viscosuite.git", r.out());
 	}
 
+	/**
+	 * The job's checkout carries credential.interactive=never (gitlab-runner writes it), which makes git skip every
+	 * password question, GIT_ASKPASS included: the push then dies with "unable to get password from user" and the token
+	 * is never sent. A loopback server that answers 401 records what git sends.
+	 */
+	@Test
+	void theTokenReachesTheServerFromACheckoutThatNeverAsks() throws Exception {
+		List<String> sent = java.util.Collections.synchronizedList(new ArrayList<>());
+		com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(
+			new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
+		server.createContext("/", exchange -> {
+			String auth = exchange.getRequestHeaders().getFirst("Authorization");
+			if (auth != null) sent.add(auth);
+			exchange.getResponseHeaders().add("WWW-Authenticate", "Basic realm=\"test\"");
+			exchange.sendResponseHeaders(401, -1);
+			exchange.close();
+		});
+		server.start();
+		try {
+			Path work = Files.createTempDirectory("token-push");
+			git(work, "init", "-q");
+			git(work, "commit", "-q", "--allow-empty", "-m", "start");
+			git(work, "config", "credential.interactive", "never");
+			String token = "test-token-not-a-secret";
+			Run r = run(work, Map.of("CI_SERVER_URL", "http://127.0.0.1:" + server.getAddress().getPort(),
+					"CI_PROJECT_PATH", "group/viscosuite", "SUITE_RELEASE_TOKEN", token),
+				"/bin/sh", "-c", ". " + CI + "/lib/release.sh; rel_push HEAD:refs/heads/main");
+			assertTrue(r.exit() != 0, "the test server refuses every push");
+			assertFalse(r.err().contains("unable to get password"), r.err());
+			String expected = "Basic " + java.util.Base64.getEncoder().encodeToString(("oauth2:" + token).getBytes(StandardCharsets.UTF_8));
+			assertTrue(sent.contains(expected), "git never sent the token; it sent " + describe(sent) + "; "
+				+ run(work, Map.of(), "git", "--version").out() + "; stderr: " + r.err());
+			assertFalse((r.out() + r.err()).contains(token), "the token must not be printed");
+		} finally {
+			server.stop(0);
+		}
+	}
+
+	/** What arrived, for a failure message: per Authorization header the scheme, the user and the password's length. */
+	static String describe(List<String> headers) {
+		List<String> seen = new ArrayList<>();
+		for (String h : List.copyOf(headers)) {
+			String[] parts = h.split(" ", 2);
+			String text;
+			try {
+				text = new String(java.util.Base64.getDecoder().decode(parts.length > 1 ? parts[1] : ""), StandardCharsets.UTF_8);
+			} catch (IllegalArgumentException e) {
+				text = "(not base64)";
+			}
+			int colon = text.indexOf(':');
+			seen.add(parts[0] + " user=" + (colon < 0 ? text : text.substring(0, colon)) + " password of " + (colon < 0 ? 0 : text.length() - colon - 1) + " characters");
+		}
+		return seen.toString();
+	}
+
 	@Test
 	void aDryRunPushesNothing() throws Exception {
 		Fixture f = releaseLine();
