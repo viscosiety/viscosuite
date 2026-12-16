@@ -589,7 +589,7 @@ github-release:
 #   release:new-line  nightly and weekly schedule on main: a new release line on a new Frank!Framework minor
 #   notices:main      (main only, not on this line) nightly schedule on main: builds main and its licence list
 #   notices:push      (main only, not on this line) commits that list to main when it changed
-# Writes use the project access token suite-release (SUITE_RELEASE_TOKEN, masked and protected: release/* and main
+# Writes use the access token of the user viscosuite-release (SUITE_RELEASE_TOKEN, masked and protected: release/* and main
 # are protected branches). The variable MUST be scoped to the environment `automatic-release` (Settings > CI/CD >
 # Variables, Environment scope): only the jobs below that name it get the token, never a build job such as `test` or
 # notices:main, which run freshly merged dependency code. `action: prepare` makes no deployment.
