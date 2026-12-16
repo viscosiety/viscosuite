@@ -133,7 +133,8 @@ rel_push() {
     return 1
   fi
   ask=$(mktemp)
-  printf '#!/bin/sh\nprintf "%%s\\n" "$SUITE_RELEASE_TOKEN"\n' > "$ask"
+  # git may ask for the user name too (seen with git 2.43: after the first refusal it forgets the one in the URL)
+  printf '#!/bin/sh\ncase "$1" in Username*) echo oauth2 ;; *) printf "%%s\\n" "$SUITE_RELEASE_TOKEN" ;; esac\n' > "$ask"
   chmod 700 "$ask"
   if GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$ask" git -c credential.helper= -c credential.interactive=true push -q --atomic $opts "$(rel_push_url)" "$@"; then rc=0; else rc=$?; fi
   rm -f "$ask"
