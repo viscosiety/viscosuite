@@ -121,7 +121,9 @@ rel_push_url() { printf '%s\n' "${CI_SERVER_URL%%://*}://oauth2@${CI_SERVER_URL#
 
 # rel_push <refspec>...: one atomic push: to RELEASE_PUSH_URL (tests), else to this project as the release token.
 # The token reaches git through GIT_ASKPASS, never through the URL or the command line; no credential helper and no
-# prompt. REL_PUSH_OPTIONS: push options, separated by spaces (each becomes -o <option>, e.g. ci.skip).
+# prompt. credential.interactive=true: the runner's checkout sets it to never, and git then skips GIT_ASKPASS too
+# ("fatal: unable to get password from user"). REL_PUSH_OPTIONS: push options, separated by spaces (each becomes
+# -o <option>, e.g. ci.skip).
 rel_push() {
   opts=""
   for o in ${REL_PUSH_OPTIONS:-}; do opts="$opts -o $o"; done
@@ -133,7 +135,7 @@ rel_push() {
   ask=$(mktemp)
   printf '#!/bin/sh\nprintf "%%s\\n" "$SUITE_RELEASE_TOKEN"\n' > "$ask"
   chmod 700 "$ask"
-  if GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$ask" git -c credential.helper= push -q --atomic $opts "$(rel_push_url)" "$@"; then rc=0; else rc=$?; fi
+  if GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$ask" git -c credential.helper= -c credential.interactive=true push -q --atomic $opts "$(rel_push_url)" "$@"; then rc=0; else rc=$?; fi
   rm -f "$ask"
   return $rc
 }
