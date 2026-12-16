@@ -377,11 +377,29 @@ class AutoReleaseScriptsTest {
 			assertTrue(r.exit() != 0, "the test server refuses every push");
 			assertFalse(r.err().contains("unable to get password"), r.err());
 			String expected = "Basic " + java.util.Base64.getEncoder().encodeToString(("oauth2:" + token).getBytes(StandardCharsets.UTF_8));
-			assertTrue(sent.contains(expected), "git never sent the token; stderr: " + r.err());
+			assertTrue(sent.contains(expected), "git never sent the token; it sent " + describe(sent) + "; "
+				+ run(work, Map.of(), "git", "--version").out() + "; stderr: " + r.err());
 			assertFalse((r.out() + r.err()).contains(token), "the token must not be printed");
 		} finally {
 			server.stop(0);
 		}
+	}
+
+	/** What arrived, for a failure message: per Authorization header the scheme, the user and the password's length. */
+	static String describe(List<String> headers) {
+		List<String> seen = new ArrayList<>();
+		for (String h : List.copyOf(headers)) {
+			String[] parts = h.split(" ", 2);
+			String text;
+			try {
+				text = new String(java.util.Base64.getDecoder().decode(parts.length > 1 ? parts[1] : ""), StandardCharsets.UTF_8);
+			} catch (IllegalArgumentException e) {
+				text = "(not base64)";
+			}
+			int colon = text.indexOf(':');
+			seen.add(parts[0] + " user=" + (colon < 0 ? text : text.substring(0, colon)) + " password of " + (colon < 0 ? 0 : text.length() - colon - 1) + " characters");
+		}
+		return seen.toString();
 	}
 
 	@Test
