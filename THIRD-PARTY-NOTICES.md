@@ -458,43 +458,43 @@ mark parts under different licences. See also `NOTICE`.
 
 | Library | Version | Licence |
 |---|---|---|
-| ca.uhn.hapi.fhir:hapi-fhir-base | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-client | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-converter | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpa-hibernate-services | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpa | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-base | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-hfql | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-ips | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-mdm | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-model | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-searchparam | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-subscription | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-repositories | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server-cds-hooks | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server-mdm | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server-openapi | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-sql-migrate | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2-jobs | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage-mdm | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-storage | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu2 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-hl7org-dstu2 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r4b | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-testpage-overlay | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu2 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4b | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-base | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-client | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-converter | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpa-hibernate-services | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpa | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-base | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-hfql | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-ips | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-mdm | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-model | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-searchparam | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-jpaserver-subscription | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-repositories | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server-cds-hooks | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server-mdm | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server-openapi | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-sql-migrate | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2-jobs | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage-batch2 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage-mdm | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-storage | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu2 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-hl7org-dstu2 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r4b | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-testpage-overlay | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu2 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4b | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation | 9.0.1 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.convertors | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.dstu2016may | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.dstu2 | 6.10.3 | Apache-2.0 |
@@ -629,7 +629,7 @@ mark parts under different licences. See also `NOTICE`.
 | jakarta.inject:jakarta.inject-api | 2.0.1 | Apache-2.0 |
 | jakarta.interceptor:jakarta.interceptor-api | 2.1.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.json:jakarta.json-api | 2.1.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| jakarta.mail:jakarta.mail-api | 2.1.3 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| jakarta.mail:jakarta.mail-api | 2.1.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | jakarta.persistence:jakarta.persistence-api | 3.2.0 | (EPL-2.0 OR BSD-3-Clause) |
 | jakarta.servlet:jakarta.servlet-api | 6.1.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.transaction:jakarta.transaction-api | 2.0.1 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
@@ -704,12 +704,18 @@ mark parts under different licences. See also `NOTICE`.
 | org.cqframework:ucum | 5.8.0 | Apache-2.0 |
 | org.eclipse.angus:angus-activation | 2.0.2 | BSD-3-Clause |
 | org.eclipse.angus:angus-core | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| org.eclipse.angus:angus-core | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:angus-mail | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| org.eclipse.angus:angus-mail | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:imap | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.eclipse.angus:jakarta.mail | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| org.eclipse.angus:imap | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
+| org.eclipse.angus:jakarta.mail | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:logging-mailhandler | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
+| org.eclipse.angus:logging-mailhandler | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | org.eclipse.angus:pop3 | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
+| org.eclipse.angus:pop3 | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.angus:smtp | 2.0.4 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
+| org.eclipse.angus:smtp | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.jgit:org.eclipse.jgit | 7.4.0.202509020913-r | BSD-3-Clause |
 | org.eclipse.parsson:parsson | 1.1.9 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | org.eclipse.persistence:org.eclipse.persistence.asm | 9.5.0 | (EPL-2.0 OR BSD-3-Clause) |
@@ -872,18 +878,18 @@ mark parts under different licences. See also `NOTICE`.
 
 | Library | Version | Licence |
 |---|---|---|
-| ca.uhn.hapi.fhir:hapi-fhir-base | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-converter | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-server | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 9.0.0 | Apache-2.0 |
-| ca.uhn.hapi.fhir:hapi-fhir-validation | 9.0.0 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-base | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-api | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-caching-caffeine | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-converter | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-server | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-dstu3 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r4 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-structures-r5 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-dstu3 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r4 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation-resources-r5 | 9.0.1 | Apache-2.0 |
+| ca.uhn.hapi.fhir:hapi-fhir-validation | 9.0.1 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.convertors | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.dstu2016may | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.dstu2 | 6.10.3 | Apache-2.0 |
