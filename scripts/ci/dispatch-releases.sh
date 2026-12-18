@@ -21,6 +21,10 @@ for l in $lines; do
   else
     vars='[{"key":"AUTO_RELEASE","value":"weekly"}]'
   fi
-  rel_api POST "/pipeline" "{\"ref\":\"release/$l\",\"variables\":$vars}"
-  echo "dispatch-releases: started the weekly release pipeline of release/$l"
+  # GitLab answers with the whole pipeline: the log gets its number only
+  out=$(rel_api POST "/pipeline" "{\"ref\":\"release/$l\",\"variables\":$vars}")
+  case "$out" in
+    "would "*) echo "$out"; echo "dispatch-releases: started the weekly release pipeline of release/$l" ;;
+    *) echo "dispatch-releases: started the weekly release pipeline of release/$l (pipeline $(printf '%s' "$out" | jq -r '.id // "number unknown"'))" ;;
+  esac
 done
