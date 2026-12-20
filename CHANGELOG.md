@@ -7,6 +7,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.5] — 2026-12-20
+
 ### In short
 - The database image starts again after it was killed half-way through shutting down. Before, such a
   database stayed in a restart loop until the leftover lock file was removed by hand.
@@ -17,6 +19,11 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   a running postmaster and refused to start, on every restart. The check now removes a lock file that names
   PID 1, itself or no running process, and logs one line; Postgres then recovers normally. The smoke test
   kills a server with SIGKILL and starts it again.
+
+### Changed
+- release/2.0: next snapshot 2.0.5-SNAPSHOT
+- Release pushes: let git ask for the token in the runner's checkout (2.0)
+- viscodb: start again after an unclean shutdown (2.0)
 
 ## [2.0.4] — 2026-12-12
 
