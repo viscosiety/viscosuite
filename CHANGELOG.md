@@ -8,6 +8,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 ## [Unreleased]
 
 ### In short
+- The database image starts again after it was killed half-way through shutting down. Before, such a
+  database stayed in a restart loop until the leftover lock file was removed by hand.
 - A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
   add-on builders, `docs/add-ons.md`, lists what an add-on may use; a small open example add-on shows each point
   and is checked on every build.
@@ -151,6 +153,13 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   clone; the reload that follows loads it.
 - `StubbedRunner` calls `Adapter.processMessage` (10.4 renamed `processMessageDirect`; the message id
   now travels in the session).
+
+### Fixed
+- **viscodb after an unclean shutdown.** A server killed before it finished shutting down leaves
+  `postmaster.pid` naming PID 1. The collation check's temporary server took PID 1 (the entrypoint script) for
+  a running postmaster and refused to start, on every restart. The check now removes a lock file that names
+  PID 1, itself or no running process, and logs one line; Postgres then recovers normally. The smoke test
+  kills a server with SIGKILL and starts it again.
 
 ## [1.3.0] — 2026-11-22
 
