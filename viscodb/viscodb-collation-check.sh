@@ -8,6 +8,19 @@ set -Eeuo pipefail
 user="${POSTGRES_USER:-postgres}"
 sock="$(mktemp -d)"
 trap 'echo "viscodb: collation check failed; the server was not started" >&2' ERR
+# A server killed before it finished shutting down (SIGKILL, OOM, a node crash, a shutdown past the
+# grace period) leaves postmaster.pid behind, usually naming PID 1. In this container PID 1 is the
+# entrypoint script, never a postmaster, so pg_ctl would refuse to start for ever. The official image
+# does not have this problem: there postgres is PID 1 itself and takes its own PID as stale. Remove a
+# lock that names PID 1, this script, or no running process; Postgres then does its normal recovery.
+lock="${PGDATA:?}/postmaster.pid"
+if [ -f "$lock" ]; then
+  pid=$(head -n 1 "$lock" | tr -dc '0-9')
+  if [ -z "$pid" ] || [ "$pid" = 1 ] || [ "$pid" = "$$" ] || ! kill -0 "$pid" 2>/dev/null; then
+    rm -f "$lock"
+    echo "viscodb: removed a stale postmaster.pid (PID ${pid:-none}) left by an unclean shutdown"
+  fi
+fi
 if ! pg_ctl -D "${PGDATA:?}" -w -t 600 -l "$sock/check.log" \
     -o "-c listen_addresses='' -c unix_socket_directories='$sock'" start >/dev/null; then
   echo "viscodb: collation check could not start a temporary server:" >&2

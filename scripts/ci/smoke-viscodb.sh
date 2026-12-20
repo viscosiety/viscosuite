@@ -4,6 +4,7 @@
 #   1. fresh root-owned volume with lost+found, chowned as the portal's init container does: initdb, init scripts
 #   3. psql and pg_dump as uid 2000 (the portal's transfer and rename jobs)
 #   2. data made by the official image: same order after the switch, no collation warning, no second reindex
+#   5. a server killed with SIGKILL (stale postmaster.pid naming PID 1) starts again
 # Named volumes only (a host bind mount is not visible under docker-in-docker). Everything is removed.
 set -eu
 IMAGE="${1:?usage: smoke-viscodb.sh <image>}"
@@ -13,7 +14,7 @@ OFFICIAL="${OFFICIAL_POSTGRES:-$(sed -n 's/.* from \(docker\.io\/library\/postgr
 id=$$
 net="vdb-$id"; fresh="vdb-fresh-$id"; old="vdb-old-$id"; init="vdb-init-$id"
 cleanup() {
-  docker rm -f "vdb-a-$id" "vdb-b-$id" "vdb-c-$id" >/dev/null 2>&1 || true
+  docker rm -f "vdb-a-$id" "vdb-b-$id" "vdb-c-$id" "vdb-d-$id" >/dev/null 2>&1 || true
   docker volume rm "$fresh" "$old" "$init" >/dev/null 2>&1 || true
   docker network rm "$net" >/dev/null 2>&1 || true
 }
@@ -82,4 +83,13 @@ docker restart "vdb-c-$id" >/dev/null
 ready "vdb-c-$id"
 total=$(docker logs "vdb-c-$id" 2>&1 | grep -c '^viscodb: ' || true)
 [ "$total" = "$first" ] || fail "second start reindexed again ($first then $total lines)"
+
+# 5. killed half-way: SIGKILL leaves postmaster.pid with PID 1; the next start must recover
+docker kill -s KILL "vdb-c-$id" >/dev/null
+docker run --rm --user 0 -v "$old:/d" --entrypoint sh "$IMAGE" -c 'head -n 1 /d/pgdata/postmaster.pid' | grep -qx 1 \
+  || fail "SIGKILL left no postmaster.pid naming PID 1 (test does not reproduce the case)"
+docker start "vdb-c-$id" >/dev/null
+ready "vdb-c-$id"
+docker logs "vdb-c-$id" 2>&1 | grep -q '^viscodb: removed a stale postmaster.pid' || fail "stale lock not reported"
+[ "$(q "vdb-c-$id" "select count(*) from t")" -gt 0 ] || fail "data gone after the kill"
 echo "smoke-viscodb: OK ($first database(s) reindexed on the first start)"
