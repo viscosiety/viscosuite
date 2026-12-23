@@ -7,6 +7,17 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+### In short
+- An instance serves the configuration schema of its Frank!Framework again. Release 2.0.5 was built with a
+  Frank!Framework jar without it, so editors and assistants could not check configurations against the schema.
+
+### Fixed
+- **Configuration schema missing (release 2.0.5).** The first own build of Frank!Framework 10.3.0 left out
+  Frank!Doc, and with it `/runtime/iaf/frankdoc/xml/xsd/FrankConfig.xsd` (404). That build is replaced under
+  the same version. The schema now lists the components this runtime carries, no longer those of
+  Frank!Framework modules it does not include. `scripts/ci/check-frankdoc.sh` refuses a runtime war without
+  the schema, in the test job and before publishing.
+
 ## [2.0.5] — 2026-12-20
 
 ### In short
