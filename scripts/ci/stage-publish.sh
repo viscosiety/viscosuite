@@ -18,6 +18,7 @@ for f in viscolink.war viscolink-classes.jar viscolink-pack-health-overlay.zip v
   size=$(stat -c%s "$out/$f" 2>/dev/null || stat -f%z "$out/$f")
   [ "$size" -gt 1000000 ] || [ "$f" = viscolink-classes.jar ] || { echo "stage-publish: $f is $size bytes: a stale stub (run install first)" >&2; exit 1; }
 done
+sh "$(dirname "$0")/check-frankdoc.sh" "$out/viscolink.war"
 ( cd "$out" && sha256sum viscolink.war viscolink-classes.jar viscolink-pack-health-overlay.zip viscostore.war > SHA256SUMS )
 echo "$VERSION" > "$out/VERSION"
 cat "$out/SHA256SUMS"
