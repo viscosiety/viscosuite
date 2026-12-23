@@ -7,6 +7,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.6] — 2026-12-23
+
 ### In short
 - An instance serves the configuration schema of its Frank!Framework again. Release 2.0.5 was built with a
   Frank!Framework jar without it, so editors and assistants could not check configurations against the schema.
