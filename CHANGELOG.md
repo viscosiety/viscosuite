@@ -155,6 +155,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   now travels in the session).
 
 ### Fixed
+- **CI: a runtime without the configuration schema is refused.** `scripts/ci/check-frankdoc.sh` stops the test
+  job and the publish when the Frank!Framework in the war has no `FrankConfig.xsd` to serve, as in release 2.0.5
+  (`/runtime/iaf/frankdoc/xml/xsd/FrankConfig.xsd` answered 404).
 - **viscodb after an unclean shutdown.** A server killed before it finished shutting down leaves
   `postmaster.pid` naming PID 1. The collation check's temporary server took PID 1 (the entrypoint script) for
   a running postmaster and refused to start, on every restart. The check now removes a lock file that names

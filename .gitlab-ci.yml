@@ -140,6 +140,8 @@ test:
     # registered in VISCO-OVERRIDES.md with its version, reason and removal condition.
     - sh scripts/ci/check-overrides.sh
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore,examples/add-on
+    # The runtime must serve Frank!Framework's configuration schema (a build without Frank!Doc answers 404).
+    - sh scripts/ci/check-frankdoc.sh viscolink/target/viscolink-*.war
     - ./mvnw $MAVEN_CLI_OPTS verify -pl viscorunner -Dit.parallel.classes=$IT_PARALLEL_CLASSES -Dit.test=HealthClasspathIT,PackOverlayLayoutIT,DraftRefSwitchIT,SharedJarIsolationIT
     # The licence list (THIRD-PARTY-NOTICES.md): a release tag must ship the list of what it is built from, so the tag
     # pipeline checks it. Everywhere else the list is only written and kept, for release:auto on a release branch
