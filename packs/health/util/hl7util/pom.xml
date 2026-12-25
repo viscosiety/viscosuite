@@ -16,7 +16,7 @@
     </description>
 
     <properties>
-        <hapi.hl7v2.version>2.5.1</hapi.hl7v2.version>
+        <hapi.hl7v2.version>2.6.0</hapi.hl7v2.version>
         <slf4j.version>1.7.36</slf4j.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
