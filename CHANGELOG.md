@@ -10,12 +10,18 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 ### In short
 - ViscoStore and the healthcare pack run on HAPI FHIR 8.12.2 (was 8.12.1), a patch release with bug fixes for
   searches, transactions and value sets. An existing ViscoStore database is used as it is; nothing to do.
+- The forms of ViscoStore's test page accept only their own fields. A crafted form field could reach into
+  Spring's data binding (CVE-2026-59282), and the page opens without a login. The page works as before.
 
 ### Changed
 - ViscoStore and healthcare pack: HAPI FHIR `8.12.1` -> `8.12.2`; FHIR core, Spring and Hibernate versions are
   unchanged, and so is the database schema. From HAPI's notes: a chained search with two or more links no longer
   fails with HAPI-1243 or HAPI-1250; a transaction retried after a version conflict no longer reports a false
   duplicate on a unique combo index (HAPI-2883); batch heartbeat jobs are unscheduled again.
+
+### Security
+- ViscoStore tester UI: `ToBindingInitializer` limits data binding to the settable fields of the form
+  (CVE-2026-59282). Spring's own fix is in Spring Framework 7.0.9; no 6.2 version with it is named in the advisory.
 
 ## [2.0.6] — 2026-12-23
 
