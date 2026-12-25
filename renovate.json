@@ -119,6 +119,18 @@
       "dependencyDashboardApproval": false
     },
     {
+      "description": "HAPI HL7v2 is one version for the healthcare pack, hl7util and the runner's tests: one merge request, never one library at a time. The hand-kept library list moves with it; ViscoForge's pack must follow by hand.",
+      "matchPackageNames": [
+        "/^ca\\.uhn\\.hapi:/"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "groupName": "HAPI HL7v2",
+      "dependencyDashboardApproval": false
+    },
+    {
       "description": "Look Maven versions up on Maven Central itself, not through the repositories the poms name: the caching proxy answers with the version list it last fetched, which gave a Tomcat merge request with three different versions (2026-11-27). Our own artifacts are held, so nothing needs the other repositories.",
       "matchDatasources": [
         "maven"
@@ -153,7 +165,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Release branches (release/M.m from 2.0 on) get one kind of update: a Frank!Framework patch release of the line they build on (10.3.0 -> 10.3.1). Everything else is off there. Merging it starts the next patch release of that line (viscoFoundry docs/ops/release-numbering.md).",
+      "description": "Release branches (release/M.m from 2.0 on) get two kinds of update, both patch releases only: Frank!Framework (10.3.0 -> 10.3.1) and HAPI FHIR (8.12.1 -> 8.12.2). Everything else is off there. A merged one counts as a change for the automatic release of that line (viscoFoundry docs/ops/release-numbering.md). The two rules below switch their packages on WITHOUT matchUpdateTypes: Renovate drops a disabled package before it knows the update type, so a rule that names one never switches it back on.",
       "matchBaseBranches": ["/^release\\//"],
       "enabled": false
     },
@@ -161,10 +173,25 @@
       "description": "The Frank!Framework patch on a release branch: one merge request, proposed 3 days after Frank!Framework's release (the mirror builds it nightly). Check Frank!Framework's release for a newer Ladybug and move that in the same merge request.",
       "matchBaseBranches": ["/^release\\//"],
       "matchPackageNames": ["/^org\\.frankframework[:.]/"],
-      "matchUpdateTypes": ["patch"],
       "enabled": true,
+      "separateMinorPatch": true,
       "groupName": "Frank!Framework patch",
       "dependencyDashboardApproval": false
+    },
+    {
+      "description": "The HAPI FHIR patch on a release branch: store and healthcare pack together. The hand-kept library list (viscorunner/src/test/resources/golden/health-webapp-libs.txt) moves with it, and ViscoForge's pack on the same release branch must follow by hand, merged first.",
+      "matchBaseBranches": ["/^release\\//"],
+      "matchPackageNames": ["/^ca\\.uhn\\.hapi\\.fhir:/"],
+      "enabled": true,
+      "separateMinorPatch": true,
+      "groupName": "HAPI FHIR",
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Never a new minor or major version on a release branch. separateMinorPatch above keeps the patch visible when a newer minor exists too.",
+      "matchBaseBranches": ["/^release\\//"],
+      "matchUpdateTypes": ["minor", "major"],
+      "enabled": false
     }
   ]
 }
