@@ -13,10 +13,10 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 - A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
   add-on builders, `docs/add-ons.md`, lists what an add-on may use; a small open example add-on shows each point
   and is checked on every build.
-- ViscoStore runs on HAPI FHIR 9.0.0 (was 8.12.1), which brings Spring Framework 7, Spring Boot 4 and
+- ViscoStore runs on HAPI FHIR 9.0.1 (was 8.12.1), which brings Spring Framework 7, Spring Boot 4 and
   Hibernate 7. This removes two critical weaknesses in the web framework (CVE-2026-47884, CVE-2026-47890)
   that had no fix on the older line. An existing ViscoStore database needs no migration: it is used as it
-  is. The healthcare pack inside the runtime moves to HAPI FHIR 9.0.0 too, so store and pack stay on one
+  is. The healthcare pack inside the runtime moves to HAPI FHIR 9.0.1 too, so store and pack stay on one
   version.
 - The suite stack's database runs a new image, `viscodb` (PostgreSQL 16 on Ubuntu 24.04, without gosu, as an
   ordinary user from the start). The first start on an existing database reindexes it once. Going back to an
@@ -118,6 +118,10 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   fails with `NoSuchMethodError OgnlContext.<init>`, so OGNL follows Thymeleaf 3.1.7 instead of being pinned.
 
 ### Changed
+- Healthcare pack and `hl7util`: HAPI HL7v2 `2.5.1` -> `2.6.0`, the version ViscoForge's healthcare pack already
+  runs. From HAPI's notes: copying a message no longer changes its Z segments, and a client socket can be given a
+  connect timeout. HAPI's fix for external entities in its XML pre-parser (2.6.1) is not published yet; the pack does
+  not use that pre-parser.
 - Releases of a release line are made by CI: after a Frank!Framework patch, weekly when the line changed, and the
   first release of a new line when Frank!Framework releases a new minor. `THIRD-PARTY-NOTICES.md` is checked on
   release tags only.
