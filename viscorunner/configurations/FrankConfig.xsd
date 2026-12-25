@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Public FrankDoc XSD, should be used within an IDE to validate a configuration. -->
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="10.4.0-20261125.5e30e4cbe">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="10.4.0">
   <xs:element name="Configuration">
     <xs:annotation>
       <xs:documentation>Container of Adapters that belong together.
@@ -1267,8 +1267,21 @@ Generic parameter definition.
 &lt;p&gt;
 A parameter resembles an attribute. However, while attributes get their value at configuration-time,
 parameters get their value at the time of processing the message. Value can be retrieved from the message itself,
-a fixed value, or from the pipelineSession. If this does not result in a value (or if neither of these is specified), a default value
-can be specified. If an XPathExpression, XSLT stylesheet or JSONPathExpression is specified, it will be applied to the message, the value retrieved
+a fixed value, or from the pipelineSession.
+&lt;/p&gt;
+The value can also be retrieved from the MessageContext of the original Message, or from a Message that was stored in the PipeLineSession (such as the &lt;code&gt;originalMessage&lt;/code&gt;).
+&lt;p&gt;
+If this does not result in a value (or if neither of these is specified), a default value can be specified.
+&lt;/p&gt;
+&lt;p&gt;
+ As of version 10.4 of the Frank!Framework, if the PipeLineSession or Message context contain values that share a common prefix ending with a '&lt;code&gt;.&lt;/code&gt;', such as the session keys &lt;code&gt;HttpHeaders.Accept-Encoding&lt;/code&gt;,
+ &lt;code&gt;HttpHeaders.Content-Length&lt;/code&gt;, &lt;code&gt;HttpHeaders.Content-Type&lt;/code&gt; etc, you can treat them like a single value with the key &lt;code&gt;HttpHeaders&lt;/code&gt; that returns a &lt;code&gt;Map&lt;/code&gt;
+ with the keys &lt;code&gt;Accept-Encoding&lt;/code&gt;, &lt;code&gt;Content-Length&lt;/code&gt;, &lt;code&gt;Content-Type&lt;/code&gt; etc.
+ &lt;br/&gt;
+ If the parameter is of type ParameterType#JSON, then the map will be returned as a JSON object. Otherwise, the map will be returned as XML.
+&lt;/p&gt;
+&lt;p&gt;
+If an XPathExpression, XSLT stylesheet or JSONPathExpression is specified, it will be applied to the message, the value retrieved
 from the pipelineSession or the fixed value specified. If the transformation produces no output, the default value
 of the parameter is taken if provided.
 &lt;/p&gt;
@@ -2180,12 +2193,35 @@ In transactional org.frankframework.receivers.Receivers this will keep the row l
 other processes. Because there is no state-change management, everything will happen in a single transaction.
 &lt;/p&gt;
 &lt;p&gt;
+    If your receiver is configured to be non-transactional, then &lt;code&gt;SELECT .... FOR UPDATE&lt;/code&gt; has little effect, and you should configure the org.frankframework.receivers.Receiver
+    with only a single polling-thread to avoid the same message being processed multiple time.
+    &lt;br/&gt;
+    &lt;em&gt;Example&lt;/em&gt;
+    &lt;br/&gt;
+    &lt;pre&gt;&lt;code&gt;&amp;lt;Adapter name=&amp;quot;JdbcStatelessListener&amp;quot;&amp;gt;
+		&amp;lt;!-- Run without transaction, otherwise we cannot update the row in new TX if there's an error and we need to remove it from messages-to-be-processed --&amp;gt;
+		&amp;lt;Receiver name=&amp;quot;JdbcStatelessListener-Receiver&amp;quot; transactionAttribute=&amp;quot;NotSupported&amp;quot; numThreads=&amp;quot;5&amp;quot; numThreadsPolling=&amp;quot;1&amp;quot;&amp;gt;
+			&amp;lt;StatelessJdbcListener
+				selectQuery=&amp;quot;SELECT ...&amp;quot;
+				afterSelectQuery=&amp;quot;UPDATE ... WHERE TKEY=?&amp;quot;
+				afterProcessQuery=&amp;quot;UPDATE ... WHERE TKEY=?&amp;quot;
+			    ... Other properties
+			/&amp;gt;
+		&amp;lt;/Receiver&amp;gt;
+
+		&amp;lt;!-- Pipeline runs in TX so DB actions done in the pipeline-TX should be rolled back on error --&amp;gt;
+		&amp;lt;Pipeline transactionAttribute=&amp;quot;Required&amp;quot;&amp;gt;
+		 ...
+		&amp;lt;/Pipeline&amp;gt;
+	&amp;lt;/Adapter&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;p&gt;
     To prevent the same message being picked up again after the pipeline completes, you should either remove it, or update it so that it no longer matches the &lt;code&gt;SELECT&lt;/code&gt;
     conditions of the query. You can either:
     &lt;ul&gt;
         &lt;li&gt;Use a FixedQuerySender in your pipeline to delete the row&lt;/li&gt;
         &lt;li&gt;Use a #setAfterProcessQuery(String) which is automatically executed when the pipeline finishes&lt;/li&gt;
-        &lt;li&gt;Use a #setAfterSelectQuery(String) which can delete the row immediately after it has been selected and read&lt;/li&gt;
+        &lt;li&gt;Use a #setAfterSelectQuery(String) which can delete or update the row immediately after it has been selected and read&lt;/li&gt;
     &lt;/ul&gt;
 &lt;/p&gt;
 &lt;p&gt;
@@ -2514,6 +2550,44 @@ used when the allowed parameter list has not been set, or set empty.&lt;/strong&
     <xs:attribute name="principalNameClaim" type="xs:string">
       <xs:annotation>
         <xs:documentation>Claim name which specifies the principal name (maps to &lt;code&gt;GetPrincipalPipe&lt;/code&gt;)</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="hmacHeader" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>Header that carries the HMAC signature of the request body, for example &lt;code&gt;X-Hub-Signature-256&lt;/code&gt;.
+Mandatory when &lt;code&gt;authenticationMethod&lt;/code&gt; is &lt;code&gt;HMAC&lt;/code&gt;.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="hmacAlgorithm">
+      <xs:annotation>
+        <xs:documentation>MAC algorithm the calling party signs with. Default: HmacSHA256</xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:union memberTypes="HmacAlgorithmAttributeValuesType variableRef" />
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="hmacEncoding">
+      <xs:annotation>
+        <xs:documentation>Text encoding of the signature in the header. Default: HEX</xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:union memberTypes="SignatureEncodingAttributeValuesType variableRef" />
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="hmacSignaturePrefix" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>Literal prefix the calling party puts before the signature, for example &lt;code&gt;sha256=&lt;/code&gt;.
+The prefix is required to be present and is removed before the signature is decoded.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="hmacSecret" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>Shared secret to verify the signature with. Prefer &lt;code&gt;hmacAuthAlias&lt;/code&gt; over putting the secret in the configuration.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="hmacAuthAlias" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>Alias used to obtain the shared secret to verify the signature with, from the password field.</xs:documentation>
       </xs:annotation>
     </xs:attribute>
     <xs:attribute name="responseType">
@@ -6766,6 +6840,10 @@ You can configure a FrankSender in Larva property files to use the FrankSender t
     &lt;li&gt;When scope is left as default, the receiver and JavaListener are skipped and no transaction is started unless it is set on the adapter's &lt;code&gt;PipeLine&lt;/code&gt;&lt;/li&gt;
     &lt;li&gt;If you do need a transaction and the adapter has a JavaListener that has org.frankframework.receivers.JavaListener#setServiceName(String) defined, you can use the FrankSender with scope &lt;code&gt;JVM&lt;/code&gt;
     and set the &lt;code&gt;target&lt;/code&gt; attribute to the &lt;code&gt;serviceName&lt;/code&gt; attribute of the &lt;code&gt;JavaListener&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;If the adapter has a FrankListener, you can use the FrankSender with scope &lt;code&gt;LISTENER&lt;/code&gt;. Set the &lt;code&gt;target&lt;/code&gt; property to
+    the configuration name and the name of the &lt;code&gt;FrankListener&lt;/code&gt;, separated by a &lt;code&gt;/&lt;/code&gt; character. If the &lt;code&gt;FrankListener&lt;/code&gt; has no name,
+    its name is the name of the adapter. The message then passes through the receiver, so its transaction handling, error storage and message log are applied.
+    This also works when the configuration is stubbed with &lt;code&gt;stub4testtool.configuration=true&lt;/code&gt;, because stubbing keeps receivers with a &lt;code&gt;FrankListener&lt;/code&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/p&gt;
 
@@ -10624,7 +10702,7 @@ http://apache.org/xml/features/validation/schema-full-checking
     <xs:attribute name="warn" type="frankBoolean">
       <xs:annotation>
         <xs:documentation>If set &lt;code&gt;true&lt;/code&gt;, send warnings to logging and console about syntax problems in the configured schema('s).
-Alternatively, warnings can be switched off using suppression properties SuppressKeys#XSD_VALIDATION_WARNINGS_SUPPRESS_KEY, SuppressKeys#XSD_VALIDATION_ERROR_SUPPRESS_KEY and SuppressKeys#XSD_VALIDATION_FATAL_ERROR_SUPPRESS_KEY Default: true</xs:documentation>
+Alternatively, warnings can be switched off using suppression properties SuppressKey#XSD_VALIDATION_WARNINGS, SuppressKey#XSD_VALIDATION_ERROR and SuppressKey#XSD_VALIDATION_FATAL_ERROR Default: true</xs:documentation>
       </xs:annotation>
     </xs:attribute>
     <xs:attribute name="ignoreUnknownNamespaces" type="frankBoolean">
@@ -11269,7 +11347,7 @@ This should call the echoPipe for i=0 until i=10.
       <xs:element name="GetFromSessionPipe">
         <xs:annotation>
           <xs:documentation>Gets the contents of the pipeLineSession by a key specified by
-&lt;code&gt;sessionKey&lt;/code&gt;.</xs:documentation>
+the &lt;code&gt;sessionKey&lt;/code&gt; attribute.</xs:documentation>
         </xs:annotation>
         <xs:complexType>
           <xs:complexContent>
@@ -13225,10 +13303,21 @@ Be aware that memory consumption appears to increase with file size when this at
     </xs:attribute>
     <xs:attribute name="type">
       <xs:annotation>
-        <xs:documentation>&lt;ul&gt;&lt;li&gt;&lt;code&gt;string&lt;/code&gt;: Renders the contents.&lt;/li&gt;&lt;li&gt;&lt;code&gt;map&lt;/code&gt;: Converts a Map&amp;lt;String, String&amp;gt; object to an XML string (&amp;lt;items&amp;gt;&amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;/items&amp;gt;).&lt;/li&gt;&lt;/ul&gt; Default: string</xs:documentation>
+        <xs:documentation>&lt;ul&gt;
+     &lt;li&gt;&lt;code&gt;string&lt;/code&gt;: Renders the contents as string.&lt;/li&gt;
+     &lt;li&gt;
+         &lt;code&gt;map&lt;/code&gt;: Converts a &lt;code&gt;Map&amp;lt;&amp;lt;&amp;gt;String, Object&amp;gt;&lt;/code&gt; to an XML string:
+         &lt;pre&gt;&lt;code&gt;&amp;lt;items&amp;gt;
+  &amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;
+  &amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;
+&amp;lt;/items&amp;gt;&lt;/code&gt;&lt;/pre&gt;.
+     &lt;/li&gt;
+ &lt;/ul&gt;
+ Starting with version 10.4 of the Frank!Framework, it is now easy to get any set of related keys with common prefix from the PipeLineSession as
+ a Map by specifying as session-key name everything before the '&lt;code&gt;.&lt;/code&gt;'. Default: string</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
-        <xs:union memberTypes="ParameterTypeAttributeValuesType variableRef" />
+        <xs:union memberTypes="ValueTypeAttributeValuesType variableRef" />
       </xs:simpleType>
     </xs:attribute>
   </xs:attributeGroup>
@@ -13767,7 +13856,9 @@ Beware that this option can cause spurious NullPointerExceptions due to a race c
   <xs:attributeGroup name="LadybugPipeDeclaredAttributeGroup">
     <xs:attribute name="writeToLog" type="frankBoolean">
       <xs:annotation>
-        <xs:documentation>whether or not to write results to the logfile (testtool4&amp;lt;instance.name&amp;gt;) Default: false</xs:documentation>
+        <xs:documentation>Whether to write results to the logfile.
+The results are logged at INFO level, so make sure the log level is set accordingly.
+You may change the loglevel via the FF! Console under `Logging &gt; Log Settings`. Default: false</xs:documentation>
       </xs:annotation>
     </xs:attribute>
     <xs:attribute name="checkRoles" type="frankBoolean">
@@ -16840,7 +16931,12 @@ When applied as a JDBC parameter, the method setCharacterStream() or setString()
           <xs:documentation>Used for StoredProcedure OUT parameters when the database type is a &lt;code&gt;CURSOR&lt;/code&gt; or java.sql.JDBCType#REF_CURSOR.
 See also org.frankframework.jdbc.StoredProcedureQuerySender.
 &lt;br/&gt;
-DEPRECATED: Type LIST can also be used in larva test to Convert a List to an xml-string (&amp;lt;items&amp;gt;&amp;lt;item&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;item&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;/items&amp;gt;)</xs:documentation>
+DEPRECATED: Type LIST can also be used in larva test to Convert a List to an xml-string (&lt;code&gt;&amp;lt;items&amp;gt;&amp;lt;item&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;item&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;/items&amp;gt;&lt;/code&gt;)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="MAP">
+        <xs:annotation>
+          <xs:documentation>Converts a &lt;code&gt;Map&amp;lt;String, Object&amp;gt;&lt;/code&gt; object to an xml-string (&lt;code&gt;&amp;lt;items&amp;gt;&amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;/items&amp;gt;&lt;/code&gt;)</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="JSON">
@@ -16966,6 +17062,20 @@ If the derived value of the parameter was neither XML nor JSON format then a JSO
       <xs:enumeration value="HEADER" />
       <xs:enumeration value="AUTHROLE" />
       <xs:enumeration value="JWT" />
+      <xs:enumeration value="HMAC" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="HmacAlgorithmAttributeValuesType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="HmacSHA256" />
+      <xs:enumeration value="HmacSHA384" />
+      <xs:enumeration value="HmacSHA512" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SignatureEncodingAttributeValuesType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="HEX" />
+      <xs:enumeration value="BASE64" />
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="HttpEntityTypeAttributeValuesType">
@@ -17762,6 +17872,20 @@ or when decompressing (&lt;code&gt;compress=&amp;quot;false&amp;quot;&lt;/code&g
       <xs:enumeration value="CDATA2TEXT" />
     </xs:restriction>
   </xs:simpleType>
+  <xs:simpleType name="ValueTypeAttributeValuesType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="STRING">
+        <xs:annotation>
+          <xs:documentation>Renders the contents as string</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="MAP">
+        <xs:annotation>
+          <xs:documentation>Converts a &lt;code&gt;Map&amp;lt;String, Object&amp;gt;&lt;/code&gt; object to an xml-string (&lt;code&gt;&amp;lt;items&amp;gt;&amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;item name='...'&amp;gt;...&amp;lt;/item&amp;gt;&amp;lt;/items&amp;gt;&lt;/code&gt;)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
   <xs:simpleType name="AlgorithmAttributeValuesType">
     <xs:restriction base="xs:string">
       <xs:enumeration value="MD5" />
@@ -18473,7 +18597,7 @@ http://apache.org/xml/features/validation/schema-full-checking
   <xs:attribute name="warn" type="frankBoolean">
     <xs:annotation>
       <xs:documentation>If set &lt;code&gt;true&lt;/code&gt;, send warnings to logging and console about syntax problems in the configured schema('s).
-Alternatively, warnings can be switched off using suppression properties SuppressKeys#XSD_VALIDATION_WARNINGS_SUPPRESS_KEY, SuppressKeys#XSD_VALIDATION_ERROR_SUPPRESS_KEY and SuppressKeys#XSD_VALIDATION_FATAL_ERROR_SUPPRESS_KEY Default: true</xs:documentation>
+Alternatively, warnings can be switched off using suppression properties SuppressKey#XSD_VALIDATION_WARNINGS, SuppressKey#XSD_VALIDATION_ERROR and SuppressKey#XSD_VALIDATION_FATAL_ERROR Default: true</xs:documentation>
     </xs:annotation>
   </xs:attribute>
   <xs:attribute name="ignoreCaching" type="frankBoolean">
