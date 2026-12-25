@@ -209,15 +209,19 @@ class ConsoleEndpointRolesIT {
         }
     }
 
+    /** Since Frank!Framework 10.4 the console itself reserves the upload for IbisTester. */
     @Test
-    void anAllowedRoleReachesTheLiquibaseUpload() throws Exception {
-        for (String user : List.of("admin", "tester", "dataadmin")) {
-            for (String prefix : List.of("/runtime", "/viscolink")) {
+    void onlyATesterReachesTheLiquibaseUpload() throws Exception {
+        for (String prefix : List.of("/runtime", "/viscolink")) {
+            for (String user : List.of("admin", "dataadmin")) {
                 HttpResponse<String> r = uploadChangelog(prefix + "/iaf/api/jdbc/liquibase", user);
                 l.log(user + " POST " + prefix + " liquibase: " + r.statusCode() + " " + abbreviated(r.body()));
-                assertNotEquals(403, r.statusCode(), user + " on " + prefix + ": " + abbreviated(r.body()));
-                assertTrue(r.statusCode() != 401, user + " on " + prefix);
+                assertEquals(403, r.statusCode(), user + " on " + prefix + ": " + abbreviated(r.body()));
             }
+            HttpResponse<String> r = uploadChangelog(prefix + "/iaf/api/jdbc/liquibase", "tester");
+            l.log("tester POST " + prefix + " liquibase: " + r.statusCode() + " " + abbreviated(r.body()));
+            assertNotEquals(403, r.statusCode(), "tester on " + prefix + ": " + abbreviated(r.body()));
+            assertNotEquals(401, r.statusCode(), "tester on " + prefix);
         }
     }
 

@@ -18,7 +18,7 @@
         <!-- Dependencies Versions -->
         <spring.ai.version>2.0.2</spring.ai.version>
         <awaitility.version>4.3.0</awaitility.version>
-        <micrometer.version>1.16.8</micrometer.version>
+        <micrometer.version>1.16.10</micrometer.version>
         <commons.logging.version>1.3.5</commons.logging.version>
         <!-- The HAPI 9.0.0 parent manages 42.7.14; stay on the version the store already shipped. -->
         <postgresql_version>42.7.15</postgresql_version>
@@ -27,6 +27,13 @@
              with NoSuchMethodError Context.addServletMapping. Same version as the runtime image's Tomcat.
              Only the tests and `java -jar` use the embedded server. -->
         <tomcat_embed_version>11.0.30</tomcat_embed_version>
+        <!-- Security fix over the HAPI 9.0.1 parent's Spring Boot 4.0.9 and Spring Framework 7.0.10:
+             CVE-2026-59414 (authorization bypass through path normalization) is fixed in Spring Boot 4.0.10.
+             4.0.11 manages Spring Framework 7.0.12, Spring Security 7.0.10 and Micrometer 1.16.10. Delete these
+             three once the parent is on 4.0.10 or newer. -->
+        <spring_boot_version>4.0.11</spring_boot_version>
+        <spring_version>7.0.12</spring_version>
+        <spring_framework_bom_version>7.0.12</spring_framework_bom_version>
         <!-- Security fixes over the HAPI 9.0.0 parent's pins (scan 2026-12-12):
              log4j-api 2.24.1 -> 2.25.5 (follows log4j-to-slf4j);
              OGNL 3.3.4 -> 3.4.17 through Thymeleaf 3.1.7 (OGNL 3.4 breaks Thymeleaf 3.1.5 with
