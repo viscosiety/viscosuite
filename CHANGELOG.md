@@ -7,6 +7,16 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+### In short
+- ViscoStore and the healthcare pack run on HAPI FHIR 8.12.2 (was 8.12.1), a patch release with bug fixes for
+  searches, transactions and value sets. An existing ViscoStore database is used as it is; nothing to do.
+
+### Changed
+- ViscoStore and healthcare pack: HAPI FHIR `8.12.1` -> `8.12.2`; FHIR core, Spring and Hibernate versions are
+  unchanged, and so is the database schema. From HAPI's notes: a chained search with two or more links no longer
+  fails with HAPI-1243 or HAPI-1250; a transaction retried after a version conflict no longer reports a false
+  duplicate on a unique combo index (HAPI-2883); batch heartbeat jobs are unscheduled again.
+
 ## [2.0.6] — 2026-12-23
 
 ### In short

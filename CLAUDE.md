@@ -83,7 +83,7 @@ Jar `viscolink-pack-health` plus the overlay zip that carries it into the image.
 5. The stylesheet maps MSH → MessageHeader, PID → Patient, PV1 → Encounter into a FHIR R4 transaction Bundle; `FhirValidatorPipe` validates it and the adapter POSTs it to ViscoStore
 
 ### viscostore (HAPI FHIR JPA Server WAR)
-A full HAPI FHIR JPA Server 8.12.1 for persistent FHIR R4 storage, deployed at `/viscostore` (a fork of hapi-fhir-jpaserver-starter, see "Bumping the store's HAPI").
+A full HAPI FHIR JPA Server 8.12.2 for persistent FHIR R4 storage, deployed at `/viscostore` (a fork of hapi-fhir-jpaserver-starter, see "Bumping the store's HAPI").
 
 Key endpoints:
 - FHIR REST API: `/viscostore/fhir`
