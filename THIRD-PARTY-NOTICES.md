@@ -20,21 +20,21 @@ mark parts under different licences. See also `NOTICE`.
 | com.eclipsesource.j2v8:j2v8_win32_x86 | 4.6.0 | EPL-1.0 |
 | com.eclipsesource.j2v8:j2v8_win32_x86_64 | 4.6.0 | EPL-1.0 |
 | com.ethlo.time:itu | 1.17.0 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-annotations | 2.22 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-annotations | 2.23 | Apache-2.0 |
 | com.fasterxml.jackson.core:jackson-core | 2.21.2 | Apache-2.0 |
 | com.fasterxml.jackson.core:jackson-core | 2.22.1 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-core | 2.22.4 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-core | 2.23.1 | Apache-2.0 |
 | com.fasterxml.jackson.core:jackson-databind | 2.21.2 | Apache-2.0 |
-| com.fasterxml.jackson.core:jackson-databind | 2.22.4 | Apache-2.0 |
-| com.fasterxml.jackson.dataformat:jackson-dataformat-csv | 2.22.4 | Apache-2.0 |
-| com.fasterxml.jackson.dataformat:jackson-dataformat-properties | 2.22.4 | Apache-2.0 |
-| com.fasterxml.jackson.dataformat:jackson-dataformat-yaml | 2.22.4 | Apache-2.0 |
-| com.fasterxml.jackson.datatype:jackson-datatype-jsr310 | 2.22.4 | Apache-2.0 |
+| com.fasterxml.jackson.core:jackson-databind | 2.23.1 | Apache-2.0 |
+| com.fasterxml.jackson.dataformat:jackson-dataformat-csv | 2.23.1 | Apache-2.0 |
+| com.fasterxml.jackson.dataformat:jackson-dataformat-properties | 2.23.1 | Apache-2.0 |
+| com.fasterxml.jackson.dataformat:jackson-dataformat-yaml | 2.23.1 | Apache-2.0 |
+| com.fasterxml.jackson.datatype:jackson-datatype-jsr310 | 2.23.1 | Apache-2.0 |
 | com.fasterxml.woodstox:woodstox-core | 7.3.0 | Apache-2.0 |
 | com.fasterxml:classmate | 1.7.1 | Apache-2.0 |
 | com.github.ben-manes.caffeine:caffeine | 3.1.8 | Apache-2.0 |
 | com.github.erosb:everit-json-schema | 1.14.6 | Apache-2.0 |
-| com.github.mwiede:jsch | 2.28.8 | BSD-3-Clause AND ISC |
+| com.github.mwiede:jsch | 2.28.9 | BSD-3-Clause AND ISC |
 | com.github.stephenc.jcip:jcip-annotations | 1.0-1 | Apache-2.0 |
 | com.github.zafarkhaja:java-semver | 0.10.2 | MIT |
 | com.google.code.gson:gson | 2.12.0 | Apache-2.0 |
@@ -43,7 +43,7 @@ mark parts under different licences. See also `NOTICE`.
 | com.google.guava:failureaccess | 1.0.3 | Apache-2.0 |
 | com.google.guava:guava | 33.8.0-jre | Apache-2.0 |
 | com.google.protobuf:protobuf-java-util | 4.36.2 | BSD-3-Clause |
-| com.google.protobuf:protobuf-java | 4.36.2 | BSD-3-Clause |
+| com.google.protobuf:protobuf-java | 4.37.0 | BSD-3-Clause |
 | com.google.re2j:re2j | 1.7 | BSD-3-Clause |
 | com.googlecode.javaewah:JavaEWAH | 1.2.3 | Apache-2.0 |
 | com.h2database:h2 | 2.4.240 | (MPL-2.0 OR EPL-1.0) |
@@ -63,17 +63,17 @@ mark parts under different licences. See also `NOTICE`.
 | com.lihaoyi:sourcecode_2.13 | 0.2.1 | MIT |
 | com.lihaoyi:ujson_2.13 | 1.2.0 | MIT |
 | com.lihaoyi:upickle-core_2.13 | 1.2.0 | MIT |
-| com.microsoft.azure:msal4j | 1.26.0 | MIT |
+| com.microsoft.azure:msal4j | 1.26.1 | MIT |
 | com.networknt:json-schema-validator | 3.0.9 | Apache-2.0 |
 | com.nimbusds:content-type | 2.3 | Apache-2.0 |
 | com.nimbusds:lang-tag | 1.7 | Apache-2.0 |
-| com.nimbusds:nimbus-jose-jwt | 10.10 | Apache-2.0 |
-| com.nimbusds:oauth2-oidc-sdk | 11.39 | Apache-2.0 |
+| com.nimbusds:nimbus-jose-jwt | 10.11.1 | Apache-2.0 |
+| com.nimbusds:oauth2-oidc-sdk | 11.39.1 | Apache-2.0 |
 | com.opencsv:opencsv | 5.11.2 | Apache-2.0 |
 | com.rackspace.eclipse.webtools.sourceediting:org.eclipse.wst.xml.xpath2.processor | 2.1.100 | EPL-1.0 |
 | com.sendgrid:java-http-client | 4.5.0 | MIT |
 | com.sendgrid:sendgrid-java | 4.10.3 | MIT |
-| com.sun.istack:istack-commons-runtime | 4.1.2 | BSD-3-Clause |
+| com.sun.istack:istack-commons-runtime | 4.1.3 | BSD-3-Clause |
 | com.sun.xml.bind.jaxb:isorelax | 20090621 | MIT |
 | com.sun.xml.messaging.saaj:saaj-impl | 3.0.6 | BSD-3-Clause |
 | com.sun.xml.stream:sjsxp | 1.0.2 | (CDDL-1.0 OR GPL-2.0-only) |
@@ -115,13 +115,13 @@ mark parts under different licences. See also `NOTICE`.
 | io.fabric8:kubernetes-model-storageclass | 8.0.0 | Apache-2.0 |
 | io.fabric8:zjsonpatch | 8.0.0 | Apache-2.0 |
 | io.github.classgraph:classgraph | 4.8.184 | MIT |
-| io.micrometer:micrometer-commons | 1.17.2 | Apache-2.0 |
-| io.micrometer:micrometer-core | 1.17.2 | Apache-2.0 |
-| io.micrometer:micrometer-observation | 1.17.2 | Apache-2.0 |
-| io.micrometer:micrometer-registry-influx | 1.17.2 | Apache-2.0 |
-| io.micrometer:micrometer-registry-kairos | 1.17.2 | Apache-2.0 |
-| io.micrometer:micrometer-registry-prometheus | 1.17.2 | Apache-2.0 |
-| io.micrometer:micrometer-registry-statsd | 1.17.2 | Apache-2.0 |
+| io.micrometer:micrometer-commons | 1.18.0 | Apache-2.0 |
+| io.micrometer:micrometer-core | 1.18.0 | Apache-2.0 |
+| io.micrometer:micrometer-observation | 1.18.0 | Apache-2.0 |
+| io.micrometer:micrometer-registry-influx | 1.18.0 | Apache-2.0 |
+| io.micrometer:micrometer-registry-kairos | 1.18.0 | Apache-2.0 |
+| io.micrometer:micrometer-registry-prometheus | 1.18.0 | Apache-2.0 |
+| io.micrometer:micrometer-registry-statsd | 1.18.0 | Apache-2.0 |
 | io.netty:netty-buffer | 4.2.19.Final | Apache-2.0 |
 | io.netty:netty-codec-base | 4.2.19.Final | Apache-2.0 |
 | io.netty:netty-codec-classes-quic | 4.2.19.Final | Apache-2.0 |
@@ -143,17 +143,17 @@ mark parts under different licences. See also `NOTICE`.
 | io.netty:netty-transport-native-kqueue | 4.2.19.Final | Apache-2.0 |
 | io.netty:netty-transport-native-unix-common | 4.2.19.Final | Apache-2.0 |
 | io.netty:netty-transport | 4.2.19.Final | Apache-2.0 |
-| io.opentelemetry.proto:opentelemetry-proto | 1.9.0-alpha | Apache-2.0 |
+| io.opentelemetry.proto:opentelemetry-proto | 1.11.1-alpha | Apache-2.0 |
 | io.opentelemetry:opentelemetry-api | 1.67.0 | Apache-2.0 |
 | io.opentelemetry:opentelemetry-common | 1.67.0 | Apache-2.0 |
 | io.opentelemetry:opentelemetry-context | 1.67.0 | Apache-2.0 |
-| io.projectreactor:reactor-core | 3.8.8 | Apache-2.0 |
-| io.prometheus:prometheus-metrics-config | 1.7.0 | Apache-2.0 |
-| io.prometheus:prometheus-metrics-core | 1.7.0 | Apache-2.0 |
-| io.prometheus:prometheus-metrics-exposition-formats | 1.7.0 | Apache-2.0 |
-| io.prometheus:prometheus-metrics-exposition-textformats | 1.7.0 | Apache-2.0 |
-| io.prometheus:prometheus-metrics-model | 1.7.0 | Apache-2.0 |
-| io.prometheus:prometheus-metrics-tracer-common | 1.7.0 | Apache-2.0 |
+| io.projectreactor:reactor-core | 3.9.0 | Apache-2.0 |
+| io.prometheus:prometheus-metrics-config | 1.10.0 | Apache-2.0 |
+| io.prometheus:prometheus-metrics-core | 1.10.0 | Apache-2.0 |
+| io.prometheus:prometheus-metrics-exposition-formats | 1.10.0 | Apache-2.0 |
+| io.prometheus:prometheus-metrics-exposition-textformats | 1.10.0 | Apache-2.0 |
+| io.prometheus:prometheus-metrics-model | 1.10.0 | Apache-2.0 |
+| io.prometheus:prometheus-metrics-tracer-common | 1.10.0 | Apache-2.0 |
 | io.reactivex.rxjava3:rxjava | 3.1.12 | Apache-2.0 |
 | io.smallrye.common:smallrye-common-annotation | 2.14.0 | Apache-2.0 |
 | io.smallrye.common:smallrye-common-constraint | 2.14.0 | Apache-2.0 |
@@ -163,12 +163,12 @@ mark parts under different licences. See also `NOTICE`.
 | io.smallrye.common:smallrye-common-net | 2.4.0 | Apache-2.0 |
 | io.smallrye.common:smallrye-common-os | 2.4.0 | Apache-2.0 |
 | io.smallrye.common:smallrye-common-ref | 2.4.0 | Apache-2.0 |
-| io.swagger.core.v3:swagger-annotations-jakarta | 2.2.55 | Apache-2.0 |
-| io.swagger.core.v3:swagger-core-jakarta | 2.2.55 | Apache-2.0 |
-| io.swagger.core.v3:swagger-models-jakarta | 2.2.55 | Apache-2.0 |
-| io.swagger.parser.v3:swagger-parser-core | 2.1.48 | Apache-2.0 |
-| io.swagger.parser.v3:swagger-parser-safe-url-resolver | 2.1.48 | Apache-2.0 |
-| io.swagger.parser.v3:swagger-parser-v3 | 2.1.48 | Apache-2.0 |
+| io.swagger.core.v3:swagger-annotations-jakarta | 2.2.56 | Apache-2.0 |
+| io.swagger.core.v3:swagger-core-jakarta | 2.2.56 | Apache-2.0 |
+| io.swagger.core.v3:swagger-models-jakarta | 2.2.56 | Apache-2.0 |
+| io.swagger.parser.v3:swagger-parser-core | 2.1.49 | Apache-2.0 |
+| io.swagger.parser.v3:swagger-parser-safe-url-resolver | 2.1.49 | Apache-2.0 |
+| io.swagger.parser.v3:swagger-parser-v3 | 2.1.49 | Apache-2.0 |
 | io.vertx:vertx-auth-common | 5.2.0 | (Apache-2.0 OR EPL-1.0) |
 | io.vertx:vertx-core-logging | 5.2.0 | (Apache-2.0 OR EPL-2.0) |
 | io.vertx:vertx-core | 5.2.0 | (Apache-2.0 OR EPL-2.0) |
@@ -186,9 +186,9 @@ mark parts under different licences. See also `NOTICE`.
 | jakarta.mail:jakarta.mail-api | 2.1.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
 | jakarta.resource:jakarta.resource-api | 2.1.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
 | jakarta.servlet.jsp:jakarta.servlet.jsp-api | 3.1.1 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| jakarta.validation:jakarta.validation-api | 3.0.2 | Apache-2.0 |
+| jakarta.validation:jakarta.validation-api | 3.1.1 | Apache-2.0 |
 | jakarta.ws.rs:jakarta.ws.rs-api | 4.0.0 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| jakarta.xml.bind:jakarta.xml.bind-api | 4.0.5 | BSD-3-Clause |
+| jakarta.xml.bind:jakarta.xml.bind-api | 4.0.6 | BSD-3-Clause |
 | jakarta.xml.soap:jakarta.xml.soap-api | 3.0.2 | BSD-3-Clause |
 | jakarta.xml.ws:jakarta.xml.ws-api | 4.0.3 | BSD-3-Clause |
 | jcifs:jcifs | 1.3.17 | LGPL-2.1-only |
@@ -212,18 +212,18 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.commons:commons-jexl3 | 3.7.1 | Apache-2.0 |
 | org.apache.commons:commons-lang3 | 3.22.0 | Apache-2.0 |
 | org.apache.commons:commons-pool2 | 2.13.1 | Apache-2.0 |
-| org.apache.commons:commons-secure-xml | 1.1.0 | Apache-2.0 |
+| org.apache.commons:commons-secure-xml | 1.1.1 | Apache-2.0 |
 | org.apache.commons:commons-text | 1.15.0 | Apache-2.0 |
-| org.apache.cxf:cxf-core | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-bindings-soap | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-bindings-xml | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-databinding-jaxb | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-frontend-jaxws | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-frontend-simple | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-transports-http | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-ws-addr | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-ws-policy | 4.2.4 | Apache-2.0 |
-| org.apache.cxf:cxf-rt-wsdl | 4.2.4 | Apache-2.0 |
+| org.apache.cxf:cxf-core | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-bindings-soap | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-bindings-xml | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-databinding-jaxb | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-frontend-jaxws | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-frontend-simple | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-transports-http | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-ws-addr | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-ws-policy | 4.2.5 | Apache-2.0 |
+| org.apache.cxf:cxf-rt-wsdl | 4.2.5 | Apache-2.0 |
 | org.apache.httpcomponents:httpclient | 4.5.14 | Apache-2.0 |
 | org.apache.httpcomponents:httpcore | 4.4.16 | Apache-2.0 |
 | org.apache.httpcomponents:httpmime | 4.5.14 | Apache-2.0 |
@@ -235,30 +235,30 @@ mark parts under different licences. See also `NOTICE`.
 | org.apache.logging.log4j:log4j-layout-template-json | 2.26.1 | Apache-2.0 |
 | org.apache.logging.log4j:log4j-slf4j2-impl | 2.26.1 | Apache-2.0 |
 | org.apache.logging.log4j:log4j-web | 2.25.3 | Apache-2.0 |
-| org.apache.maven:maven-artifact | 3.10.0 | Apache-2.0 |
+| org.apache.maven:maven-artifact | 3.10.3 | Apache-2.0 |
 | org.apache.neethi:neethi | 3.2.4 | Apache-2.0 |
-| org.apache.qpid:protonj2-client | 1.5.0 | Apache-2.0 |
-| org.apache.qpid:protonj2 | 1.5.0 | Apache-2.0 |
+| org.apache.qpid:protonj2-client | 1.6.0 | Apache-2.0 |
+| org.apache.qpid:protonj2 | 1.6.0 | Apache-2.0 |
 | org.apache.santuario:xmlsec | 4.0.4 | Apache-2.0 |
-| org.apache.tika:tika-core | 4.2.0 | Apache-2.0 |
-| org.apache.tomcat:tomcat-dbcp | 11.0.29 | Apache-2.0 |
-| org.apache.tomcat:tomcat-juli | 11.0.29 | Apache-2.0 |
+| org.apache.tika:tika-core | 4.3.0 | Apache-2.0 |
+| org.apache.tomcat:tomcat-dbcp | 11.0.30 | Apache-2.0 |
+| org.apache.tomcat:tomcat-juli | 11.0.30 | Apache-2.0 |
 | org.apache.ws.xmlschema:xmlschema-core | 2.3.3 | Apache-2.0 |
-| org.apache.wss4j:wss4j-ws-security-common | 4.0.2 | Apache-2.0 |
-| org.apache.wss4j:wss4j-ws-security-dom | 4.0.2 | Apache-2.0 |
+| org.apache.wss4j:wss4j-ws-security-common | 4.0.3 | Apache-2.0 |
+| org.apache.wss4j:wss4j-ws-security-dom | 4.0.3 | Apache-2.0 |
 | org.apache.xmlbeans:xmlbeans | 5.4.1 | Apache-2.0 |
 | org.aspectj:aspectjlib | 1.6.2 | EPL-1.0 |
 | org.aspectj:aspectjweaver | 1.9.27 | EPL-2.0 |
-| org.bouncycastle:bcpg-jdk18on | 1.86 | (MIT AND Apache-2.0) |
-| org.bouncycastle:bcpkix-jdk18on | 1.86 | MIT |
-| org.bouncycastle:bcprov-jdk18on | 1.86 | MIT |
-| org.bouncycastle:bcutil-jdk18on | 1.86 | MIT |
+| org.bouncycastle:bcpg-jdk18on | 1.87 | (MIT AND Apache-2.0) |
+| org.bouncycastle:bcpkix-jdk18on | 1.87 | MIT |
+| org.bouncycastle:bcprov-jdk18on | 1.87 | MIT |
+| org.bouncycastle:bcutil-jdk18on | 1.87 | MIT |
 | org.checkerframework:checker-qual | 3.37.0 | MIT |
-| org.codehaus.plexus:plexus-utils | 3.6.2 | Apache-2.0 |
+| org.codehaus.plexus:plexus-utils | 3.7.0 | Apache-2.0 |
 | org.codehaus.woodstox:stax2-api | 4.3.2 | BSD-2-Clause |
-| org.commonmark:commonmark-ext-gfm-strikethrough | 0.31.0 | BSD-2-Clause |
-| org.commonmark:commonmark-ext-gfm-tables | 0.31.0 | BSD-2-Clause |
-| org.commonmark:commonmark | 0.31.0 | BSD-2-Clause |
+| org.commonmark:commonmark-ext-gfm-strikethrough | 0.33.0 | BSD-2-Clause |
+| org.commonmark:commonmark-ext-gfm-tables | 0.33.0 | BSD-2-Clause |
+| org.commonmark:commonmark | 0.33.0 | BSD-2-Clause |
 | org.cryptacular:cryptacular | 1.3.0 | (Apache-2.0 OR LGPL-3.0-only) |
 | org.eclipse.angus:angus-activation | 2.0.3 | BSD-3-Clause |
 | org.eclipse.angus:angus-core | 2.0.5 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR BSD-3-Clause) |
@@ -270,38 +270,38 @@ mark parts under different licences. See also `NOTICE`.
 | org.eclipse.jgit:org.eclipse.jgit | 7.1.1.202505221757-r | BSD-3-Clause |
 | org.eclipse.microprofile.reactive-streams-operators:microprofile-reactive-streams-operators-api | 3.0.1 | Apache-2.0 |
 | org.eclipse.paho:org.eclipse.paho.client.mqttv3 | 1.2.5 | EPL-2.0 |
-| org.frankframework:credentialprovider | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-commons | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-console-backend | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-console-frontend | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-core | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-dbms | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-filesystem | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-kubernetes | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-ladybug-common | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-ladybug-debugger | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-larva | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-management-gateway | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-messaging | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:frankframework-security | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.frankframework:property-expression-evaluator | 10.4.0-20261125.5e30e4cbe | Apache-2.0 |
-| org.glassfish.jaxb:jaxb-core | 4.0.9 | BSD-3-Clause |
-| org.glassfish.jaxb:jaxb-runtime | 4.0.9 | BSD-3-Clause |
-| org.glassfish.jaxb:txw2 | 4.0.9 | BSD-3-Clause |
+| org.frankframework:credentialprovider | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-commons | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-console-backend | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-console-frontend | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-core | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-dbms | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-filesystem | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-kubernetes | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-ladybug-common | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-ladybug-debugger | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-larva | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-management-gateway | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-messaging | 10.4.0 | Apache-2.0 |
+| org.frankframework:frankframework-security | 10.4.0 | Apache-2.0 |
+| org.frankframework:property-expression-evaluator | 10.4.0 | Apache-2.0 |
+| org.glassfish.jaxb:jaxb-core | 4.0.10 | BSD-3-Clause |
+| org.glassfish.jaxb:jaxb-runtime | 4.0.10 | BSD-3-Clause |
+| org.glassfish.jaxb:txw2 | 4.0.10 | BSD-3-Clause |
 | org.glassfish:jakarta.json | 2.0.1 | (EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0) |
-| org.graalvm.js:js-language | 25.5.5.0.3 | (UPL-1.0 AND MIT) |
-| org.graalvm.js:js-scriptengine | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.polyglot:polyglot | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.regex:regex | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.sdk:collections | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.sdk:jniutils | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.sdk:nativeimage | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.sdk:word | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.shadowed:icu4j | 25.5.5.0.3 | Unicode-3.0 |
-| org.graalvm.shadowed:xz | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.truffle:truffle-api | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.truffle:truffle-compiler | 25.5.5.0.3 | UPL-1.0 |
-| org.graalvm.truffle:truffle-runtime | 25.5.5.0.3 | UPL-1.0 |
+| org.graalvm.js:js-language | 25.6.5.1 | (UPL-1.0 AND MIT) |
+| org.graalvm.js:js-scriptengine | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.polyglot:polyglot | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.regex:regex | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.sdk:collections | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.sdk:jniutils | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.sdk:nativeimage | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.sdk:word | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.shadowed:icu4j | 25.6.5.1 | Unicode-3.0 |
+| org.graalvm.shadowed:xz | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.truffle:truffle-api | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.truffle:truffle-compiler | 25.6.5.1 | UPL-1.0 |
+| org.graalvm.truffle:truffle-runtime | 25.6.5.1 | UPL-1.0 |
 | org.hdrhistogram:HdrHistogram | 2.2.2 | (CC0-1.0 OR BSD-2-Clause) |
 | org.hibernate.validator:hibernate-validator | 9.1.5.Final | Apache-2.0 |
 | org.ibissource:ibis-echo2 | 2.0.5-20250211.112303 | Apache-2.0 |
@@ -336,11 +336,11 @@ mark parts under different licences. See also `NOTICE`.
 | org.jvnet.staxex:stax-ex | 2.1.0 | BSD-3-Clause |
 | org.liquibase:liquibase-core | 4.33.0 | Apache-2.0 |
 | org.messaginghub:pooled-jms | 3.2.6 | Apache-2.0 |
-| org.mongodb:bson-record-codec | 5.14.0 | Apache-2.0 |
-| org.mongodb:bson | 5.14.0 | Apache-2.0 |
-| org.mongodb:mongodb-driver-core | 5.14.0 | Apache-2.0 |
-| org.mongodb:mongodb-driver-sync | 5.14.0 | Apache-2.0 |
-| org.ow2.asm:asm | 9.10.1 | BSD-3-Clause |
+| org.mongodb:bson-record-codec | 5.17.0 | Apache-2.0 |
+| org.mongodb:bson | 5.17.0 | Apache-2.0 |
+| org.mongodb:mongodb-driver-core | 5.17.0 | Apache-2.0 |
+| org.mongodb:mongodb-driver-sync | 5.17.0 | Apache-2.0 |
+| org.ow2.asm:asm | 9.11.1 | BSD-3-Clause |
 | org.pf4j:pf4j | 3.16.1 | Apache-2.0 |
 | org.quartz-scheduler:quartz | 2.5.2 | Apache-2.0 |
 | org.reactivestreams:reactive-streams | 1.0.4 | MIT-0 |
@@ -351,58 +351,58 @@ mark parts under different licences. See also `NOTICE`.
 | org.snakeyaml:snakeyaml-engine | 3.0.1 | Apache-2.0 |
 | org.springdoc:springdoc-openapi-starter-common | 3.2.0 | Apache-2.0 |
 | org.springdoc:springdoc-openapi-starter-webmvc-api | 3.2.0 | Apache-2.0 |
-| org.springframework.boot:spring-boot-autoconfigure | 4.1.2 | Apache-2.0 |
+| org.springframework.boot:spring-boot-autoconfigure | 4.2.0 | Apache-2.0 |
 | org.springframework.boot:spring-boot-http-converter | 4.1.2 | Apache-2.0 |
 | org.springframework.boot:spring-boot-jackson | 4.1.2 | Apache-2.0 |
-| org.springframework.boot:spring-boot-security | 4.1.2 | Apache-2.0 |
+| org.springframework.boot:spring-boot-security | 4.2.0 | Apache-2.0 |
 | org.springframework.boot:spring-boot-servlet | 4.1.2 | Apache-2.0 |
-| org.springframework.boot:spring-boot-starter-security | 4.1.2 | Apache-2.0 |
-| org.springframework.boot:spring-boot-starter | 4.1.2 | Apache-2.0 |
+| org.springframework.boot:spring-boot-starter-security | 4.2.0 | Apache-2.0 |
+| org.springframework.boot:spring-boot-starter | 4.2.0 | Apache-2.0 |
 | org.springframework.boot:spring-boot-validation | 4.1.2 | Apache-2.0 |
 | org.springframework.boot:spring-boot-web-server | 4.1.2 | Apache-2.0 |
 | org.springframework.boot:spring-boot-webmvc | 4.1.2 | Apache-2.0 |
-| org.springframework.boot:spring-boot | 4.1.2 | Apache-2.0 |
-| org.springframework.integration:spring-integration-core | 7.1.2 | Apache-2.0 |
-| org.springframework.integration:spring-integration-hazelcast | 7.1.2 | Apache-2.0 |
-| org.springframework.integration:spring-integration-http | 7.1.2 | Apache-2.0 |
-| org.springframework.ldap:spring-ldap-core | 4.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-config | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-core | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-crypto | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-ldap | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-oauth2-client | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-oauth2-core | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-oauth2-jose | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-oauth2-resource-server | 7.1.2 | Apache-2.0 |
-| org.springframework.security:spring-security-web | 7.1.2 | Apache-2.0 |
-| org.springframework:spring-aop | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-beans | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-context-support | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-context | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-core | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-expression | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-jdbc | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-jms | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-messaging | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-tx | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-web | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-webmvc | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-websocket | 7.0.10 | Apache-2.0 |
-| org.wearefrank:ladybug-backend-springmvc | 4.1-20261105.111401 | Apache-2.0 |
-| org.wearefrank:ladybug-common | 4.1-20261105.111401 | Apache-2.0 |
-| org.wearefrank:ladybug-frontend-servlet | 4.1-20261105.111401 | Apache-2.0 |
-| org.wearefrank:ladybug-frontend | 4.1-20261105.111401 | Apache-2.0 |
+| org.springframework.boot:spring-boot | 4.2.0 | Apache-2.0 |
+| org.springframework.integration:spring-integration-core | 7.2.0 | Apache-2.0 |
+| org.springframework.integration:spring-integration-hazelcast | 7.2.0 | Apache-2.0 |
+| org.springframework.integration:spring-integration-http | 7.2.0 | Apache-2.0 |
+| org.springframework.ldap:spring-ldap-core | 4.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-config | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-core | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-crypto | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-ldap | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-oauth2-client | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-oauth2-core | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-oauth2-jose | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-oauth2-resource-server | 7.2.0 | Apache-2.0 |
+| org.springframework.security:spring-security-web | 7.2.0 | Apache-2.0 |
+| org.springframework:spring-aop | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-beans | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-context-support | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-context | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-core | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-expression | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-jdbc | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-jms | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-messaging | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-tx | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-web | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-webmvc | 7.0.11 | Apache-2.0 |
+| org.springframework:spring-websocket | 7.0.11 | Apache-2.0 |
+| org.wearefrank:ladybug-backend-springmvc | 4.1-20261208.175330 | Apache-2.0 |
+| org.wearefrank:ladybug-common | 4.1-20261208.175330 | Apache-2.0 |
+| org.wearefrank:ladybug-frontend-servlet | 4.1-20261208.175330 | Apache-2.0 |
+| org.wearefrank:ladybug-frontend | 4.1-20261208.175330 | Apache-2.0 |
 | org.wildfly.common:wildfly-common | 2.0.1 | Apache-2.0 |
 | org.xmlunit:xmlunit-core | 2.14.0 | Apache-2.0 |
 | org.xmlunit:xmlunit-legacy | 2.14.0 | BSD-3-Clause |
 | org.yaml:snakeyaml | 2.7 | Apache-2.0 |
 | tools.jackson.core:jackson-core | 3.1.2 | Apache-2.0 |
-| tools.jackson.core:jackson-core | 3.2.4 | Apache-2.0 |
+| tools.jackson.core:jackson-core | 3.3.1 | Apache-2.0 |
 | tools.jackson.core:jackson-databind | 3.1.2 | Apache-2.0 |
-| tools.jackson.core:jackson-databind | 3.2.4 | Apache-2.0 |
-| tools.jackson.dataformat:jackson-dataformat-yaml | 3.2.4 | Apache-2.0 |
-| tools.jackson.jakarta.rs:jackson-jakarta-rs-base | 3.2.4 | Apache-2.0 |
-| tools.jackson.jakarta.rs:jackson-jakarta-rs-json-provider | 3.2.4 | Apache-2.0 |
+| tools.jackson.core:jackson-databind | 3.3.1 | Apache-2.0 |
+| tools.jackson.dataformat:jackson-dataformat-yaml | 3.3.1 | Apache-2.0 |
+| tools.jackson.jakarta.rs:jackson-jakarta-rs-base | 3.3.1 | Apache-2.0 |
+| tools.jackson.jakarta.rs:jackson-jakarta-rs-json-provider | 3.3.1 | Apache-2.0 |
 | tools.jackson.jr:jackson-jr-annotation-support | 3.1.2 | Apache-2.0 |
 | tools.jackson.jr:jackson-jr-objects | 3.1.2 | Apache-2.0 |
 | wsdl4j:wsdl4j | 1.6.3 | CPL-1.0 |
@@ -441,7 +441,7 @@ mark parts under different licences. See also `NOTICE`.
 | io.fabric8:kubernetes-model-scheduling | 8.0.0 | Apache-2.0 |
 | io.fabric8:kubernetes-model-storageclass | 8.0.0 | Apache-2.0 |
 | io.fabric8:zjsonpatch | 8.0.0 | Apache-2.0 |
-| org.slf4j:slf4j-api | 1.7.30 | MIT |
+| org.slf4j:slf4j-api | 1.7.36 | MIT |
 | org.snakeyaml:snakeyaml-engine | 3.1.1 | Apache-2.0 |
 | tools.jackson.core:jackson-core | 3.2.3 | Apache-2.0 |
 | tools.jackson.core:jackson-databind | 3.2.3 | Apache-2.0 |
@@ -600,11 +600,11 @@ mark parts under different licences. See also `NOTICE`.
 | io.github.oshai:kotlin-logging-jvm | 8.0.01 | Apache-2.0 |
 | io.github.vishwakarma:zjsonpatch | 0.6.2 | Apache-2.0 |
 | io.micrometer:context-propagation | 1.2.1 | Apache-2.0 |
-| io.micrometer:micrometer-commons | 1.16.8 | Apache-2.0 |
-| io.micrometer:micrometer-core | 1.16.8 | Apache-2.0 |
-| io.micrometer:micrometer-jakarta9 | 1.16.8 | Apache-2.0 |
-| io.micrometer:micrometer-observation | 1.16.8 | Apache-2.0 |
-| io.micrometer:micrometer-registry-prometheus | 1.16.8 | Apache-2.0 |
+| io.micrometer:micrometer-commons | 1.16.10 | Apache-2.0 |
+| io.micrometer:micrometer-core | 1.16.10 | Apache-2.0 |
+| io.micrometer:micrometer-jakarta9 | 1.16.10 | Apache-2.0 |
+| io.micrometer:micrometer-observation | 1.16.10 | Apache-2.0 |
+| io.micrometer:micrometer-registry-prometheus | 1.16.10 | Apache-2.0 |
 | io.modelcontextprotocol.sdk:mcp-core | 2.1.0 | MIT |
 | io.modelcontextprotocol.sdk:mcp-json-jackson3 | 2.1.0 | MIT |
 | io.modelcontextprotocol.sdk:mcp | 2.1.0 | MIT |
@@ -638,8 +638,8 @@ mark parts under different licences. See also `NOTICE`.
 | junit:junit | 4.13.2 | EPL-1.0 |
 | net.bytebuddy:byte-buddy | 1.17.7 | Apache-2.0 |
 | net.java.dev.msv:xsdlib | 2013.6.1 | BSD-3-Clause |
-| net.minidev:accessors-smart | 2.6.0 | Apache-2.0 |
-| net.minidev:json-smart | 2.6.0 | Apache-2.0 |
+| net.minidev:accessors-smart | 2.6.1 | Apache-2.0 |
+| net.minidev:json-smart | 2.6.1 | Apache-2.0 |
 | net.sf.saxon:Saxon-HE | 13.0 | MPL-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
 | net.ttddyy:datasource-proxy | 1.10 | MIT |
@@ -762,7 +762,7 @@ mark parts under different licences. See also `NOTICE`.
 | org.opencds.cqf.fhir:cqf-fhir-cr-hapi | 4.17.0 | Apache-2.0 |
 | org.opencds.cqf.fhir:cqf-fhir-cr | 4.17.0 | Apache-2.0 |
 | org.opencds.cqf.fhir:cqf-fhir-utility | 4.17.0 | Apache-2.0 |
-| org.ow2.asm:asm | 9.7.1 | BSD-3-Clause |
+| org.ow2.asm:asm | 9.11.1 | BSD-3-Clause |
 | org.postgresql:postgresql | 42.7.15 | BSD-2-Clause |
 | org.quartz-scheduler:quartz | 2.3.2 | Apache-2.0 |
 | org.reactivestreams:reactive-streams | 1.0.3 | CC0-1.0 |
@@ -783,53 +783,53 @@ mark parts under different licences. See also `NOTICE`.
 | org.springframework.ai:spring-ai-model | 2.0.2 | Apache-2.0 |
 | org.springframework.ai:spring-ai-starter-mcp-server | 2.0.2 | Apache-2.0 |
 | org.springframework.ai:spring-ai-template-st | 2.0.2 | Apache-2.0 |
-| org.springframework.boot:spring-boot-actuator-autoconfigure | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-actuator | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-autoconfigure | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-data-commons | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-data-elasticsearch | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-elasticsearch | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-health | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-hibernate | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-http-converter | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-jackson | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-jdbc | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-jpa | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-micrometer-metrics | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-micrometer-observation | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-persistence | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-security | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-servlet | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-sql | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-tomcat | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-transaction | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-validation | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-web-server | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot-webmvc | 4.0.9 | Apache-2.0 |
-| org.springframework.boot:spring-boot | 4.0.9 | Apache-2.0 |
+| org.springframework.boot:spring-boot-actuator-autoconfigure | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-actuator | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-autoconfigure | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-data-commons | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-data-elasticsearch | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-elasticsearch | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-health | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-hibernate | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-http-converter | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-jackson | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-jdbc | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-jpa | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-micrometer-metrics | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-micrometer-observation | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-persistence | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-security | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-servlet | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-sql | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-tomcat | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-transaction | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-validation | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-web-server | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot-webmvc | 4.0.11 | Apache-2.0 |
+| org.springframework.boot:spring-boot | 4.0.11 | Apache-2.0 |
 | org.springframework.data:spring-data-commons | 4.0.7 | Apache-2.0 |
 | org.springframework.data:spring-data-elasticsearch | 6.0.7 | Apache-2.0 |
 | org.springframework.data:spring-data-envers | 4.0.7 | Apache-2.0 |
 | org.springframework.data:spring-data-jpa | 4.0.7 | Apache-2.0 |
 | org.springframework.retry:spring-retry | 2.0.13 | Apache-2.0 |
-| org.springframework.security:spring-security-config | 7.0.8 | Apache-2.0 |
-| org.springframework.security:spring-security-core | 7.0.8 | Apache-2.0 |
-| org.springframework.security:spring-security-crypto | 7.0.8 | Apache-2.0 |
-| org.springframework.security:spring-security-web | 7.0.8 | Apache-2.0 |
-| org.springframework:spring-aop | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-beans | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-context-support | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-context | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-core | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-expression | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-jdbc | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-messaging | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-orm | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-test | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-tx | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-web | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-webmvc | 7.0.10 | Apache-2.0 |
-| org.springframework:spring-websocket | 7.0.10 | Apache-2.0 |
+| org.springframework.security:spring-security-config | 7.0.10 | Apache-2.0 |
+| org.springframework.security:spring-security-core | 7.0.10 | Apache-2.0 |
+| org.springframework.security:spring-security-crypto | 7.0.10 | Apache-2.0 |
+| org.springframework.security:spring-security-web | 7.0.10 | Apache-2.0 |
+| org.springframework:spring-aop | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-beans | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-context-support | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-context | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-core | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-expression | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-jdbc | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-messaging | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-orm | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-test | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-tx | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-web | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-webmvc | 7.0.12 | Apache-2.0 |
+| org.springframework:spring-websocket | 7.0.12 | Apache-2.0 |
 | org.thymeleaf:thymeleaf-spring6 | 3.1.7.RELEASE | Apache-2.0 |
 | org.thymeleaf:thymeleaf | 3.1.7.RELEASE | Apache-2.0 |
 | org.unbescape:unbescape | 1.1.8.RELEASE | Apache-2.0 |
@@ -869,7 +869,7 @@ mark parts under different licences. See also `NOTICE`.
 | software.amazon.awssdk:third-party-jackson-core | 2.40.4 | Apache-2.0 |
 | software.amazon.awssdk:utils | 2.40.4 | Apache-2.0 |
 | software.amazon.eventstream:eventstream | 1.0.1 | Apache-2.0 |
-| spring-boot-jarmode-tools-4.0.9.jar | | Apache-2.0 |
+| spring-boot-jarmode-tools-4.0.11.jar | | Apache-2.0 |
 | tools.jackson.core:jackson-core | 3.1.8 | Apache-2.0 |
 | tools.jackson.core:jackson-databind | 3.1.8 | Apache-2.0 |
 | tools.jackson.dataformat:jackson-dataformat-yaml | 3.1.8 | Apache-2.0 |
@@ -902,14 +902,14 @@ mark parts under different licences. See also `NOTICE`.
 | ca.uhn.hapi.fhir:org.hl7.fhir.support | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.utilities | 6.10.3 | Apache-2.0 |
 | ca.uhn.hapi.fhir:org.hl7.fhir.validation | 6.10.3 | Apache-2.0 |
-| ca.uhn.hapi:hapi-base | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v23 | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v24 | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v251 | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v25 | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v26 | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v27 | 2.5.1 | MPL-1.1 |
-| ca.uhn.hapi:hapi-structures-v28 | 2.5.1 | MPL-1.1 |
+| ca.uhn.hapi:hapi-base | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v23 | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v24 | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v251 | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v25 | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v26 | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v27 | 2.6.0 | MPL-1.1 |
+| ca.uhn.hapi:hapi-structures-v28 | 2.6.0 | MPL-1.1 |
 | com.google.code.findbugs:jsr305 | 3.0.2 | Apache-2.0 |
 | com.google.guava:listenablefuture | 9999.0-empty-to-avoid-conflict-with-guava | Apache-2.0 |
 | com.google.j2objc:j2objc-annotations | 3.1 | Apache-2.0 |
@@ -7940,7 +7940,7 @@ Apache License
    limitations under the License.
 ```
 
-### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
+### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.prometheus:prometheus-metrics-config, io.prometheus:prometheus-metrics-core, io.prometheus:prometheus-metrics-exposition-formats, io.prometheus:prometheus-metrics-exposition-textformats, io.prometheus:prometheus-metrics-model, io.prometheus:prometheus-metrics-tracer-common, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
 
 ```text
 Apache License
@@ -10736,6 +10736,35 @@ Apache Tika includes a number of subcomponents with separate copyright notices
 and license terms. Your use of these subcomponents is subject to the terms and
 conditions of the following licenses.
 
+Big5 and EUC-JP decode patch tables in tika-core (org/apache/tika/detect/*-WHATWG.tsv),
+derived from index-big5.txt and index-jis0208.txt of the WHATWG Encoding Standard
+(https://encoding.spec.whatwg.org/)
+
+    Copyright (c) WHATWG (Apple, Google, Mozilla, Microsoft).
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice,
+       this list of conditions and the following disclaimer in the documentation
+       and/or other materials provided with the distribution.
+    3. Neither the name of the copyright holder nor the names of its
+       contributors may be used to endorse or promote products derived from
+       this software without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+    ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+    SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+    INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+    POSSIBILITY OF SUCH DAMAGE.
+
 MIME type information from file-4.26.tar.gz (http://www.darwinsys.com/file/)
 
     Copyright (c) Ian F. Darwin 1986, 1987, 1989, 1990, 1991, 1992, 1994, 1995.
@@ -11827,7 +11856,7 @@ Apache License
    limitations under the License.
 ```
 
-### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
+### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
 
 ```text
 Apache License
@@ -12126,7 +12155,7 @@ the date you acquired this Software product. Alternatively, the Source Files
 may accompany the Software.
 ```
 
-### io.micrometer:context-propagation, io.micrometer:micrometer-commons, io.micrometer:micrometer-core, io.micrometer:micrometer-jakarta9, io.micrometer:micrometer-observation, io.micrometer:micrometer-registry-influx, io.micrometer:micrometer-registry-kairos, io.micrometer:micrometer-registry-prometheus, io.micrometer:micrometer-registry-statsd, io.projectreactor:reactor-core, org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-data-commons, org.springframework.boot:spring-boot-data-elasticsearch, org.springframework.boot:spring-boot-elasticsearch, org.springframework.boot:spring-boot-health, org.springframework.boot:spring-boot-hibernate, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-jdbc, org.springframework.boot:spring-boot-jpa, org.springframework.boot:spring-boot-micrometer-metrics, org.springframework.boot:spring-boot-micrometer-observation, org.springframework.boot:spring-boot-persistence, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-sql, org.springframework.boot:spring-boot-starter, org.springframework.boot:spring-boot-starter-security, org.springframework.boot:spring-boot-tomcat, org.springframework.boot:spring-boot-transaction, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, org.springframework.data:spring-data-commons, org.springframework.data:spring-data-elasticsearch, org.springframework.data:spring-data-envers, org.springframework.data:spring-data-jpa, org.springframework.security:spring-security-config, org.springframework.security:spring-security-core, org.springframework.security:spring-security-crypto, org.springframework.security:spring-security-ldap, org.springframework.security:spring-security-oauth2-client, org.springframework.security:spring-security-oauth2-core, org.springframework.security:spring-security-oauth2-jose, org.springframework.security:spring-security-oauth2-resource-server, org.springframework.security:spring-security-web, spring-boot-jarmode-tools-4.0.9.jar
+### io.micrometer:context-propagation, io.micrometer:micrometer-commons, io.micrometer:micrometer-core, io.micrometer:micrometer-jakarta9, io.micrometer:micrometer-observation, io.micrometer:micrometer-registry-influx, io.micrometer:micrometer-registry-kairos, io.micrometer:micrometer-registry-prometheus, io.micrometer:micrometer-registry-statsd, io.projectreactor:reactor-core, org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-data-commons, org.springframework.boot:spring-boot-data-elasticsearch, org.springframework.boot:spring-boot-elasticsearch, org.springframework.boot:spring-boot-health, org.springframework.boot:spring-boot-hibernate, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-jdbc, org.springframework.boot:spring-boot-jpa, org.springframework.boot:spring-boot-micrometer-metrics, org.springframework.boot:spring-boot-micrometer-observation, org.springframework.boot:spring-boot-persistence, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-sql, org.springframework.boot:spring-boot-starter, org.springframework.boot:spring-boot-starter-security, org.springframework.boot:spring-boot-tomcat, org.springframework.boot:spring-boot-transaction, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, org.springframework.data:spring-data-commons, org.springframework.data:spring-data-elasticsearch, org.springframework.data:spring-data-envers, org.springframework.data:spring-data-jpa, org.springframework.security:spring-security-config, org.springframework.security:spring-security-core, org.springframework.security:spring-security-crypto, org.springframework.security:spring-security-ldap, org.springframework.security:spring-security-oauth2-client, org.springframework.security:spring-security-oauth2-core, org.springframework.security:spring-security-oauth2-jose, org.springframework.security:spring-security-oauth2-resource-server, org.springframework.security:spring-security-web, org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket, spring-boot-jarmode-tools-4.0.11.jar
 
 ```text
 Apache License
@@ -15215,6 +15244,65 @@ Copyright 2018-2020 Raffaello Giulietti
 See Schubfach-LICENSE.
 ```
 
+### tools.jackson.core:jackson-core
+
+```text
+# Jackson JSON processor
+
+Jackson is a high-performance, Free/Open Source JSON processing library.
+It was originally written by Tatu Saloranta (tatu.saloranta@iki.fi), and has
+been in development since 2007.
+It is currently developed by a community of developers.
+
+## Copyright
+
+Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
+
+## Licensing
+
+Jackson 3.x core and extension components are licensed under Apache License 2.0
+To find the details that apply to this artifact see the accompanying LICENSE file.
+
+## Credits
+
+A list of contributors may be found from CREDITS file, which is included
+in some artifacts (usually source distributions); but is always available
+from the source code management (SCM) system project uses.
+
+## FastDoubleParser
+
+jackson-core bundles a shaded copy of FastDoubleParser <https://github.com/wrandelshofer/FastDoubleParser>.
+That code is available under an MIT license <https://github.com/wrandelshofer/FastDoubleParser/blob/main/LICENSE>
+under the following copyright.
+
+Copyright © 2023 Werner Randelshofer, Switzerland. MIT License.
+
+See FastDoubleParser-LICENSE and also FastDoubleParser-ThirdParty-LICENSE for details of other source code
+included in FastDoubleParser and the licenses and copyrights that apply to that code.
+
+## jsoniter-scala
+
+jackson-core bundles a Java port of the float/double-to-decimal-string code from
+jsoniter-scala <https://github.com/plokhotnyuk/jsoniter-scala> (its `JsonWriter`).
+That code is available under an MIT license <https://github.com/plokhotnyuk/jsoniter-scala/blob/master/LICENSE>
+under the following copyright.
+
+Copyright (c) 2017-2026 Andriy Plokhotnyuk, and respective contributors
+
+See jsoniter-scala-LICENSE.
+
+## xjb
+
+The jsoniter-scala code above implements the "xjb: Fast Float to String Algorithm" by
+Xiang JunBo and Wang TieJun <https://github.com/xjb714/xjb>.
+That reference implementation is available under the Apache License 2.0
+<https://github.com/xjb714/xjb/blob/main/LICENSE> under the following copyright.
+
+Copyright 2026 xjb714 and contributors
+
+See xjb-LICENSE.
+```
+
 ### com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-properties, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, tools.jackson.dataformat:jackson-dataformat-yaml
 
 ```text
@@ -15481,7 +15569,7 @@ possession, or use, and re-export of encryption software, to see if this is
 permitted.
 ```
 
-### com.sun.istack:istack-commons-runtime, org.glassfish.jaxb:jaxb-core, org.glassfish.jaxb:jaxb-runtime, org.glassfish.jaxb:txw2
+### com.sun.istack:istack-commons-runtime, org.glassfish.jaxb:jaxb-runtime, org.glassfish.jaxb:txw2
 
 ```text
 # Notices for Eclipse Implementation of JAXB
@@ -15665,6 +15753,54 @@ wagon-http-lightweight (3.0.0)
 xz for java (1.8)
 
 * License: LicenseRef-Public-Domain
+
+## Cryptography
+
+Content may contain encryption software. The country in which you are currently
+may have restrictions on the import, possession, and use, and/or re-export to
+another country, of encryption software. BEFORE using any encryption software,
+please check the country's laws, regulations and policies concerning the import,
+possession, or use, and re-export of encryption software, to see if this is
+permitted.
+```
+
+### org.glassfish.jaxb:jaxb-core, org.glassfish.jaxb:jaxb-runtime, org.glassfish.jaxb:txw2
+
+```text
+# Notices for Eclipse Implementation of JAXB
+
+This content is produced and maintained by the Eclipse Implementation of JAXB
+project.
+
+* Project home: https://projects.eclipse.org/projects/ee4j.jaxb-impl
+
+## Trademarks
+
+Eclipse Implementation of JAXB™ is a trademark of the Eclipse Foundation.
+
+## Copyright
+
+All content is the property of the respective authors or their employers. For
+more information regarding authorship of content, please consult the listed
+source code repository logs.
+
+## Declared Project Licenses
+
+This program and the accompanying materials are made available under the terms
+of the Eclipse Distribution License v1.0 which is available at
+https://www.eclipse.org/org/documents/edl-v10.php.
+
+SPDX-License-Identifier: BSD-3-Clause
+
+## Source Code
+
+The project maintains the following source code repositories:
+
+* https://github.com/eclipse-ee4j/jaxb-dtd-parser
+* https://github.com/eclipse-ee4j/jaxb-fi
+* https://github.com/eclipse-ee4j/jaxb-istack-commons
+* https://github.com/eclipse-ee4j/jaxb-ri
+* https://github.com/eclipse-ee4j/jaxb-stax-ex
 
 ## Cryptography
 
@@ -17830,6 +17966,181 @@ Copyright (c) 2014-2026 Unbescape (https://www.unbescape.org)
    limitations under the License.
 ```
 
+### org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-data-commons, org.springframework.boot:spring-boot-data-elasticsearch, org.springframework.boot:spring-boot-elasticsearch, org.springframework.boot:spring-boot-health, org.springframework.boot:spring-boot-hibernate, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-jdbc, org.springframework.boot:spring-boot-jpa, org.springframework.boot:spring-boot-micrometer-metrics, org.springframework.boot:spring-boot-micrometer-observation, org.springframework.boot:spring-boot-persistence, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-sql, org.springframework.boot:spring-boot-tomcat, org.springframework.boot:spring-boot-transaction, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, spring-boot-jarmode-tools-4.0.11.jar
+
+```text
+Copyright 2012-present the original author or authors.
+
+This product includes software developed by the Spring project
+(https://spring.io/).
+
+This product includes the following third-party components, which are
+repackaged under the "org.springframework.boot" namespace and remain
+subject to their own copyright notices and license terms:
+
+Android JSON (Apache v2.0):
+    - com.vaadin.external.google:android-json
+
+        Copyright (C) 2010 The Android Open Source Project
+        Licensed under the Apache License, Version 2.0 (the "License");
+        you may not use this file except in compliance with the License.
+        You may obtain a copy of the License at
+
+        https://www.apache.org/licenses/LICENSE-2.0
+
+        Unless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License
+
+The following copyright statements and licenses apply to various open
+source software packages (or portions thereof) that are distributed with
+the Spring Boot CLI:
+
+Apache Commons (Apache v2.0):
+    - org.apache.httpcomponents:httpclient
+    - org.apache.httpcomponents:httpcore
+    - commons-logging:commons-logging
+
+        Licensed under the Apache License, Version 2.0 (the "License");
+        you may not use this file except in compliance with the License.
+        You may obtain a copy of the License at
+
+        https://www.apache.org/licenses/LICENSE-2.0
+
+        Unless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License
+
+CGLIB (Apache v2.0):
+    - cglib:cglib
+
+        Per the LICENSE file in the CGLIB JAR distribution downloaded from
+        https://sourceforge.net/projects/cglib/files/cglib3/3.0/cglib-3.0.jar/download,
+        CGLIB 3.0 is licensed under the Apache License, version 2.0, the text of which
+        is included above.
+
+JLine (BSD 3):
+    - jline:jline
+
+        Copyright (c) 2002-2006, Marc Prud'hommeaux <mwp1@cornell.edu>
+        All rights reserved.
+
+        https://opensource.org/licenses/BSD-3-Clause
+
+        Redistribution and use in source and binary forms, with or
+        without modification, are permitted provided that the following
+        conditions are met:
+
+        Redistributions of source code must retain the above copyright
+        notice, this list of conditions and the following disclaimer.
+
+        Redistributions in binary form must reproduce the above copyright
+        notice, this list of conditions and the following disclaimer
+        in the documentation and/or other materials provided with
+        the distribution.
+
+        Neither the name of JLine nor the names of its contributors
+        may be used to endorse or promote products derived from this
+        software without specific prior written permission.
+
+        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+        "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING,
+        BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+        AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+        EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+        FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+        OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+        PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+        DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+        AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+        LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
+        IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+        OF THE POSSIBILITY OF SUCH DAMAGE.
+
+JOpt Simple (MIT):
+    - net.sf.jopt-simple:jopt-simple
+
+        The MIT License (MIT)
+
+        Copyright (c) <year> <copyright holders>
+
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+
+        The above copyright notice and this permission notice shall be included in
+        all copies or substantial portions of the Software.
+
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+        THE SOFTWARE.
+
+ASM (BSD 3):
+    - org.ow2.asm:asm
+
+        Copyright (c) 2000-2011 INRIA, France Telecom
+        All rights reserved.
+
+        Redistribution and use in source and binary forms, with or without
+        modification, are permitted provided that the following conditions
+        are met:
+
+        1. Redistributions of source code must retain the above copyright
+        notice, this list of conditions and the following disclaimer.
+
+        2. Redistributions in binary form must reproduce the above copyright
+        notice, this list of conditions and the following disclaimer in the
+        documentation and/or other materials provided with the distribution.
+
+        3. Neither the name of the copyright holders nor the names of its
+        contributors may be used to endorse or promote products derived from
+        this software without specific prior written permission.
+
+        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+        AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+        IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+        ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+        LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+        CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+        SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+        INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+        CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+        ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+        THE POSSIBILITY OF SUCH DAMAGE.
+
+SOURCE CODE AVAILABILITY
+
+To the extent any open source sub-components are licensed under the EPL and/or
+other similar licenses that require the source code and/or modifications to
+source code to be made available (as would be noted above), you may obtain a
+copy of the source code corresponding to the binaries for such open source
+components and modifications thereto, if any, (the "Source Files"), by
+downloading the Source Files from https://github.com/spring-projects/spring-boot,
+or by sending a request, with your name and address to:
+
+    Broadcom
+    3421 Hillview Ave
+    Palo Alto
+    CA 94304
+    United States of America
+
+or email ask@spring.io. All such requests should clearly specify:
+
+    OPEN SOURCE FILES REQUEST
+    Attention General Counsel
+```
+
 ### net.bytebuddy:byte-buddy
 
 ```text
@@ -18008,6 +18319,22 @@ package in the Spring Framework library, distributed by VMware, Inc:
   * Homepage: https://spring.io/projects/spring-framework
 ```
 
+### io.prometheus:prometheus-metrics-config, io.prometheus:prometheus-metrics-core, io.prometheus:prometheus-metrics-exposition-formats, io.prometheus:prometheus-metrics-exposition-textformats, io.prometheus:prometheus-metrics-model, io.prometheus:prometheus-metrics-tracer-common
+
+```text
+Prometheus instrumentation library for JVM applications
+Copyright 2012-2015 The Prometheus Authors
+
+This product includes software developed at
+Boxever Ltd. (http://www.boxever.com/).
+
+This product includes software developed at
+SoundCloud Ltd. (http://soundcloud.com/).
+
+This product includes software developed as part of the
+Ocelli project by Netflix Inc. (https://github.com/Netflix/ocelli/).
+```
+
 ### org.apache.qpid:protonj2
 
 ```text
@@ -18083,10 +18410,10 @@ limitations under the License.
 This software includes projects with other licenses -- see `doc/LICENSE.md`.
 ```
 
-### org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-actuator, org.springframework.boot:spring-boot-actuator-autoconfigure, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-data-commons, org.springframework.boot:spring-boot-data-elasticsearch, org.springframework.boot:spring-boot-elasticsearch, org.springframework.boot:spring-boot-health, org.springframework.boot:spring-boot-hibernate, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-jdbc, org.springframework.boot:spring-boot-jpa, org.springframework.boot:spring-boot-micrometer-metrics, org.springframework.boot:spring-boot-micrometer-observation, org.springframework.boot:spring-boot-persistence, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-sql, org.springframework.boot:spring-boot-tomcat, org.springframework.boot:spring-boot-transaction, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc, spring-boot-jarmode-tools-4.0.9.jar
+### org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc
 
 ```text
-Spring Boot 4.0.9
+Spring Boot 4.1.2
 Copyright (c) 2012-2026 VMware, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -18094,10 +18421,10 @@ This product is licensed to you under the Apache License, Version 2.0
 the License.
 ```
 
-### org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-http-converter, org.springframework.boot:spring-boot-jackson, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-servlet, org.springframework.boot:spring-boot-starter, org.springframework.boot:spring-boot-starter-security, org.springframework.boot:spring-boot-validation, org.springframework.boot:spring-boot-web-server, org.springframework.boot:spring-boot-webmvc
+### org.springframework.boot:spring-boot, org.springframework.boot:spring-boot-autoconfigure, org.springframework.boot:spring-boot-security, org.springframework.boot:spring-boot-starter, org.springframework.boot:spring-boot-starter-security
 
 ```text
-Spring Boot 4.1.2
+Spring Boot 4.2.0
 Copyright (c) 2012-2026 VMware, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -18151,10 +18478,53 @@ these subcomponents is subject to the terms and conditions of the
 subcomponent's license, as noted in the license.txt file.
 ```
 
-### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
+### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-messaging, org.springframework:spring-orm, org.springframework:spring-test, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
 
 ```text
-Spring Framework 7.0.10
+Spring Framework
+Copyright 2002-present the original author or authors.
+
+This product includes software developed by the Spring project
+(https://spring.io/).
+
+This product is licensed to you under the Apache License, Version 2.0,
+the text of which is available in the LICENSE file.
+
+This product includes the following third-party components, which are
+repackaged under the "org.springframework" namespace and remain subject
+to their own copyright notices and license terms:
+
+ASM (https://asm.ow2.io/)
+  Copyright (c) 2000-2011 INRIA, France Telecom
+  Copyright (c) 1999-2009, OW2 Consortium (https://www.ow2.org/)
+  Licensed under the BSD 3-Clause License:
+  https://asm.ow2.io/license.html
+  Repackaged as org.springframework.asm
+
+CGLIB (https://github.com/cglib/cglib)
+  Copyright 2003-2004 The Apache Software Foundation and the CGLIB
+  contributors
+  Licensed under the Apache License, Version 2.0:
+  https://www.apache.org/licenses/LICENSE-2.0
+  Repackaged, with Spring-specific patches, as org.springframework.cglib
+
+JavaPoet (https://github.com/palantir/javapoet)
+  Copyright (C) 2015 Square, Inc. and the JavaPoet contributors
+  Licensed under the Apache License, Version 2.0:
+  https://www.apache.org/licenses/LICENSE-2.0
+  Repackaged as org.springframework.javapoet
+
+Objenesis (https://objenesis.org/)
+  Copyright 2006-present Joe Walnes, Henri Tremblay, Leonardo Mesquita
+  Licensed under the Apache License, Version 2.0:
+  https://www.apache.org/licenses/LICENSE-2.0
+  Repackaged as org.springframework.objenesis
+```
+
+### org.springframework:spring-aop, org.springframework:spring-beans, org.springframework:spring-context, org.springframework:spring-context-support, org.springframework:spring-core, org.springframework:spring-expression, org.springframework:spring-jdbc, org.springframework:spring-jms, org.springframework:spring-messaging, org.springframework:spring-tx, org.springframework:spring-web, org.springframework:spring-webmvc, org.springframework:spring-websocket
+
+```text
+Spring Framework 7.0.11
 Copyright (c) 2002-2026 Broadcom Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
@@ -18170,7 +18540,7 @@ subcomponent's license, as noted in the license.txt file.
 ### org.springframework.integration:spring-integration-core, org.springframework.integration:spring-integration-hazelcast, org.springframework.integration:spring-integration-http
 
 ```text
-Spring Integration Framework 7.1.2
+Spring Integration Framework 7.2.0
 Copyright (c) 2009-2026 Broadcom, Inc.
 
 This product is licensed to you under the Apache License, Version 2.0
