@@ -83,6 +83,12 @@ class TesterPathSecurityIT {
         assertEquals(200, get("/tester/", false).statusCode());
     }
 
+    /** The page takes only its own form fields; without that this path ends in a 500 (TesterFormFieldsTest has the rest). */
+    @Test
+    void theTesterUiIgnoresAPathIntoItsFields() throws Exception {
+        assertEquals(200, get("/tester/home?encoding=json&pretty=true&username.bytes%5B2147483647%5D=1", false).statusCode());
+    }
+
     @Test
     void theSubscriptionWebsocketNeedsTheLogin() {
         CompletionException e = assertThrows(CompletionException.class, () -> openWebsocket(false));
