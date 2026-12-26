@@ -79,7 +79,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   fix for CVE-2026-114938 (Base64 intrinsics); the `-XX:-UseBASE64Intrinsics` start option stays for now
   and can go in a later release.
 - Fixes for weaknesses the nightly scan reported in libraries and system packages with a fixed version
-  available: in the images `tar`, `libexpat1` and `libzstd1` are upgraded to Ubuntu's fixed versions; the runtime
+  available: in the images `tar`, `libexpat1`, `libzstd1`, `login`, `passwd` (CVE-2026-150246), `libc6` and
+  `libc-bin` (CVE-2026-148716) are upgraded to Ubuntu's fixed versions; the runtime
   ships OpenTelemetry API 1.67.0 (was 1.44.1) and JGit 7.1.1 (was 7.1.0); the store ships OpenTelemetry API
   1.67.0, Log4j API 2.25.5, Angus Mail 2.0.4 and OGNL 3.4.17; the healthcare pack ships OGNL 3.4.17. The OGNL
   update needs Thymeleaf 3.1.7 (was 3.1.5) in the store and the pack.
@@ -117,8 +118,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 - Known, unchanged in behaviour but now logged by HAPI FHIR 9 at start: the package loader accepts
   any package URL ("Allowing all"; HAPI 9 added an allow-list, none is configured) and the validator's
   SSRF protection is off. Both are reachable only with the store's login.
-- `viscorunner/Dockerfile` and `Dockerfile.viscostore` run `apt-get install --only-upgrade tar libexpat1 libzstd1`
-  after the tools (the newest `tomcat:11.0.30-jre25-temurin-noble` still carries the old versions; drop it once
+- `viscorunner/Dockerfile` and `Dockerfile.viscostore` run `apt-get install --only-upgrade tar libexpat1 libzstd1
+  login passwd libc6 libc-bin` after the tools (the newest `tomcat:11.0.30-jre25-temurin-noble` still carries the old versions; drop it once
   the base does). Dependency pins: `io.opentelemetry:opentelemetry-api` 1.67.0 and `org.eclipse.jgit` 7.1.1 in
   `viscolink/pom.xml` and, `provided`, in `packs/health/pom.xml`; `org.thymeleaf:thymeleaf` 3.1.7.RELEASE in
   `packs/health/pom.xml`; in `viscostore/pom.xml` `opentelemetry-bom` 1.67.0, `org.eclipse.angus:jakarta.mail`
