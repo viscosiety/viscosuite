@@ -7,6 +7,15 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+### In short
+- When the assistant tests an endpoint of an instance, each query parameter arrives once. Before, a value arrived twice
+  or the call failed. Calls from outside were never affected.
+
+### Fixed
+- A test call through the platform's gateway (`/api-service/api/*`) delivers each query parameter once. The gateway put
+  the query string on its forward, which the container already hands on, so a pipeline received every value twice as a
+  list (`[UP-5, UP-5]`) or failed. Direct calls were never affected. Covered by `ServletHeaderKeyIT`.
+
 ## [2.0.8] — 2026-12-26
 
 ### In short
