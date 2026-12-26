@@ -52,7 +52,7 @@ fi
 
 # ── 3. Extract FrankConfig.xsd ─────────────────────────────────────────────
 
-XSD_PATH_IN_JAR="xml/xsd/FrankConfig.xsd"
+XSD_PATH_IN_JAR="META-INF/resources/iaf/frankdoc/xml/xsd/FrankConfig.xsd"
 
 if ! unzip -p "$JAR" "$XSD_PATH_IN_JAR" > "$TMPDIR/FrankConfig.xsd"; then
     echo "ERROR: $XSD_PATH_IN_JAR not found in $JAR" >&2

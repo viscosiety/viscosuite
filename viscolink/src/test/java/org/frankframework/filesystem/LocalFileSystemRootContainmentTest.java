@@ -17,9 +17,9 @@
 package org.frankframework.filesystem;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
@@ -31,17 +31,16 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import org.frankframework.core.HasApplicationContext;
+
 /**
- * Pins ViscoLink's temporary classpath override of the Frank!Framework {@link LocalFileSystem} (see that
- * file's banner, and frankframework/frankframework#12074): every folder and filename a configuration
- * reaches through a {@code LocalFileSystemPipe} or {@code LocalFileSystemSender} stays inside the
- * configured {@code root}.
+ * Every folder and filename a configuration reaches through a {@code LocalFileSystemPipe} or
+ * {@code LocalFileSystemSender} stays inside the configured {@code root} (frankframework/frankframework#12074).
  *
- * <p>Upstream's {@code toFile} does not enforce the root: an absolute filename skips it, and a relative
- * one is resolved against it without checking the result, so {@code ..} escapes. That matters because
- * {@code FileSystemActor.determineFilename} falls back to the input message when neither the
- * {@code filename} attribute nor the {@code filename} parameter is set, which puts the path under the
- * control of whoever sends the message.
+ * <p>Runs against the framework's own {@link LocalFileSystem}: until Frank!Framework 10.4.0 ViscoLink carried a
+ * patched copy of that class. The test stays because {@code FileSystemActor.determineFilename} falls back to the input
+ * message when neither the {@code filename} attribute nor the {@code filename} parameter is set, which puts the path
+ * under the control of whoever sends the message. If a bump turns it red, the framework stopped confining paths.
  */
 class LocalFileSystemRootContainmentTest {
 
@@ -57,7 +56,7 @@ class LocalFileSystemRootContainmentTest {
 		root = Files.createDirectories(base.resolve("root"));
 		outside = Files.createDirectories(base.resolve("outside"));
 
-		fileSystem = new LocalFileSystem();
+		fileSystem = new LocalFileSystem(owner());
 		fileSystem.setRoot(root.toAbsolutePath().toString());
 	}
 
@@ -66,13 +65,11 @@ class LocalFileSystemRootContainmentTest {
 		fs.open();
 	}
 
-	/**
-	 * The point of the override over upstream's opt-in PR: nothing has to be switched on. The field
-	 * default is the safe value and viscolink's DeploymentSpecifics.properties states it explicitly, so
-	 * a fresh instance confines by itself. If the F!F release ever starts shipping
-	 * {@code application.security.filesystem.allowPathsOutsideRoot=true} and that entry is dropped, this
-	 * test fails.
-	 */
+	private static HasApplicationContext owner() {
+		return mock(HasApplicationContext.class);
+	}
+
+	/** Nothing has to be switched on. */
 	@Test
 	void containmentIsOnWithoutAnyConfiguration() throws Exception {
 		open(fileSystem);
@@ -85,7 +82,6 @@ class LocalFileSystemRootContainmentTest {
 
 		@BeforeEach
 		void setUp() throws Exception {
-			fileSystem.setAllowPathsOutsideRoot(false);
 			open(fileSystem);
 		}
 
@@ -94,7 +90,7 @@ class LocalFileSystemRootContainmentTest {
 			String filename = outside.resolve("nope.txt").toAbsolutePath().toString();
 
 			FileSystemException e = assertThrows(FileSystemException.class, () -> fileSystem.toFile(filename));
-			assertTrue(e.getMessage().contains("outside the root"), e.getMessage());
+			assertTrue(e.getMessage().contains("outside the specified root"), e.getMessage());
 		}
 
 		@Test
@@ -147,7 +143,7 @@ class LocalFileSystemRootContainmentTest {
 		}
 
 		/**
-		 * Regression guard for the real-path fallback in {@code verifyWithinRoot}: a purely lexical check
+		 * Regression guard for the framework's real-path fallback: a purely lexical check
 		 * rejects valid paths when the root and the filename reach the same place through different
 		 * symlinks, as /var and /private/var do on macOS, or a symlinked mount point does on Linux. The
 		 * framework real-paths some derived names (rollover targets, {@code .tmp-} staging files,
@@ -174,8 +170,7 @@ class LocalFileSystemRootContainmentTest {
 		/** Unchanged upstream behaviour: with no root there is no boundary to enforce. */
 		@Test
 		void withoutRootAbsolutePathsRemainAllowed() throws Exception {
-			LocalFileSystem noRoot = new LocalFileSystem();
-			noRoot.setAllowPathsOutsideRoot(false);
+			LocalFileSystem noRoot = new LocalFileSystem(owner());
 			open(noRoot);
 
 			Path target = outside.resolve("no-root.txt").toAbsolutePath();
@@ -184,56 +179,10 @@ class LocalFileSystemRootContainmentTest {
 		}
 
 		private LocalFileSystem fileSystemRootedAt(Path newRoot) throws Exception {
-			LocalFileSystem fs = new LocalFileSystem();
+			LocalFileSystem fs = new LocalFileSystem(owner());
 			fs.setRoot(newRoot.toAbsolutePath().toString());
-			fs.setAllowPathsOutsideRoot(false);
 			open(fs);
 			return fs;
-		}
-	}
-
-	/**
-	 * The permissive side is upstream's behaviour, reachable here only through the escape hatch (a
-	 * {@code -D} system property, or this setter). It is pinned so that a future re-derivation of the
-	 * override from a newer F!F version cannot quietly change what the escape hatch means.
-	 */
-	@Nested
-	class WhenPathsOutsideRootAreAllowed {
-
-		@BeforeEach
-		void setUp() throws Exception {
-			fileSystem.setAllowPathsOutsideRoot(true);
-			open(fileSystem);
-		}
-
-		@Test
-		void absoluteFilenameStillEscapesRoot() throws Exception {
-			Path target = outside.resolve("written-by-absolute-path.txt");
-
-			Path resolved = fileSystem.toFile(target.toAbsolutePath().toString());
-			try (ByteArrayInputStream in = new ByteArrayInputStream("payload".getBytes(StandardCharsets.UTF_8))) {
-				fileSystem.createFile(resolved, in);
-			}
-
-			assertFalse(resolved.normalize().startsWith(root));
-			assertEquals("payload", Files.readString(target));
-		}
-
-		@Test
-		void parentTraversalStillEscapesRoot() throws Exception {
-			Path resolved = fileSystem.toFile("../outside/written-by-traversal.txt");
-			try (ByteArrayInputStream in = new ByteArrayInputStream("payload".getBytes(StandardCharsets.UTF_8))) {
-				fileSystem.createFile(resolved, in);
-			}
-
-			assertTrue(Files.exists(outside.resolve("written-by-traversal.txt")));
-		}
-
-		@Test
-		void readOutsideRootStillWorks() throws Exception {
-			Files.writeString(outside.resolve("secret.txt"), "credentials");
-
-			assertEquals("credentials", fileSystem.readFile(fileSystem.toFile("../outside/secret.txt"), null).asString());
 		}
 	}
 }

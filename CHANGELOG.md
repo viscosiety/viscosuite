@@ -8,6 +8,14 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 ## [Unreleased]
 
 ### In short
+- The runtime runs on the release Frank!Framework 10.4.0 (was a development build of 25 November). It confines
+  file access to a filesystem's `root` itself, always. The switch
+  `application.security.filesystem.allowPathsOutsideRoot` no longer exists: a configuration that used it to reach
+  outside its root needs a root that covers the paths it uses.
+- Generating SQL from an uploaded Liquibase script in the Frank!Console now needs the role `IbisTester`
+  (Frank!Framework 10.4). `IbisAdmin` or `IbisDataAdmin` alone is no longer enough.
+- ViscoStore runs on Spring Boot 4.0.11, which fixes a critical weakness (CVE-2026-59414, authorization bypass).
+  The runtime gets the same fix through Frank!Framework 10.4.0.
 - The database image starts again after it was killed half-way through shutting down. Before, such a
   database stayed in a restart loop until the leftover lock file was removed by hand.
 - A release now also releases ViscoForge with the same number, and is only done when that worked. A page for
@@ -118,6 +126,11 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   fails with `NoSuchMethodError OgnlContext.<init>`, so OGNL follows Thymeleaf 3.1.7 instead of being pinned.
 
 ### Changed
+- Frank!Framework `10.4.0-20261125.5e30e4cbe` -> `10.4.0`, Ladybug `4.1-20261105.111401` -> `4.1-20261208.175330`.
+  ViscoLink's own copy of `LocalFileSystem` is removed with its build gate and startup check; upstream now confines
+  paths itself and `LocalFileSystemRootContainmentTest` guards that. `jakarta.validation-api` 3.1.1 is declared,
+  because Frank!Framework now expects the application server to bring it.
+- ViscoStore: Spring Boot `4.0.9` -> `4.0.11`, Spring Framework `7.0.10` -> `7.0.12`, over the HAPI 9.0.1 parent's pins.
 - Healthcare pack and `hl7util`: HAPI HL7v2 `2.5.1` -> `2.6.0`, the version ViscoForge's healthcare pack already
   runs. From HAPI's notes: copying a message no longer changes its Z segments, and a client socket can be given a
   connect timeout. HAPI's fix for external entities in its XML pre-parser (2.6.1) is not published yet; the pack does

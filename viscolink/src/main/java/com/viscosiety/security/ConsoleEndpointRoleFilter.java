@@ -54,8 +54,10 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
  * Narrows two Frank!Console API endpoints for callers who hold none of the roles {@code IbisAdmin},
- * {@code IbisTester} and {@code IbisDataAdmin} -- the read-only {@code IbisObserver} above all. Both carry
- * {@code @AllowAllIbisUserRoles} in the Frank!Framework console backend (10.3), which no property narrows.
+ * {@code IbisTester} and {@code IbisDataAdmin} -- the read-only {@code IbisObserver} above all. In the
+ * Frank!Framework console backend the environment page carries {@code @AllowAllIbisUserRoles}, which no property
+ * narrows. The Liquibase upload did too until 10.3; since 10.4 the console reserves it for {@code IbisTester}, and
+ * this filter stays as a second line in front of it.
  *
  * <ul>
  *   <li>{@code POST /iaf/api/jdbc/liquibase} takes an uploaded changelog; in its generate-SQL mode Liquibase

@@ -17,9 +17,8 @@
 // TEMPORARY CLASSPATH OVERRIDE -- NOT VISCOSIETY CODE
 //
 // This is org.frankframework.lifecycle.servlets.OAuth2Authenticator exactly as
-// built into the consumed Frank!Framework release 10.3.0 (tag v10.3.0; checked
-// 2026-11-13: the upstream file at that tag is byte-identical to the nightly
-// 10.3.0-20260924.042323 this copy was derived from, frankframework 1dcb19c2;
+// built into the consumed Frank!Framework release 10.4.0 (checked 2026-12-25
+// against frankframework-security:10.4.0:sources: unchanged since 5e30e4cbe;
 // only Lombok's setters are written out here) plus these ViscoLink changes:
 //  1. the interactive login chain is made stateful (IF_REQUIRED +
 //     HttpSessionRequestCache + HttpSessionSecurityContextRepository);
