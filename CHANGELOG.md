@@ -7,6 +7,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.8] — 2026-12-26
+
 ### In short
 - The runtime runs on Frank!Framework 10.3 with the fixes made since 10.3.0, in our own build because there is no
   10.3.1 release yet. A query that fails while it is being prepared no longer keeps a database connection occupied;
