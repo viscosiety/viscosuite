@@ -10,7 +10,11 @@
 #   release tags vA.B.C everywhere; vA.B.C.R (R >= 2, an add-on-only revision) only in a project whose pom sets
 #                viscosuite.version (an add-on such as viscoForge). The tag starts with visco.line.
 #   on release/* and on a release tag
-#                frankframework.version is a Frank!Framework release (A.B.C), no nightly build
+#                frankframework.version is a Frank!Framework release (A.B.C), or exactly the one build that
+#                release-line.properties names (frank.build=A.B.C-<yyyyMMdd>.<sha9>, our own build of a commit of
+#                upstream's release branch): fixes that have no upstream release yet. Any other build is refused.
+#                When upstream releases A.B.C, move to it by hand and remove frank.build: Maven orders the build
+#                AFTER A.B.C, so Renovate does not propose it.
 #   a pom with viscosuite.version (an add-on)
 #                the ViscoSuite version (SUITE_VERSION of the pipeline, else the pom's) starts with visco.line.;
 #                on a release tag the pom's value is not compared (it is the pin of other builds), but
@@ -167,7 +171,14 @@ case "$branch" in
 esac
 [ -z "$tag" ] || strict=1
 if [ -n "$strict" ]; then
-  printf '%s\n' "$ff" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
+  build=$(prop frank.build)
+  if [ -n "$build" ]; then
+    printf '%s\n' "$build" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-[0-9]{8}\.[0-9a-f]{9}$' \
+      || fail "$props: frank.build must be A.B.C-<yyyyMMdd>.<sha9>, got '$build'"
+    [ "$ff" = "$build" ] \
+      || fail "$fffile: frankframework.version is $ff, but $props names frank.build=$build; use that build, or remove frank.build"
+  fi
+  [ -n "$build" ] || printf '%s\n' "$ff" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
     || fail "$fffile: frankframework.version $ff is not a Frank!Framework release; a release branch and a release tag build on a released Frank!Framework (A.B.C)"
 fi
 if [ -n "$tag" ]; then

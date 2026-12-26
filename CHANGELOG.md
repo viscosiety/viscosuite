@@ -7,6 +7,23 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+### In short
+- The runtime runs on Frank!Framework 10.3 with the fixes made since 10.3.0, in our own build because there is no
+  10.3.1 release yet. A query that fails while it is being prepared no longer keeps a database connection occupied;
+  before, enough of those failures filled the connection pool until a restart. Also fixed: retrying, deleting and
+  downloading stored messages in the Frank!Console, `HashPipe` losing its configured secret, a query closed too early
+  in an iterating pipe, and errors in parallel senders.
+- The switch `application.security.filesystem.allowPathsOutsideRoot` no longer exists. File access always stays inside
+  a filesystem's `root`, as it did by default. A configuration that used the switch needs a root that covers its paths.
+  If the root itself is a symbolic link, name files relative to it: an absolute name through the link's target is
+  refused.
+
+### Changed
+- Frank!Framework `10.3.0` -> `10.3.1-20261223.5ad49d7bd` (upstream `release/10.3` at 5ad49d7bd, built by
+  public-applications/frankframework), Ladybug `4.1-20261005.165608` -> `4.1-20261208.175330`.
+  `release-line.properties` names that one build (`frank.build`); `check-release-line.sh` refuses any other on a release
+  branch. ViscoLink's copy of `LocalFileSystem` is removed: upstream confines paths itself (#12113).
+
 ## [2.0.7] — 2026-12-26
 
 ### In short
