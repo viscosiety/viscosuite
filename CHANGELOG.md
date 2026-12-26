@@ -173,6 +173,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
   now travels in the session).
 
 ### Fixed
+- A test call through the platform's gateway (`/api-service/api/*`) delivers each query parameter once. The gateway put
+  the query string on its forward, which the container already hands on, so a pipeline received every value twice as a
+  list (`[UP-5, UP-5]`) or failed. Direct calls were never affected. Covered by `ServletHeaderKeyIT`.
 - **CI: a runtime without the configuration schema is refused.** `scripts/ci/check-frankdoc.sh` stops the test
   job and the publish when the Frank!Framework in the war has no `FrankConfig.xsd` to serve, as in release 2.0.5
   (`/runtime/iaf/frankdoc/xml/xsd/FrankConfig.xsd` answered 404).

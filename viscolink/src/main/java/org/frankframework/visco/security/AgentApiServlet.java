@@ -126,8 +126,9 @@ public class AgentApiServlet extends AbstractBearerServiceServlet {
 		// pathInfo carries everything after /api-service/api, e.g. "/random-cocktail" or
 		// "/openapi.json"; null when the bare mapping root was requested.
 		String pathInfo = req.getPathInfo() == null ? "/" : req.getPathInfo();
-		String query = req.getQueryString();
-		String target = "/api" + pathInfo + (query == null ? "" : "?" + query);
+		// No query string here: a forward keeps the original request's own, and one on the target is merged with it
+		// (Servlet specification 9.1.1), so every query parameter would reach the pipeline twice.
+		String target = "/api" + pathInfo;
 		RequestDispatcher dispatcher = req.getRequestDispatcher(target);
 		if (dispatcher == null) {
 			resp.sendError(HttpServletResponse.SC_NOT_FOUND, "no dispatcher for " + target);
