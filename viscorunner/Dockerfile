@@ -14,8 +14,9 @@ ARG UID=2000
 # smoke test. The Java 21 base image shipped curl, the Java 25 one does not, so it is installed here.
 # Installed BEFORE the hardening below (apt cannot run after it), which then covers them too.
 # tar, libexpat1 and libzstd1 are upgraded to Ubuntu's fixed versions (security scan 2026-12-12; the newest base image still
-# carries tar 1.35+dfsg-3ubuntu0.4, libexpat1 2.6.1-2ubuntu0.8 and libzstd1 1.5.5+dfsg2-2build1.1). Drop the --only-upgrade once the base carries them.
-RUN apt-get update && apt-get install -y --no-install-recommends unzip curl ca-certificates && apt-get install -y --only-upgrade tar libexpat1 libzstd1 && rm -rf /var/lib/apt/lists/*
+# carries tar 1.35+dfsg-3ubuntu0.4, libexpat1 2.6.1-2ubuntu0.8 and libzstd1 1.5.5+dfsg2-2build1.1). login, passwd (CVE-2026-150246)
+# and libc6, libc-bin (CVE-2026-148716) followed with the scan of 2026-12-26. Drop the --only-upgrade once the base carries them.
+RUN apt-get update && apt-get install -y --no-install-recommends unzip curl ca-certificates && apt-get install -y --only-upgrade tar libexpat1 libzstd1 login passwd libc6 libc-bin && rm -rf /var/lib/apt/lists/*
 
 # Harden file permissions (CIS-DI-0008)
 RUN chmod -R 751 /usr/bin /usr/sbin
