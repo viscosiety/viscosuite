@@ -86,6 +86,17 @@ class ServletHeaderKeyIT {
         assertEquals(200, runtime.send(runtime.http, TunnelApiLauncher.get(uri, "local-agent", runtime.consolePassword)).statusCode());
     }
 
+    /** The gateway forwards inside the container, which hands the query string on by itself: adding it doubled every value. */
+    @Test
+    void aQueryParameterArrivesOnceThroughTheGateway() throws Exception {
+        String query = "echo?q=J%26J%20UP-5&other=1";
+        var direct = HttpRequest.newBuilder(runtime.open(API + query)).header(HEADER, runtime.publicPassword).build();
+        assertEquals("J&J UP-5", runtime.send(runtime.http, direct).body());
+        var uri = runtime.open("/runtime/api-service/api/" + query);
+        assertEquals("J&J UP-5", runtime.send(runtime.http,
+                TunnelApiLauncher.get(uri, "local-agent", runtime.consolePassword)).body());
+    }
+
     @AfterAll
     void stop() {
         runtime.stop();
