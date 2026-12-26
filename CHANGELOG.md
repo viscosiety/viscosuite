@@ -7,6 +7,8 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.7] — 2026-12-26
+
 ### In short
 - ViscoStore and the healthcare pack run on HAPI FHIR 8.12.2 (was 8.12.1), a patch release with bug fixes for
   searches, transactions and value sets. An existing ViscoStore database is used as it is; nothing to do.
