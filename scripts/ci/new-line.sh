@@ -48,7 +48,8 @@ if exists "release/$line"; then
 else
   git checkout -q -B "release/$line" "$start"
   rel_set_ff "$release"
-  git commit -q -am "Start release line $line on Frank!Framework $release" -m "Auto-release: yes"
+  # main may be on that release already (moved by hand): then nothing changes, and the commit only marks the start
+  git commit -q --allow-empty -am "Start release line $line on Frank!Framework $release" -m "Auto-release: yes"
   CI_COMMIT_BRANCH="release/$line" sh "$here/check-release-line.sh" >/dev/null || fail "release/$line does not pass check-release-line.sh"
   push "release/$line"
   say "started release/$line on Frank!Framework $release; its pipeline makes release $line.0"
