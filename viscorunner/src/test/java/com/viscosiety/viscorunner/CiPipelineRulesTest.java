@@ -116,12 +116,13 @@ class CiPipelineRulesTest {
 		assertFalse(m.contains("CI_COMMIT_TAG"), m);
 	}
 
+	/** One heavy job per machine is the runners' setting (limit = 1); a resource group would leave other machines idle. */
 	@Test
-	void theHeavyTestJobsKeepTheirOneTag() throws IOException {
-		for (String name : List.of("test", "integration-test")) {
+	void theHeavyJobsKeepTheirOneTagAndNoLock() throws IOException {
+		for (String name : List.of("test", "integration-test", "notices:main")) {
 			String j = job(name);
 			assertTrue(j.contains("tags: [heavy]"), name + ": " + j);
-			assertTrue(j.contains("resource_group: heavy-tests"), name + ": " + j);
+			assertFalse(j.contains("resource_group"), name + ": " + j);
 		}
 	}
 

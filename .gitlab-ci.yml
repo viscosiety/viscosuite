@@ -124,13 +124,11 @@ variables:
 test:
   stage: test
   image: "$IMAGE_CI_BUILD"
-  # One heavy test job at a time in this project (shared with integration-test): two of them side by
-  # side starve the one runner and time out. A newer push to the same ref cancels a running `test`.
-  resource_group: heavy-tests
+  # A newer push to the same ref cancels a running `test`.
   interruptible: true
   <<: *maven-cache
-  # `heavy` alone: the builder's one-job-at-a-time runner entry carries no other tag, so only
-  # heavy jobs of any project fit it. Never add a second tag here.
+  # `heavy` alone: each machine has one runner entry with this tag and `limit = 1`, so a machine runs one heavy
+  # job at a time, over all projects. No resource group: it would keep the other machines idle. No second tag here.
   tags: [heavy]
   script:
     - sh scripts/ci/check-changelog.sh
@@ -220,11 +218,10 @@ package:
 integration-test:
   stage: integration-test
   image: "$IMAGE_CI_BUILD"
-  # Never beside another heavy test job (see `test`). Not interruptible: main and tag pipelines finish.
-  resource_group: heavy-tests
+  # Not interruptible: main and tag pipelines finish.
   <<: *maven-cache
-  # `heavy` alone: the builder's one-job-at-a-time runner entry carries no other tag, so only
-  # heavy jobs of any project fit it. Never add a second tag here.
+  # `heavy` alone: each machine has one runner entry with this tag and `limit = 1`, so a machine runs one heavy
+  # job at a time, over all projects. No resource group: it would keep the other machines idle. No second tag here.
   tags: [heavy]
   # It rebuilds every module itself, so it fetches no artifact (the package artifact is about 1.2 GB).
   dependencies: []
@@ -713,9 +710,8 @@ notices:main:
   stage: release
   image: "$IMAGE_CI_BUILD"
   <<: *maven-cache
-  # `heavy` alone and the shared resource group: a full build, like `test`
+  # `heavy` alone: a full build, like `test`
   tags: [heavy]
-  resource_group: heavy-tests
   needs: []
   script:
     - ./mvnw $MAVEN_CLI_OPTS install -pl viscolink,packs/health,viscostore -DskipTests
