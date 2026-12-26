@@ -670,6 +670,21 @@ class AutoReleaseScriptsTest {
 		assertTrue(log.contains("refs/heads/auto/next-line-2.2 ci.skip\n"), log);
 	}
 
+	/** 2026-12-26: a person had moved main onto 10.4.0 before the job ran, so there was no pin left to change. */
+	@Test
+	void aMainAlreadyOnTheReleaseStartsTheLineToo() throws Exception {
+		Fixture f = mainBranch();
+		writePoms(f.work(), "2.1.0-SNAPSHOT", "10.4.0", "1.2.3");
+		git(f.work(), "commit", "-q", "-am", "main on Frank!Framework 10.4.0");
+		git(f.work(), "push", "-q", f.remote().toString(), "main");
+		Run r = newLine(f, "10.4.0\n" + MAIN_FF + "\n10.5.0-20261210.abc123def\n", Map.of());
+		assertEquals(0, r.exit(), r.out() + r.err());
+		assertTrue(remoteHasBranch(f, "release/2.1"), r.out());
+		assertTrue(git(f.remote(), "show", "release/2.1:pom.xml").contains("<frankframework.version>10.4.0</frankframework.version>"));
+		assertTrue(git(f.remote(), "log", "-1", "--format=%s", "release/2.1").contains("Start release line 2.1 on Frank!Framework 10.4.0"));
+		assertTrue(remoteHasBranch(f, "auto/next-line-2.2"), r.out());
+	}
+
 	@Test
 	void staleLocalBranchesFromAFailedPushDoNotStopTheRun() throws Exception {
 		Fixture f = mainBranch();
