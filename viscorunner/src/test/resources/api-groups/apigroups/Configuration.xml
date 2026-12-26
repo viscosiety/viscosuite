@@ -16,6 +16,19 @@
         </Pipeline>
     </Adapter>
 
+    <!-- Answers the request parameter q. A value that arrives twice is a list, and the answer is then a 500. -->
+    <Adapter name="DefaultEcho">
+        <Receiver name="DefaultEchoReceiver">
+            <ApiListener name="defaultecho" uriPattern="echo" method="GET" allowedParameters="q"/>
+        </Receiver>
+        <Pipeline>
+            <Exits>
+                <Exit name="Exit" state="SUCCESS" code="200"/>
+            </Exits>
+            <EchoPipe name="answer" getInputFromSessionKey="q"/>
+        </Pipeline>
+    </Adapter>
+
     <Adapter name="DefaultSecret">
         <Receiver name="DefaultSecretReceiver">
             <ApiListener name="defaultsecret" uriPattern="{tenant}/secret" method="GET"/>

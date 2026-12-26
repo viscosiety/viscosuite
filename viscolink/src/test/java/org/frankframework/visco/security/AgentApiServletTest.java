@@ -70,7 +70,6 @@ class AgentApiServletTest {
 
 	private HttpServletRequest forwardedRequest(String pathInfo, String expectedTarget) throws Exception {
 		when(request.getPathInfo()).thenReturn(pathInfo);
-		when(request.getQueryString()).thenReturn(null);
 		when(request.getRequestDispatcher(expectedTarget)).thenReturn(dispatcher);
 
 		servlet.service(request, response);
@@ -91,6 +90,14 @@ class AgentApiServletTest {
 		HttpServletRequest forwarded = forwardedRequest("/orders", "/api/orders");
 		assertTrue(forwarded.isUserInRole("some-api-user"), "AUTHROLE role names must be granted on the forward");
 		assertTrue(forwarded.isUserInRole("another-role"));
+	}
+
+	/** The container hands the original query string on by itself; one on the target would double every parameter. */
+	@Test
+	void theQueryStringIsNotAddedToTheForwardTarget() throws Exception {
+		lenient().when(request.getQueryString()).thenReturn("patientNumber=UP-5");
+		HttpServletRequest forwarded = forwardedRequest("/patients/find", "/api/patients/find");
+		assertEquals("patientNumber=UP-5", forwarded.getQueryString());
 	}
 
 	/** The grant exists only past the bearer gate -- an unauthenticated caller still gets this servlet's own 401. */
@@ -114,7 +121,6 @@ class AgentApiServletTest {
 	@Test
 	void forwardRunsUnderAuthRoleElevatedSecurityContext() throws Exception {
 		when(request.getPathInfo()).thenReturn("/orders");
-		when(request.getQueryString()).thenReturn(null);
 		when(request.getRequestDispatcher("/api/orders")).thenReturn(dispatcher);
 		List<String> authoritiesDuringForward = new java.util.ArrayList<>();
 		doAnswer(invocation -> {
