@@ -446,6 +446,37 @@ class CiScriptsTest {
 		assertTrue(r.err().contains("not a Frank!Framework release"), r.err());
 	}
 
+	/** Fixes without an upstream release: one exact build, named in release-line.properties. */
+	@Test
+	void theNamedBuildPassesOnAReleaseBranchAndTag() throws Exception {
+		String props = LINE_20 + "frank.build=10.3.1-20261201.abc123def\n";
+		String pom = linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null);
+		for (Map<String, String> env : List.of(Map.of("CI_COMMIT_BRANCH", "release/2.0"), Map.of("CI_COMMIT_TAG", "v2.0.1"))) {
+			Run r = checkLine(props, pom, env);
+			assertEquals(0, r.exit(), r.err());
+		}
+	}
+
+	@Test
+	void anyOtherVersionThanTheNamedBuildIsRefused() throws Exception {
+		for (String ff : List.of("10.3.1-20261202.abc123def", "10.3.1-20261201.abc123dee", "10.3.1")) {
+			Run r = checkLine(LINE_20 + "frank.build=10.3.1-20261201.abc123def\n", linePom("2.0.1-SNAPSHOT", ff, null),
+					Map.of("CI_COMMIT_BRANCH", "release/2.0"));
+			assertEquals(1, r.exit(), ff);
+			assertTrue(r.err().contains("frank.build=10.3.1-20261201.abc123def"), r.err());
+		}
+	}
+
+	@Test
+	void aNamedBuildThatIsNoExactBuildIsRefused() throws Exception {
+		for (String build : List.of("10.3.1-SNAPSHOT", "10.3.1", "10.3", ".*")) {
+			Run r = checkLine(LINE_20 + "frank.build=" + build + "\n", linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null),
+					Map.of("CI_COMMIT_BRANCH", "release/2.0"));
+			assertEquals(1, r.exit(), build);
+			assertTrue(r.err().contains("frank.build must be"), r.err());
+		}
+	}
+
 	@Test
 	void aMergeRequestIntoAReleaseBranchIsCheckedLikeTheBranch() throws Exception {
 		Run r = checkLine(LINE_20, linePom("2.0.1-SNAPSHOT", "10.3.1-20261201.abc123def", null),
