@@ -539,17 +539,9 @@ cleanup:arch-tags:
       done
   <<: *on-main-or-release
 
-cleanup:packages:
-  stage: cleanup
-  image: alpine:3
-  tags: [docker]
-  needs:
-    - release:bom
-  before_script:
-    - apk add --no-cache curl jq
-  script:
-    - sh scripts/ci/cleanup-packages.sh
-  <<: *on-main-or-release
+# No package clean-up here: main's schedule "Package clean-up" (scripts/ci/cleanup-packages.sh there) covers this
+# project's whole registry, every line, and asks the portal which releases are still supported. The old job of this
+# branch kept only the newest 10 pre-releases and deleted 2.1.0-3243 while instances ran it (2026-12-26).
 
 # ---------------------------------------------------------------------------
 # Open-source distribution: the GitHub Release on a tag (unchanged; see git history for the token notes).
