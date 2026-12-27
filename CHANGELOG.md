@@ -7,8 +7,13 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.0.10] — 2026-12-27
+
 ### In short
 - The landing page calls the commercial console ViscoControl (its new name). Nothing else changes.
+
+### Changed
+- Landing page calls the console ViscoControl (2.0, text only)
 
 ## [2.0.9] — 2026-12-26
 
