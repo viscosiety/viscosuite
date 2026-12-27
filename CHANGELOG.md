@@ -8,6 +8,7 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 ## [Unreleased]
 
 ### In short
+- The landing page calls the commercial console ViscoControl (its new name). Nothing else changes.
 - The runtime runs on the release Frank!Framework 10.4.0 (was a development build of 25 November). It confines
   file access to a filesystem's `root` itself, always. The switch
   `application.security.filesystem.allowPathsOutsideRoot` no longer exists: a configuration that used it to reach
