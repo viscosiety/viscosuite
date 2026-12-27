@@ -72,11 +72,16 @@ abstract class AbstractBearerServiceServlet extends HttpServlet implements Dynam
 	/** {@code BearerOnlyAuthenticator} prefixes every mapped JWT role with this (F!F convention). */
 	protected static final String ROLE_PREFIX = "ROLE_";
 
+	/** Any required role ending in this is a sentinel: it is refused whoever holds it. */
+	static final String UNCONFIGURED_SUFFIX = ":UNCONFIGURED";
+
 	/**
-	 * Fallback when the servlet's securityRoles property is unset -- deliberately a role string no
-	 * real Keycloak-issued token could ever carry, so an unconfigured deploy fails closed.
+	 * Fallback when the servlet's securityRoles property is unset or blank, so an unconfigured
+	 * deploy fails closed. It names no product (before 2.1: {@code viscoforge-tenant:UNCONFIGURED});
+	 * {@link #rejectUnauthorized} refuses it as such, so it does not matter whether a token could
+	 * carry the literal.
 	 */
-	static final String UNCONFIGURED_ROLE = "viscoforge-tenant:UNCONFIGURED";
+	static final String UNCONFIGURED_ROLE = "tenant" + UNCONFIGURED_SUFFIX;
 
 	protected static final ObjectMapper JSON = new ObjectMapper();
 
@@ -94,17 +99,42 @@ abstract class AbstractBearerServiceServlet extends HttpServlet implements Dynam
 	}
 
 	protected final String requiredRole() {
-		return AppConstants.getInstance().getProperty(securityRolesProperty(), UNCONFIGURED_ROLE);
+		String configured = configuredRole();
+		return configured == null ? UNCONFIGURED_ROLE : configured;
+	}
+
+	/** The role the deployment configured, trimmed; null when the property is unset or blank. */
+	private String configuredRole() {
+		String configured = AppConstants.getInstance().getProperty(securityRolesProperty());
+		return configured == null || configured.isBlank() ? null : configured.trim();
 	}
 
 	protected final boolean rejectUnauthorized(HttpServletResponse resp) throws IOException {
-		String required = requiredRole();
-		if (callerHasRole(required)) {
+		String configured = configuredRole();
+		String required = configured == null ? UNCONFIGURED_ROLE : configured;
+		// The sentinel is refused before any comparison: holding the literal opens nothing.
+		if (!required.endsWith(UNCONFIGURED_SUFFIX) && callerHasRole(required)) {
 			return false;
 		}
-		log.warn("rejected {} request: caller does not hold required role [{}]", getName(), required);
+		log.warn(rejectionMessage(getName(), securityRolesProperty(), configured));
 		resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
 		return true;
+	}
+
+	/**
+	 * The log line for a refused request. Three cases an operator must be able to tell apart: no
+	 * role configured, a configured role that is the reserved placeholder (closed for everyone,
+	 * whoever holds it), and a caller without the configured role.
+	 */
+	static String rejectionMessage(String servletName, String property, String configured) {
+		if (configured == null) {
+			return "rejected " + servletName + " request: no role is configured in [" + property + "]; the servlet stays closed";
+		}
+		if (configured.endsWith(UNCONFIGURED_SUFFIX)) {
+			return "rejected " + servletName + " request: the role configured in [" + property + "], [" + configured
+					+ "], is a reserved placeholder (it ends in " + UNCONFIGURED_SUFFIX + "); the servlet stays closed for every caller";
+		}
+		return "rejected " + servletName + " request: caller does not hold required role [" + configured + "]";
 	}
 
 	private static boolean callerHasRole(String required) {

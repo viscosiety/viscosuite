@@ -301,6 +301,22 @@ class DockerfileContractTest {
             "never image content under /opt/viscoforge (a volume on the platform)");
     }
 
+    /**
+     * The console keeps its data under /opt/viscoforge or, from the rename on, /opt/control, and decides
+     * which by what exists there. Both are volumes on the platform: an image that created either directory
+     * would hide a volume's content or make an empty root look like a choice.
+     */
+    @Test
+    void noImagePutsContentUnderEitherConsoleDataRoot() throws IOException {
+        for (String file : List.of("Dockerfile", "Dockerfile.viscostore", "../viscodb/Dockerfile")) {
+            List<String> lines = read(file).lines()
+                .filter(line -> !line.stripLeading().startsWith("#")).collect(Collectors.toList());
+            for (String root : List.of("/opt/viscoforge", "/opt/control")) {
+                assertTrue(lines.stream().noneMatch(l -> l.contains(root)), file + ": never image content under " + root);
+            }
+        }
+    }
+
     @Test
     void everyTomcatContextDeclaresTheLadybugDatasource() throws IOException {
         // Every compose stack sets ladybug.jdbc.datasource=jdbc/ladybug; a context without it fails the

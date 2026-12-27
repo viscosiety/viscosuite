@@ -162,6 +162,85 @@ class PackServletTest {
 		assertEquals(0, responseBody.size());
 	}
 
+	/** A blank value is an unconfigured deploy too: the empty role must never match anything. */
+	@Test
+	void blankRolesPropertyRequiresTheSentinel() throws Exception {
+		AppConstants.getInstance().setProperty(PackServlet.SECURITY_ROLES_PROPERTY, "  ");
+		assertArrayEquals(new String[] { "tenant:UNCONFIGURED" }, servlet.getAccessGrantingRoles());
+		givenCallerWithRole("");
+		servlet.doGet(request, response);
+		verify(response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
+		assertEquals(0, responseBody.size());
+	}
+
+	/**
+	 * The fallback role names no product: the runtime is the same whichever console sits on top of
+	 * it. It is refused as such, so a token that happens to carry the literal (old or new spelling)
+	 * opens nothing on an unconfigured deploy.
+	 */
+	@Test
+	void anUnconfiguredServletRequiresTheNeutralSentinel() throws Exception {
+		AppConstants.getInstance().remove(PackServlet.SECURITY_ROLES_PROPERTY);
+		assertArrayEquals(new String[] { "tenant:UNCONFIGURED" }, servlet.getAccessGrantingRoles());
+
+		for (String held : List.of("viscoforge-tenant:UNCONFIGURED", "tenant:UNCONFIGURED")) {
+			reset(response);
+			givenCallerWithRole(held);
+			servlet.doGet(request, response);
+			verify(response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
+		}
+		assertEquals(0, responseBody.size());
+	}
+
+	/** A sentinel written into the property by hand (either spelling) is as closed as an unset one. */
+	@Test
+	void aConfiguredSentinelStaysClosed() throws Exception {
+		for (String configured : List.of("viscoforge-tenant:UNCONFIGURED", "tenant:UNCONFIGURED")) {
+			reset(response);
+			AppConstants.getInstance().setProperty(PackServlet.SECURITY_ROLES_PROPERTY, configured);
+			givenCallerWithRole(configured);
+			servlet.doGet(request, response);
+			verify(response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
+		}
+		assertEquals(0, responseBody.size());
+	}
+
+	/** The log tells a hand-written placeholder apart from "nothing configured" and from a caller without the role. */
+	@Test
+	void theLogLineSaysWhyARequestWasRefused() {
+		String property = PackServlet.SECURITY_ROLES_PROPERTY;
+		String unset = AbstractBearerServiceServlet.rejectionMessage("pack", property, null);
+		String placeholder = AbstractBearerServiceServlet.rejectionMessage("pack", property, "viscoforge-tenant:UNCONFIGURED");
+		String wrongCaller = AbstractBearerServiceServlet.rejectionMessage("pack", property, "tenant:bo-demo");
+
+		assertEquals("rejected pack request: no role is configured in [" + property + "]; the servlet stays closed", unset);
+		assertEquals("rejected pack request: the role configured in [" + property + "], [viscoforge-tenant:UNCONFIGURED], "
+				+ "is a reserved placeholder (it ends in :UNCONFIGURED); the servlet stays closed for every caller", placeholder);
+		assertEquals("rejected pack request: caller does not hold required role [tenant:bo-demo]", wrongCaller);
+	}
+
+	/** The role is whatever the deployment configures: a new-style name works, and only that name. */
+	@Test
+	void aNewStyleRoleNameIsAcceptedAsConfigured() throws Exception {
+		AppConstants.getInstance().setProperty(PackServlet.SECURITY_ROLES_PROPERTY, "tenant:bo-demo");
+
+		givenCallerWithRole("viscoforge-tenant:bo-demo");
+		servlet.doGet(request, response);
+		verify(response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
+		assertEquals(0, responseBody.size());
+
+		reset(response);
+		when(response.getOutputStream()).thenReturn(new ServletOutputStream() {
+			@Override public boolean isReady() { return true; }
+			@Override public void setWriteListener(WriteListener l) {}
+			@Override public void write(int b) { responseBody.write(b); }
+		});
+		givenCallerWithRole("tenant:bo-demo");
+		servlet.doGet(request, response);
+		verify(response, never()).sendError(anyInt(), anyString());
+		assertTrue(responseBody.size() > 0);
+	}
+
 	@Test
 	void callerWithTheRoleGetsTheDescriptorAsJson() throws Exception {
 		// The servlet serves whatever the registry resolved; install the health values explicitly so the

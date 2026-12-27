@@ -45,7 +45,7 @@ class AddOnsDocTest {
 	@Test
 	void thePageNamesNoInternals() throws IOException {
 		String doc = Files.readString(DOC).toLowerCase(Locale.ROOT);
-		for (String mustNot : List.of("viscoforge", "commercial/", "foundry", "token")) {
+		for (String mustNot : List.of("viscoforge", "viscocontrol", "commercial/", "foundry", "token")) {
 			assertFalse(doc.contains(mustNot), "docs/add-ons.md must not name " + mustNot);
 		}
 	}

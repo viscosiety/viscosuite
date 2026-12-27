@@ -8,7 +8,7 @@
 #                literal value must use the same value (a value starting with ${ is a reference and is skipped),
 #                on a branch release/X.Y (or a merge request into one) visco.line is X.Y
 #   release tags vA.B.C everywhere; vA.B.C.R (R >= 2, an add-on-only revision) only in a project whose pom sets
-#                viscosuite.version (an add-on such as viscoForge). The tag starts with visco.line.
+#                viscosuite.version (an add-on such as ViscoSuite Pro). The tag starts with visco.line.
 #   on release/* and on a release tag
 #                frankframework.version is a Frank!Framework release (A.B.C), no nightly build
 #   a pom with viscosuite.version (an add-on)
@@ -80,7 +80,7 @@ add_on_env() {
 check_add_on_release() {
   add_on_env
   is_published "$(add_on_url "$tag")" "$CI_JOB_TOKEN" "this project's package registry" \
-    || fail "ViscoForge $tag is made by ViscoSuite's tag; for a ViscoForge-only fix tag v$tag.2"
+    || fail "ViscoSuite Pro $tag is made by ViscoSuite's tag; for a fix in ViscoSuite Pro alone tag v$tag.2"
 }
 
 # check_revision: vA.B.C.R builds on the published ViscoSuite A.B.C and follows the highest revision tag of A.B.C.
@@ -88,7 +88,7 @@ check_revision() {
   case "$rev" in
     0*) fail "tag $raw_tag: a revision is a number from 2 up, without a leading zero" ;;
     ??????*) fail "tag $raw_tag: revision $rev is too large; a revision is a number from 2 to 99999" ;;
-    1) fail "tag $raw_tag: revision 1 is the plain v$tag, made by ViscoSuite's tag; the first ViscoForge-only fix is v$tag.2" ;;
+    1) fail "tag $raw_tag: revision 1 is the plain v$tag, made by ViscoSuite's tag; the first fix in ViscoSuite Pro alone is v$tag.2" ;;
   esac
   is_published "$(suite_release_url "$tag")" "" "ViscoSuite's package registry" \
     || fail "tag $raw_tag: ViscoSuite $tag is not published; a revision builds on a published ViscoSuite release"
