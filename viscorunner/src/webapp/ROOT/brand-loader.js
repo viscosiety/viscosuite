@@ -1,8 +1,11 @@
 // Optional deployment brand for the suite's own pages. A deployment that runs ViscoSuite under its
 // own name can make a brand.json reachable at the URL in this script's data-brand-url attribute:
 //
-//   { "productName": "...", "names": { "link": "...", "store": "...", "suite": "...", "company": "..." },
-//     "colors": { "primary": "#rrggbb", "dark": "#rrggbb" } }
+//   { "productName": "...", "names": { "link": "...", "store": "...", "suite": "...", "control": "...",
+//     "company": "..." }, "colors": { "primary": "#rrggbb", "dark": "#rrggbb" } }
+//
+// The console's name is the key "control"; a brand.json written before the rename calls it "forge",
+// and that is read when "control" is absent or empty.
 //
 // When it answers, the page shows those names ([data-product-name], [data-brand-name="<key>"],
 // <html data-brand-title="product|<key>">) and colours. When it does not (the usual case), nothing
@@ -13,6 +16,13 @@
   if (!url || !window.fetch) return;
 
   var HEX = /^#[0-9a-fA-F]{6}$/;
+  var LEGACY_KEYS = { control: 'forge' };   // a brand.json written before the rename
+
+  function nameOf(names, key) {
+    var value = names[key];
+    if (typeof value !== 'string' || !value) value = names[LEGACY_KEYS[key]];
+    return typeof value === 'string' && value ? value : null;
+  }
 
   function apply(brand) {
     var names = brand.names || {};
@@ -22,14 +32,14 @@
       if (product) el.textContent = product;
     });
     document.querySelectorAll('[data-brand-name]').forEach(function (el) {
-      var value = names[el.getAttribute('data-brand-name')];
-      if (typeof value === 'string' && value) el.textContent = value;
+      var value = nameOf(names, el.getAttribute('data-brand-name'));
+      if (value) el.textContent = value;
     });
     var titleKey = document.documentElement.getAttribute('data-brand-title');
     if (titleKey) {
-      var titleName = titleKey === 'product' ? product : names[titleKey];
+      var titleName = titleKey === 'product' ? product : nameOf(names, titleKey);
       var prefix = document.documentElement.getAttribute('data-brand-title-prefix') || '';
-      if (typeof titleName === 'string' && titleName) document.title = prefix + titleName;
+      if (titleName) document.title = prefix + titleName;
     }
     var colors = brand.colors || {};
     if (HEX.test(colors.primary || '') && HEX.test(colors.dark || '')) {
