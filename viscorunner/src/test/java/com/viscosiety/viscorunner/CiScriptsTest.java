@@ -618,7 +618,15 @@ class CiScriptsTest {
 	void aHandMadeThreePartAddOnTagIsRefused() throws Exception {
 		TagRun t = addOnTag("v2.0.1", List.of("v2.0.1"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
 		assertEquals(1, t.run().exit());
-		assertTrue(t.run().err().contains("ViscoForge 2.0.1 is made by ViscoSuite's tag; for a ViscoForge-only fix tag v2.0.1.2"), t.run().err());
+		assertTrue(t.run().err().contains("ViscoSuite Pro 2.0.1 is made by ViscoSuite's tag; for a fix in ViscoSuite Pro alone tag v2.0.1.2"), t.run().err());
+	}
+
+	/** The guard is one file in two repositories; its texts name the add-on by its product name, never the old one. */
+	@Test
+	void theGuardNamesTheAddOnViscoSuitePro() throws Exception {
+		String guard = Files.readString(Path.of("..").toAbsolutePath().normalize().resolve("scripts/ci/check-release-line.sh"));
+		assertTrue(guard.contains("an add-on such as ViscoSuite Pro"), "the header names the add-on");
+		assertFalse(guard.contains("ViscoForge"), "no text of the guard says ViscoForge");
 	}
 
 	/** Counted from git tags: the add-on's registry is not asked (its old packages may have been cleaned up). */
@@ -682,7 +690,8 @@ class CiScriptsTest {
 	void revisionOneIsRefusedWithoutAskingTheRegistry() throws Exception {
 		TagRun t = addOnTag("v2.0.1.1", List.of("v2.0.1", "v2.0.1.1"), List.of(suiteRelease("2.0.1")), List.of(), Map.of());
 		assertEquals(1, t.run().exit());
-		assertTrue(t.run().err().contains("revision 1") && t.run().err().contains("v2.0.1.2"), t.run().err());
+		assertTrue(t.run().err().contains("revision 1 is the plain v2.0.1, made by ViscoSuite's tag; "
+				+ "the first fix in ViscoSuite Pro alone is v2.0.1.2"), t.run().err());
 		assertEquals(List.of(), t.calls());
 	}
 
