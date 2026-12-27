@@ -29,7 +29,10 @@ class LandingPageTest {
     void theBrandLoaderReadsTheOldKeyWhenTheNewOneIsAbsent() throws Exception {
         String js = Files.readString(LOADER);
         assertTrue(js.contains("LEGACY_KEYS = { control: 'forge' }"), "control falls back to forge");
-        assertTrue(js.contains("names[LEGACY_KEYS[key]]"), "the fallback is read only through the table");
+        assertTrue(js.contains("value = names[LEGACY_KEYS[key]];"), "the fallback is read only through the table");
+        // A key without an older name (link, store, suite, company) must not be looked up as names[undefined].
+        int guard = js.indexOf("if (!Object.prototype.hasOwnProperty.call(LEGACY_KEYS, key)) return null;");
+        assertTrue(guard >= 0 && guard < js.indexOf("names[LEGACY_KEYS[key]]"), "the table is asked only for a key it holds");
         assertFalse(js.contains("names[el.getAttribute('data-brand-name')]"), "no lookup bypasses the fallback");
         assertFalse(js.contains("names[titleKey]"), "the title goes through the same lookup");
     }

@@ -99,19 +99,42 @@ abstract class AbstractBearerServiceServlet extends HttpServlet implements Dynam
 	}
 
 	protected final String requiredRole() {
-		String configured = AppConstants.getInstance().getProperty(securityRolesProperty(), UNCONFIGURED_ROLE);
-		return configured == null || configured.isBlank() ? UNCONFIGURED_ROLE : configured.trim();
+		String configured = configuredRole();
+		return configured == null ? UNCONFIGURED_ROLE : configured;
+	}
+
+	/** The role the deployment configured, trimmed; null when the property is unset or blank. */
+	private String configuredRole() {
+		String configured = AppConstants.getInstance().getProperty(securityRolesProperty());
+		return configured == null || configured.isBlank() ? null : configured.trim();
 	}
 
 	protected final boolean rejectUnauthorized(HttpServletResponse resp) throws IOException {
-		String required = requiredRole();
+		String configured = configuredRole();
+		String required = configured == null ? UNCONFIGURED_ROLE : configured;
 		// The sentinel is refused before any comparison: holding the literal opens nothing.
 		if (!required.endsWith(UNCONFIGURED_SUFFIX) && callerHasRole(required)) {
 			return false;
 		}
-		log.warn("rejected {} request: caller does not hold required role [{}]", getName(), required);
+		log.warn(rejectionMessage(getName(), securityRolesProperty(), configured));
 		resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
 		return true;
+	}
+
+	/**
+	 * The log line for a refused request. Three cases an operator must be able to tell apart: no
+	 * role configured, a configured role that is the reserved placeholder (closed for everyone,
+	 * whoever holds it), and a caller without the configured role.
+	 */
+	static String rejectionMessage(String servletName, String property, String configured) {
+		if (configured == null) {
+			return "rejected " + servletName + " request: no role is configured in [" + property + "]; the servlet stays closed";
+		}
+		if (configured.endsWith(UNCONFIGURED_SUFFIX)) {
+			return "rejected " + servletName + " request: the role configured in [" + property + "], [" + configured
+					+ "], is a reserved placeholder (it ends in " + UNCONFIGURED_SUFFIX + "); the servlet stays closed for every caller";
+		}
+		return "rejected " + servletName + " request: caller does not hold required role [" + configured + "]";
 	}
 
 	private static boolean callerHasRole(String required) {

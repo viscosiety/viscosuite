@@ -205,6 +205,20 @@ class PackServletTest {
 		assertEquals(0, responseBody.size());
 	}
 
+	/** The log tells a hand-written placeholder apart from "nothing configured" and from a caller without the role. */
+	@Test
+	void theLogLineSaysWhyARequestWasRefused() {
+		String property = PackServlet.SECURITY_ROLES_PROPERTY;
+		String unset = AbstractBearerServiceServlet.rejectionMessage("pack", property, null);
+		String placeholder = AbstractBearerServiceServlet.rejectionMessage("pack", property, "viscoforge-tenant:UNCONFIGURED");
+		String wrongCaller = AbstractBearerServiceServlet.rejectionMessage("pack", property, "tenant:bo-demo");
+
+		assertEquals("rejected pack request: no role is configured in [" + property + "]; the servlet stays closed", unset);
+		assertEquals("rejected pack request: the role configured in [" + property + "], [viscoforge-tenant:UNCONFIGURED], "
+				+ "is a reserved placeholder (it ends in :UNCONFIGURED); the servlet stays closed for every caller", placeholder);
+		assertEquals("rejected pack request: caller does not hold required role [tenant:bo-demo]", wrongCaller);
+	}
+
 	/** The role is whatever the deployment configures: a new-style name works, and only that name. */
 	@Test
 	void aNewStyleRoleNameIsAcceptedAsConfigured() throws Exception {

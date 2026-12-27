@@ -20,7 +20,11 @@
 
   function nameOf(names, key) {
     var value = names[key];
-    if (typeof value !== 'string' || !value) value = names[LEGACY_KEYS[key]];
+    if (typeof value === 'string' && value) return value;
+    // Only a key that HAS an older name is looked up again: names[undefined] would read a key
+    // called "undefined".
+    if (!Object.prototype.hasOwnProperty.call(LEGACY_KEYS, key)) return null;
+    value = names[LEGACY_KEYS[key]];
     return typeof value === 'string' && value ? value : null;
   }
 

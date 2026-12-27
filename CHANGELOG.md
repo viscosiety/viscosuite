@@ -8,12 +8,15 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 ## [Unreleased]
 
 ### In short
-- The landing page calls the commercial console ViscoControl (its new name). Nothing else changes.
-- A servlet under `/api-service/` whose required role is not configured (unset or blank) stays closed with the
-  neutral role `tenant:UNCONFIGURED` (was `viscoforge-tenant:UNCONFIGURED`), and a role ending in `:UNCONFIGURED`
-  is now refused whoever holds it. A configured role works as before, whatever it is called.
-- A deployment's own brand names the console under the key `control` in its `brand.json`. The old key `forge`
-  is still read when `control` is absent, so an existing brand keeps showing its own name.
+- The landing page calls the commercial console ViscoControl (its new name). The addresses, the settings and
+  the console itself are unchanged.
+- A servlet under `/api-service/` whose required role is not configured (unset or blank) stays closed and
+  requires the neutral placeholder role `tenant:UNCONFIGURED` (was `viscoforge-tenant:UNCONFIGURED`). A role
+  ending in `:UNCONFIGURED` is now refused whoever holds it, also when it was written into the setting by
+  hand; the log says which of the two it was. A configured role works as before, whatever it is called.
+- The landing page reads the console's name from the key `control` in a deployment's own `brand.json`. The
+  old key `forge` is still read when `control` is absent or empty, so an existing brand keeps showing its
+  own name.
 - The release check both repositories share (`scripts/ci/check-release-line.sh`) calls the add-on ViscoSuite Pro in
   its two refusals. The old addresses under `/viscoforge` keep working, and a test now holds those rules in place.
 - The runtime runs on the release Frank!Framework 10.4.0 (was a development build of 25 November). It confines
