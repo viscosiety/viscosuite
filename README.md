@@ -341,7 +341,8 @@ is built on:
   against it.
 - ViscoForge is an add-on (`docs/add-ons.md` lists what an add-on may use). A ViscoSuite release tag starts the
   ViscoForge release with the same number, and the ViscoSuite release pipeline waits for it. A fix to ViscoForge
-  alone is a revision on the same ViscoSuite release: `2.0.3.2` after `2.0.3`.
+  alone is a revision on the same ViscoSuite release: `2.0.3.2` after `2.0.3`. The console a ViscoForge release
+  contains is called ViscoControl.
 - Releases before 2.0.0 (1.x) used their own numbers: ViscoSuite 1.3.x and ViscoForge 1.6.x were built on
   the same code with different numbers.
 
@@ -373,10 +374,11 @@ maintainer and flow back with authorship preserved.
 
 Everything in this repository — ViscoLink, ViscoStore, ViscoRunner, the Healthcare pack and the
 reference configurations — is and stays **Apache-2.0**. (The ViscoLink IG is not part of
-this repository.) Viscosiety, the company behind ViscoSuite, additionally offers **ViscoForge**: a
+this repository.) Viscosiety, the company behind ViscoSuite, additionally offers **ViscoControl**
+(called ViscoForge until December 2026): a
 commercial, proprietary overlay on top of ViscoLink — an operator console for organisations
 that *run* flows rather than build them (message triage, journey timelines, audited
-retry/resolve with hash-chained audit logging, deployment manifests). ViscoForge is not part
+retry/resolve with hash-chained audit logging, deployment manifests). ViscoControl is not part
 of this repository; the suite is fully usable without it, forever, and does not depend on it. What any add-on may rely on is documented in [docs/add-ons.md](docs/add-ons.md).
 
 ## Support & services
@@ -386,7 +388,7 @@ Community support in issues is best-effort. For production deployments, Viscosie
 - **Integration quickscan** — your current landscape, the Wegiz/EHDS gap, a concrete route
 - **Fixed-scope pilot** — your first interface live in 30 days, production-grade
 - **Support retainer** — SLA, maintenance and on-call for ViscoSuite deployments
-- **ViscoForge** — the operator console, with implementation and training
+- **ViscoControl** — the operator console, with implementation and training
 
 Contact: [viscosiety.com](https://viscosiety.com).
 
