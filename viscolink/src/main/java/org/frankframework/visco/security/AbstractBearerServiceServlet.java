@@ -72,11 +72,16 @@ abstract class AbstractBearerServiceServlet extends HttpServlet implements Dynam
 	/** {@code BearerOnlyAuthenticator} prefixes every mapped JWT role with this (F!F convention). */
 	protected static final String ROLE_PREFIX = "ROLE_";
 
+	/** Any required role ending in this is a sentinel: it is refused whoever holds it. */
+	static final String UNCONFIGURED_SUFFIX = ":UNCONFIGURED";
+
 	/**
-	 * Fallback when the servlet's securityRoles property is unset -- deliberately a role string no
-	 * real Keycloak-issued token could ever carry, so an unconfigured deploy fails closed.
+	 * Fallback when the servlet's securityRoles property is unset or blank, so an unconfigured
+	 * deploy fails closed. It names no product (before 2.1: {@code viscoforge-tenant:UNCONFIGURED});
+	 * {@link #rejectUnauthorized} refuses it as such, so it does not matter whether a token could
+	 * carry the literal.
 	 */
-	static final String UNCONFIGURED_ROLE = "viscoforge-tenant:UNCONFIGURED";
+	static final String UNCONFIGURED_ROLE = "tenant" + UNCONFIGURED_SUFFIX;
 
 	protected static final ObjectMapper JSON = new ObjectMapper();
 
@@ -94,12 +99,14 @@ abstract class AbstractBearerServiceServlet extends HttpServlet implements Dynam
 	}
 
 	protected final String requiredRole() {
-		return AppConstants.getInstance().getProperty(securityRolesProperty(), UNCONFIGURED_ROLE);
+		String configured = AppConstants.getInstance().getProperty(securityRolesProperty(), UNCONFIGURED_ROLE);
+		return configured == null || configured.isBlank() ? UNCONFIGURED_ROLE : configured.trim();
 	}
 
 	protected final boolean rejectUnauthorized(HttpServletResponse resp) throws IOException {
 		String required = requiredRole();
-		if (callerHasRole(required)) {
+		// The sentinel is refused before any comparison: holding the literal opens nothing.
+		if (!required.endsWith(UNCONFIGURED_SUFFIX) && callerHasRole(required)) {
 			return false;
 		}
 		log.warn("rejected {} request: caller does not hold required role [{}]", getName(), required);

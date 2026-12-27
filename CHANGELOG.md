@@ -9,6 +9,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ### In short
 - The landing page calls the commercial console ViscoControl (its new name). Nothing else changes.
+- A servlet under `/api-service/` whose required role is not configured (unset or blank) stays closed with the
+  neutral role `tenant:UNCONFIGURED` (was `viscoforge-tenant:UNCONFIGURED`), and a role ending in `:UNCONFIGURED`
+  is now refused whoever holds it. A configured role works as before, whatever it is called.
 - The runtime runs on the release Frank!Framework 10.4.0 (was a development build of 25 November). It confines
   file access to a filesystem's `root` itself, always. The switch
   `application.security.filesystem.allowPathsOutsideRoot` no longer exists: a configuration that used it to reach
