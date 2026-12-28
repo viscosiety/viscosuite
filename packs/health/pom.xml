@@ -6,7 +6,7 @@
 
 	<groupId>com.visco</groupId>
 	<artifactId>viscolink-pack-health</artifactId>
-	<version>2.1.0-SNAPSHOT</version>
+	<version>3.0.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 
 	<name>ViscoLink healthcare pack</name>
@@ -16,7 +16,7 @@
 		<!-- Keep these four in lock-step with viscolink/pom.xml: the pack's provided jars must be
 		     the exact versions the WAR ships, or the class path is not the one D8 promises.
 		     (ladybug.version is read by the dependencyManagement block copied below.) -->
-		<frankframework.version>10.4.0</frankframework.version>
+		<frankframework.version>11.0.0-20261223.f3c1e01a8</frankframework.version>
 		<ladybug.version>4.1-20261208.175330</ladybug.version>
 		<hapi.version>9.0.1</hapi.version>
 		<junit.version>5.14.5</junit.version>
