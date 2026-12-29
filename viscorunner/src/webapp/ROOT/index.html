@@ -138,7 +138,7 @@
 
   <header>
     <h1 data-product-name>ViscoSuite</h1>
-    <p data-pack-tagline>Integration platform</p>
+    <p>Integration platform</p>
   </header>
 
   <div id="loading"><span class="spinner"></span>Checking services…</div>
@@ -223,10 +223,10 @@
   <script>
     // The pack and the release come from components.json, written by the fetcher next to this page
     // (fat images at build, the commercial runner at start). Without it: the core's words, no stamp.
+    // The tagline is the same on every instance: a pack is an addition, not the product's identity.
     (function () {
       var words = {
-        'pack-health': { tagline: 'Healthcare integration platform',
-                         blurb: 'Ingests HL7v2, FHIR, and custom source data. Converts, validates, and routes messages to the CDR.' }
+        'pack-health': { blurb: 'Receives, converts, validates and routes messages between your systems, including HL7v2 and FHIR.' }
       };
       fetch('components.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -238,7 +238,6 @@
             if (comp.id === 'console') document.getElementById('card-console').removeAttribute('hidden');
             var w = words[comp.id];
             if (!w) return;
-            document.querySelector('[data-pack-tagline]').textContent = w.tagline;
             document.querySelector('[data-pack-blurb]').textContent = w.blurb;
             stamp.push('pack ' + comp.id.replace('pack-', '') + ' ' + comp.version);
           });
