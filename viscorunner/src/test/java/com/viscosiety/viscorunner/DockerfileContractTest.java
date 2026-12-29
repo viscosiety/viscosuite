@@ -408,10 +408,12 @@ class DockerfileContractTest {
         }
         assertTrue(page.contains("%%BUILD_TIMESTAMP%%") && read("Dockerfile").contains("%%BUILD_TIMESTAMP%%")
                 && read("Dockerfile.viscostore").contains("%%BUILD_TIMESTAMP%%"), "the build stamp is still baked by both Dockerfiles");
-        assertTrue(page.contains("<p data-pack-tagline>Integration platform</p>"), "the core's tagline is the page's default");
+        assertTrue(page.contains("<p>Integration platform</p>"), "one tagline, whatever pack is installed");
         assertTrue(page.contains("data-pack-blurb") && page.contains("<span data-pack-stamp></span>"), "pack blurb and stamp slots");
         assertTrue(page.contains("fetch('components.json'"), "the page reads components.json (written by the fetcher next to it)");
-        assertTrue(page.contains("'pack-health'") && page.contains("Healthcare integration platform"), "the health pack's words live in the page");
+        assertTrue(page.contains("'pack-health'") && page.contains("including HL7v2 and FHIR."), "the health pack's card text lives in the page");
+        assertFalse(page.contains("Healthcare integration platform") || page.contains("data-pack-tagline"), "a pack never changes the tagline");
+        assertFalse(page.contains("to the CDR"), "an instance with the health pack need not have a store");
         assertTrue(page.contains("Viscosiety B.V.</span><span data-pack-stamp></span>%%BUILD_TIMESTAMP%%"), "the footer: company (brandable), pack/release stamp, then build stamp");
     }
 
