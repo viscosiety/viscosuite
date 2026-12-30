@@ -7,6 +7,13 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.1.3] — 2026-12-31
+
+### In short
+- No changes to ViscoSuite itself. The images are built again, with the Ubuntu security updates of this day.
+- Released together with ViscoSuite Pro 2.1.3, whose ViscoControl console no longer lists demo flows that are not on
+  the instance.
+
 ## [2.1.2] — 2026-12-30
 
 ### In short
