@@ -39,9 +39,10 @@ CUTOFF="$(date -u -d "@$(( $(date +%s) - MIN_AGE_DAYS * 86400 ))" +%Y-%m-%dT%H:%
 API="${CI_API_V4_URL:?}/projects/${CI_PROJECT_ID:?}"
 . "$(dirname "$0")/lib/packages.sh"
 token_cfg_init
+# Oldest first: one page of 100 is read, and a run must see the versions that are due, not the newest ones.
 for name in com/visco/viscolink com/visco/viscolink-pack-health com/visco/viscostore com/visco/viscosuite-release; do
   curl --fail --silent --show-error --config "$_VF_TOKEN_CFG" \
-    "$API/packages?package_type=maven&package_name=$name&order_by=created_at&sort=desc&per_page=100" \
+    "$API/packages?package_type=maven&package_name=$name&order_by=created_at&sort=asc&per_page=100" \
     | jq -r --arg n "$name" '.[] | select(.name == $n) | [.created_at, .version, .id] | @tsv' \
     | decide "$KEEP_FILE" "$CUTOFF" \
     | while read -r action id version _rest; do
