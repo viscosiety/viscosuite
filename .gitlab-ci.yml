@@ -8,8 +8,8 @@
 #   docker            viscobase, viscorunner (fat), viscolink (fat), viscostore, viscodb — per architecture, each smoke-tested before its push
 #   manifest          multi-arch manifests; viscolink:<v>-core is viscobase under another name
 #   release           the release BOM viscosuite-release:<v> (and the anonymous-pull proof)
-#   downstream        trigger viscoForge on a push to main (UPSTREAM_RELEASE + UPSTREAM_TAG); on a release tag the
-#                     viscoForge release of the same number (waited for); the GitHub release on a tag
+#   downstream        trigger ViscoControl on a push to main (UPSTREAM_RELEASE + UPSTREAM_TAG); on a release tag the
+#                     ViscoSuite Pro release of the same number (waited for); the GitHub release on a tag
 #   cleanup           per-arch image tags; old main-commit packages
 #
 # Version (scripts/ci/version.sh): a tag vA.B.C publishes A.B.C (it must equal the poms' A.B.C-SNAPSHOT
@@ -475,14 +475,12 @@ release:bom:
   <<: *on-main-or-release
 
 # ---------------------------------------------------------------------------
-# Stage: downstream — trigger ViscoSuite Pro (the ViscoControl console and its packages, called viscoForge until
-# December 2026) once the release exists. Its project path is the GitLab CI/CD variable CONTROL_PROJECT of this
+# Stage: downstream — trigger ViscoSuite Pro (the ViscoControl console and its packages) once the release exists. Its project path is the GitLab CI/CD variable CONTROL_PROJECT of this
 # project, not a value in this file: GitLab does not follow the old path of a renamed project in a trigger, and a
 # variable changes it on every branch and tag at once. UPSTREAM_RELEASE is the version
-# (viscoForge resolves the Suite BOM from it, from M2 on); UPSTREAM_TAG stays for the Forge pipeline as
-# it is today (it builds FROM viscorunner:<sha> until M2). VERSION comes from package's dotenv report.
-# Only a push to main triggers, never a tag: the trigger builds viscoForge's main, which follows this
-# project's main. A release tag starts viscoForge's release instead (trigger:viscocontrol-release below). A
+# (ViscoControl resolves the Suite BOM from it); UPSTREAM_TAG is the commit, accepted there and unused. VERSION comes from package's dotenv report.
+# Only a push to main triggers, never a tag: the trigger builds ViscoControl's main, which follows this
+# project's main. A release tag starts the ViscoSuite Pro release instead (trigger:viscocontrol-release below). A
 # release branch cut from main inherits this rule and never triggers.
 # ---------------------------------------------------------------------------
 trigger:viscocontrol:
@@ -507,13 +505,13 @@ trigger:viscocontrol:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 # ---------------------------------------------------------------------------
-# Stage: downstream — the viscoForge release of a ViscoSuite release (viscoFoundry spec 2026-12-06, section 4.2).
+# Stage: downstream — the ViscoSuite Pro release of a ViscoSuite release (viscoFoundry spec 2026-12-06, section 4.2).
 # Release tags vA.B.C only; never a merge request, a branch or a schedule. prepare:viscocontrol-release finds the
 # branch that carries line A.B in this project (scripts/ci/home-branch.sh: release/A.B, or main while main carries
-# that line) and hands it on; viscoForge's branches pair with ours, so the same name is triggered there, with
-# UPSTREAM_RELEASE=A.B.C and CONTROL_AUTO_RELEASE=1. strategy: depend: this tag pipeline waits for viscoForge's whole
+# that line) and hands it on; ViscoControl's branches pair with ours, so the same name is triggered there, with
+# UPSTREAM_RELEASE=A.B.C and CONTROL_AUTO_RELEASE=1. strategy: depend: this tag pipeline waits for ViscoControl's whole
 # pipeline and is red when that release fails (not allow_failure: the release is done when both editions are).
-# The bridge runs as the person who pushed the tag: they need to be allowed to run pipelines on viscoForge's
+# The bridge runs as the person who pushed the tag: they need to be allowed to run pipelines on ViscoControl's
 # protected release branches.
 # ---------------------------------------------------------------------------
 prepare:viscocontrol-release:
@@ -529,7 +527,7 @@ prepare:viscocontrol-release:
     - VERSION=$(sh scripts/ci/version.sh)
     - BRANCH=$(sh scripts/ci/home-branch.sh "$VERSION")
     - printf 'CONTROL_BRANCH=%s\nCONTROL_RELEASE=%s\n' "$BRANCH" "$VERSION" > control-release.env
-    - echo "viscoForge $VERSION is released from its branch $BRANCH. If viscoForge has no branch $BRANCH, the trigger fails; create it from the previous release branch first."
+    - echo "ViscoSuite Pro $VERSION is released from its branch $BRANCH. If ViscoControl has no branch $BRANCH, the trigger fails; create it from the previous release branch first."
   artifacts:
     reports:
       dotenv: control-release.env

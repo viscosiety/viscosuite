@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# viscodb: PostgreSQL 16 for ViscoSuite and ViscoForge instances, on the same Ubuntu as viscobase,
+# viscodb: PostgreSQL 16 for ViscoSuite instances of both editions, on the same Ubuntu as viscobase,
 # without gosu, running as uid 999 from the start. Spec: viscoFoundry
 # docs/superpowers/specs/2026-12-04-database-image-design.md.
 
