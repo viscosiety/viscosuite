@@ -7,9 +7,15 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-30
+
 ### In short
 - The landing page says "Integration platform" on every instance, also with the healthcare pack. The ViscoLink
   card then names HL7v2 and FHIR, and no longer mentions a clinical data repository that may not be there.
+
+### Changed
+- Landing page: one neutral tagline, whatever pack is installed (2.1)
+- CI: add-on project path from a variable, CONTROL_ names (release/2.1)
 
 ## [2.1.0] — 2026-12-28
 
