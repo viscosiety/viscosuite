@@ -500,7 +500,7 @@
 			     (/opt/frank/lib) for ContextFailureEventPublisher; relocating Jackson keeps plain
 			     com.fasterxml.jackson.* OFF the shared classloader, so a WAR that resolves a Jackson
 			     class across the WEB-INF/lib boundary can never pick up a conflicting shared copy
-			     (which caused a YAMLFactory/JsonFactory VerifyError in viscoforge.war). -->
+			     (which caused a YAMLFactory/JsonFactory VerifyError in console.war). -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-shade-plugin</artifactId>

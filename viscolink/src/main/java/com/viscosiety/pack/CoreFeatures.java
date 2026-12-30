@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * What this core build can do beyond the Frank!Framework, by stable name. Rendered as the
- * descriptor's {@code features}; clients (viscoFoundry, the ViscoForge console) use it to tell
+ * descriptor's {@code features}; clients (viscoFoundry, the ViscoControl console) use it to tell
  * which runner images carry a capability. A core list, not part of the {@link PackDescriptor} SPI:
  * a pack does not change it. Names are append-only; never rename one.
  */

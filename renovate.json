@@ -107,7 +107,7 @@
       "dependencyDashboardApproval": false
     },
     {
-      "description": "HAPI FHIR is one version for the store (its hapi-fhir parent in viscostore/pom.xml) and the healthcare pack (hapi.version); ViscoForge's pack must follow it by hand.",
+      "description": "HAPI FHIR is one version for the store (its hapi-fhir parent in viscostore/pom.xml) and the healthcare pack (hapi.version); ViscoControl's pack must follow it by hand.",
       "matchPackageNames": [
         "/^ca\\.uhn\\.hapi\\.fhir:/"
       ],
@@ -119,7 +119,7 @@
       "dependencyDashboardApproval": false
     },
     {
-      "description": "HAPI HL7v2 is one version for the healthcare pack, hl7util and the runner's tests: one merge request, never one library at a time. The hand-kept library list moves with it; ViscoForge's pack must follow by hand.",
+      "description": "HAPI HL7v2 is one version for the healthcare pack, hl7util and the runner's tests: one merge request, never one library at a time. The hand-kept library list moves with it; ViscoControl's pack must follow by hand.",
       "matchPackageNames": [
         "/^ca\\.uhn\\.hapi:/"
       ],
@@ -179,7 +179,7 @@
       "dependencyDashboardApproval": false
     },
     {
-      "description": "The HAPI FHIR patch on a release branch: store and healthcare pack together. The hand-kept library list (viscorunner/src/test/resources/golden/health-webapp-libs.txt) moves with it, and ViscoForge's pack on the same release branch must follow by hand, merged first.",
+      "description": "The HAPI FHIR patch on a release branch: store and healthcare pack together. The hand-kept library list (viscorunner/src/test/resources/golden/health-webapp-libs.txt) moves with it, and ViscoControl's pack on the same release branch must follow by hand, merged first.",
       "matchBaseBranches": ["/^release\\//"],
       "matchPackageNames": ["/^ca\\.uhn\\.hapi\\.fhir:/"],
       "enabled": true,

@@ -320,16 +320,16 @@ that keep their own licences (see License).
 
 ## Version numbers
 
-From 2.0.0 on (planned; the first 2.x release is not out yet) ViscoSuite and ViscoForge are released
-together, with one number: ViscoSuite 2.0.3 and ViscoForge 2.0.3 will be built on the same ViscoSuite code.
+From 2.0.0 on ViscoSuite and ViscoSuite Pro (ViscoSuite with the commercial console ViscoControl) are released
+together, with one number: ViscoSuite 2.1.0 and ViscoSuite Pro 2.1.0 are built on the same ViscoSuite code.
 The first two numbers follow the Frank!Framework minor the release is built on:
 
-| Frank!Framework | ViscoSuite / ViscoForge |
-|-----------------|-------------------------|
-| 10.3            | 2.0                     |
-| 10.4            | 2.1                     |
-| 11.0            | 3.0                     |
-| 11.1            | 3.1                     |
+| Frank!Framework | ViscoSuite / ViscoSuite Pro |
+|-----------------|-----------------------------|
+| 10.3            | 2.0                         |
+| 10.4            | 2.1                         |
+| 11.0            | 3.0                         |
+| 11.1            | 3.1                         |
 
 - The last number moves with every release of a line: fixes, security updates, features that break no
   existing configuration, and a Frank!Framework patch release (Frank!Framework 10.3.1 becomes the next 2.0.x).
@@ -338,12 +338,11 @@ The first two numbers follow the Frank!Framework minor the release is built on:
   gets features.
 - `release-line.properties` names the line and the Frank!Framework minor of the branch; CI checks the poms
   against it.
-- ViscoForge is an add-on (`docs/add-ons.md` lists what an add-on may use). A ViscoSuite release tag starts the
-  ViscoForge release with the same number, and the ViscoSuite release pipeline waits for it. A fix to ViscoForge
-  alone is a revision on the same ViscoSuite release: `2.0.3.2` after `2.0.3`. The console a ViscoForge release
-  contains is called ViscoControl.
-- Releases before 2.0.0 (1.x) used their own numbers: ViscoSuite 1.3.x and ViscoForge 1.6.x were built on
-  the same code with different numbers.
+- ViscoControl is an add-on (`docs/add-ons.md` lists what an add-on may use). A ViscoSuite release tag starts the
+  ViscoSuite Pro release with the same number, and the ViscoSuite release pipeline waits for it. A fix to
+  ViscoControl alone is a revision on the same ViscoSuite release: `2.1.0.2` after `2.1.0`.
+- Releases before 2.0.0 (1.x) used their own numbers: ViscoSuite 1.3.x and release 1.6.x of the console were
+  built on the same code.
 
 ### How releases are made
 

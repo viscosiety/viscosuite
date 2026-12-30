@@ -1,6 +1,6 @@
 # viscodb
 
-PostgreSQL 16 for the suite stack of ViscoSuite and ViscoForge instances: Ubuntu 24.04 (the same
+PostgreSQL 16 for the suite stack of ViscoSuite instances of both editions: Ubuntu 24.04 (the same
 base as viscobase), PostgreSQL from apt.postgresql.org, running as uid 999 from the start, without
 gosu. Same environment, init folder and port as the official `postgres:16` image.
 

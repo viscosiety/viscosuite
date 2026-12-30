@@ -48,7 +48,7 @@ import org.frankframework.util.AppConstants;
  * guards {@code /api/*} owns direct calls. Since F!F's allowBearerAuthentication
  * (frankframework/frankframework#11542) a direct Bearer call passes when that guard is
  * the OAuth2 chain -- but a deployment can hand {@code servlet.ApiListenerServlet} to a
- * tenant-facing HTTP-Basic authenticator (ViscoForge's API-exposure / API-users modes),
+ * tenant-facing HTTP-Basic authenticator (the hosting portal's API-exposure / API-users modes),
  * and then a direct Bearer call gets that chain's 401 Basic challenge (realm "Frank",
  * live-observed 2026-09-04 after this servlet was briefly removed). This gateway is what
  * keeps PLATFORM access independent of the TENANT-FACING exposure mode, which is why it

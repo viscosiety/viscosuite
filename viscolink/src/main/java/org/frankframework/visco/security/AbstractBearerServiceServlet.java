@@ -77,7 +77,7 @@ abstract class AbstractBearerServiceServlet extends HttpServlet implements Dynam
 
 	/**
 	 * Fallback when the servlet's securityRoles property is unset or blank, so an unconfigured
-	 * deploy fails closed. It names no product (before 2.1: {@code viscoforge-tenant:UNCONFIGURED});
+	 * deploy fails closed. It names no product;
 	 * {@link #rejectUnauthorized} refuses it as such, so it does not matter whether a token could
 	 * carry the literal.
 	 */

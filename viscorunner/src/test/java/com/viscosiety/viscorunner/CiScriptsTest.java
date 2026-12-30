@@ -94,7 +94,7 @@ class CiScriptsTest {
 			+ "2026-10-01T10:00:00.000Z\t1.3.0-1849\t2\n"    // unsupported and old: deleted
 			+ "2026-09-01T10:00:00.000Z\t1.1.0\t3\n"         // a supported release, old: kept
 			+ "2026-08-01T10:00:00.000Z\t1.0.0\t4\n"         // an unsupported release, old: deleted
-			+ "2026-08-02T10:00:00.000Z\t1.1.0-1605\t5\n");  // a pre-release a ViscoForge release uses: kept
+			+ "2026-08-02T10:00:00.000Z\t1.1.0-1605\t5\n");  // a pre-release a ViscoSuite Pro release uses: kept
 		Path keep = dir.resolve("keep.txt");
 		Files.writeString(keep, "1.1.0\n1.1.0-1605\n1.3.0\n");
 		Run r = sh(dir, Map.of("CLEANUP_DECIDE_ONLY", input.toString(), "KEEP_FILE", keep.toString(), "CUTOFF", "2026-10-24T00:00:00"),
@@ -416,7 +416,7 @@ class CiScriptsTest {
 			Files.createDirectories(f.getParent());
 			Files.writeString(f, m.getValue());
 		}
-		// ViscoForge's test job exports SUITE_VERSION; sh() keeps it, so an empty value stands for "not given"
+		// ViscoControl's test job exports SUITE_VERSION; sh() keeps it, so an empty value stands for "not given"
 		// (the script then reads the pom's viscosuite.version).
 		Map<String, String> e = new java.util.HashMap<>(env);
 		e.putIfAbsent("SUITE_VERSION", "");
@@ -505,7 +505,7 @@ class CiScriptsTest {
 	}
 
 	@Test
-	void aViscoForgePinOnTheLinePasses() throws Exception {
+	void aViscoControlPinOnTheLinePasses() throws Exception {
 		Run r = checkLine(LINE_21, linePom("2.1.0-SNAPSHOT", "10.4.0-20261125.5e30e4cbe", "2.1.0-2701"), Map.of("CI_COMMIT_BRANCH", "main"));
 		assertEquals(0, r.exit(), r.err());
 	}

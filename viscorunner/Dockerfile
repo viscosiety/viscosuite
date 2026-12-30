@@ -58,7 +58,7 @@ COPY --chown=tomcat conf/context.xml /usr/local/tomcat/conf/context.xml
 COPY --chown=tomcat conf/server.xml /usr/local/tomcat/conf/server.xml
 
 # Neutral web paths (2026-10-28): the webapps are served at /runtime (Frank!Framework), /fhir-store
-# (the store) and, on a ViscoForge composition, /console. The old /viscolink, /viscostore and /viscoforge
+# (the store) and, on a ViscoControl composition, /console. The old /viscolink, /viscostore and /viscoforge
 # keep working through the Host's RewriteValve (server.xml) with these rules: a browser page load (GET,
 # Accept text/html) is sent to the new address with a 302, because the session cookie is scoped to the new
 # path; every other request (API calls, POSTs, scripts, probes) is served in place. A rule to a context
@@ -85,7 +85,7 @@ COPY --chown=tomcat target/viscorunner-*.jar /opt/frank/lib/
 # WEB-INF/lib and WEB-INF/classes (and any demo file injected at run time) are served from
 # /opt/frank/webapp-overlay/viscolink/ without pre-creating webapps/runtime/ (which would cause
 # Tomcat to skip WAR extraction and deploy an empty context in ~6 ms). The overlay folder keeps its
-# name until M4 of the component model (viscoForge and the portal write into it by that name).
+# name until M4 of the component model (ViscoControl and the portal write into it by that name).
 COPY --chown=tomcat conf/Catalina/localhost/viscolink.xml /usr/local/tomcat/conf/Catalina/localhost/runtime.xml
 
 # JDBC drivers — shared between the WARs via common.loader in catalina.properties

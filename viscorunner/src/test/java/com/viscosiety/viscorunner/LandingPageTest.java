@@ -46,7 +46,7 @@ class LandingPageTest {
     @Test
     void theConsoleCardExistsHiddenAndIsShownForTheConsoleComponent() throws Exception {
         String html = Files.readString(PAGE);
-        assertTrue(html.contains("id=\"card-console\""), "a card for the ViscoForge console");
+        assertTrue(html.contains("id=\"card-console\""), "a card for the ViscoControl console");
         assertTrue(html.contains("href=\"/console/ui/\""), "it opens the console UI");
         assertTrue(html.matches("(?s).*<a class=\"card\" id=\"card-console\" href=\"/console/ui/\" hidden>.*"), "hidden until components.json names it");
         assertTrue(html.contains("comp.id === 'console'"), "components.json's console entry unhides it");

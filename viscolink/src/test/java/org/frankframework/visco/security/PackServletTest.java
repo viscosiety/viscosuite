@@ -55,7 +55,7 @@ import static org.mockito.Mockito.*;
  */
 class PackServletTest {
 
-	private static final String REQUIRED_ROLE = "viscoforge-tenant:bo-demo";
+	private static final String REQUIRED_ROLE = "tenant:bo-demo";
 
 	private PackServlet servlet;
 	private HttpServletRequest request;
@@ -138,7 +138,7 @@ class PackServletTest {
 	 */
 	@Test
 	void callerWithoutTheRoleIs401() throws Exception {
-		givenCallerWithRole("viscoforge-tenant:someone-else");
+		givenCallerWithRole("tenant:someone-else");
 		servlet.doGet(request, response);
 		verify(response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
 		assertEquals(0, responseBody.size());
@@ -183,7 +183,7 @@ class PackServletTest {
 		AppConstants.getInstance().remove(PackServlet.SECURITY_ROLES_PROPERTY);
 		assertArrayEquals(new String[] { "tenant:UNCONFIGURED" }, servlet.getAccessGrantingRoles());
 
-		for (String held : List.of("viscoforge-tenant:UNCONFIGURED", "tenant:UNCONFIGURED")) {
+		for (String held : List.of("another-role:UNCONFIGURED", "tenant:UNCONFIGURED")) {
 			reset(response);
 			givenCallerWithRole(held);
 			servlet.doGet(request, response);
@@ -192,10 +192,10 @@ class PackServletTest {
 		assertEquals(0, responseBody.size());
 	}
 
-	/** A sentinel written into the property by hand (either spelling) is as closed as an unset one. */
+	/** A sentinel written into the property by hand (whatever comes before the suffix) is as closed as an unset one. */
 	@Test
 	void aConfiguredSentinelStaysClosed() throws Exception {
-		for (String configured : List.of("viscoforge-tenant:UNCONFIGURED", "tenant:UNCONFIGURED")) {
+		for (String configured : List.of("another-role:UNCONFIGURED", "tenant:UNCONFIGURED")) {
 			reset(response);
 			AppConstants.getInstance().setProperty(PackServlet.SECURITY_ROLES_PROPERTY, configured);
 			givenCallerWithRole(configured);
@@ -210,21 +210,21 @@ class PackServletTest {
 	void theLogLineSaysWhyARequestWasRefused() {
 		String property = PackServlet.SECURITY_ROLES_PROPERTY;
 		String unset = AbstractBearerServiceServlet.rejectionMessage("pack", property, null);
-		String placeholder = AbstractBearerServiceServlet.rejectionMessage("pack", property, "viscoforge-tenant:UNCONFIGURED");
+		String placeholder = AbstractBearerServiceServlet.rejectionMessage("pack", property, "another-role:UNCONFIGURED");
 		String wrongCaller = AbstractBearerServiceServlet.rejectionMessage("pack", property, "tenant:bo-demo");
 
 		assertEquals("rejected pack request: no role is configured in [" + property + "]; the servlet stays closed", unset);
-		assertEquals("rejected pack request: the role configured in [" + property + "], [viscoforge-tenant:UNCONFIGURED], "
+		assertEquals("rejected pack request: the role configured in [" + property + "], [another-role:UNCONFIGURED], "
 				+ "is a reserved placeholder (it ends in :UNCONFIGURED); the servlet stays closed for every caller", placeholder);
 		assertEquals("rejected pack request: caller does not hold required role [tenant:bo-demo]", wrongCaller);
 	}
 
-	/** The role is whatever the deployment configures: a new-style name works, and only that name. */
+	/** The role is whatever the deployment configures: any name works, and only that name. */
 	@Test
-	void aNewStyleRoleNameIsAcceptedAsConfigured() throws Exception {
-		AppConstants.getInstance().setProperty(PackServlet.SECURITY_ROLES_PROPERTY, "tenant:bo-demo");
+	void theRoleNameIsAcceptedAsConfigured() throws Exception {
+		AppConstants.getInstance().setProperty(PackServlet.SECURITY_ROLES_PROPERTY, "customer-7/callers");
 
-		givenCallerWithRole("viscoforge-tenant:bo-demo");
+		givenCallerWithRole("tenant:bo-demo");
 		servlet.doGet(request, response);
 		verify(response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "authentication required");
 		assertEquals(0, responseBody.size());
@@ -235,7 +235,7 @@ class PackServletTest {
 			@Override public void setWriteListener(WriteListener l) {}
 			@Override public void write(int b) { responseBody.write(b); }
 		});
-		givenCallerWithRole("tenant:bo-demo");
+		givenCallerWithRole("customer-7/callers");
 		servlet.doGet(request, response);
 		verify(response, never()).sendError(anyInt(), anyString());
 		assertTrue(responseBody.size() > 0);

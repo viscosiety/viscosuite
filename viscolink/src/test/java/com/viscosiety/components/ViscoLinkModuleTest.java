@@ -70,6 +70,6 @@ class ViscoLinkModuleTest {
         String expected = System.getProperty("frankframework.version");
         assertNotNull(expected, "surefire passes frankframework.version (viscolink/pom.xml)");
         assertEquals(expected, p.getProperty("frankframework.version"),
-            "viscoForge's build compares its own F!F pin with this value (component model M2)");
+            "ViscoControl's build compares its own F!F pin with this value (component model M2)");
     }
 }
