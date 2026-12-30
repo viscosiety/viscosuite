@@ -270,21 +270,21 @@ mark parts under different licences. See also `NOTICE`.
 | org.eclipse.jgit:org.eclipse.jgit | 7.1.1.202505221757-r | BSD-3-Clause |
 | org.eclipse.microprofile.reactive-streams-operators:microprofile-reactive-streams-operators-api | 3.0.1 | Apache-2.0 |
 | org.eclipse.paho:org.eclipse.paho.client.mqttv3 | 1.2.5 | EPL-2.0 |
-| org.frankframework:credentialprovider | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-commons | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-console-backend | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-console-frontend | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-core | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-dbms | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-filesystem | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-kubernetes | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-ladybug-common | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-ladybug-debugger | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-larva | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-management-gateway | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-messaging | 10.4.0 | Apache-2.0 |
-| org.frankframework:frankframework-security | 10.4.0 | Apache-2.0 |
-| org.frankframework:property-expression-evaluator | 10.4.0 | Apache-2.0 |
+| org.frankframework:credentialprovider | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-commons | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-console-backend | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-console-frontend | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-core | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-dbms | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-filesystem | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-kubernetes | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-ladybug-common | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-ladybug-debugger | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-larva | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-management-gateway | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-messaging | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:frankframework-security | 11.0.0-20261228.df20fae6a | Apache-2.0 |
+| org.frankframework:property-expression-evaluator | 11.0.0-20261228.df20fae6a | Apache-2.0 |
 | org.glassfish.jaxb:jaxb-core | 4.0.10 | BSD-3-Clause |
 | org.glassfish.jaxb:jaxb-runtime | 4.0.10 | BSD-3-Clause |
 | org.glassfish.jaxb:txw2 | 4.0.10 | BSD-3-Clause |
@@ -925,7 +925,7 @@ mark parts under different licences. See also `NOTICE`.
 | jakarta-regexp:jakarta-regexp | 1.4 | Apache-2.0 |
 | joda-time:joda-time | 2.1 | Apache-2.0 |
 | net.sourceforge.plantuml:plantuml-mit | 1.2026.1 | MIT |
-| ognl:ognl | 3.4.17 | Apache-2.0 |
+| ognl:ognl | 3.4.18 | Apache-2.0 |
 | org.apache.commons:commons-compress | 1.28.0 | Apache-2.0 |
 | org.attoparser:attoparser | 2.0.10.RELEASE | Apache-2.0 |
 | org.fhir:ucum | 1.0.9 | BSD-3-Clause |
@@ -934,7 +934,7 @@ mark parts under different licences. See also `NOTICE`.
 | org.simplejavamail:core-module | 8.12.2 | Apache-2.0 |
 | org.simplejavamail:simple-java-mail | 8.12.2 | Apache-2.0 |
 | org.slf4j:jcl-over-slf4j | 2.0.16 | Apache-2.0 |
-| org.thymeleaf:thymeleaf | 3.1.7.RELEASE | Apache-2.0 |
+| org.thymeleaf:thymeleaf | 3.1.8.RELEASE | Apache-2.0 |
 | org.unbescape:unbescape | 1.1.8.RELEASE | Apache-2.0 |
 | org.xerial:sqlite-jdbc | 3.53.2.0 | Apache-2.0 |
 
@@ -7940,7 +7940,7 @@ Apache License
    limitations under the License.
 ```
 
-### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.prometheus:prometheus-metrics-config, io.prometheus:prometheus-metrics-core, io.prometheus:prometheus-metrics-exposition-formats, io.prometheus:prometheus-metrics-exposition-textformats, io.prometheus:prometheus-metrics-model, io.prometheus:prometheus-metrics-tracer-common, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
+### co.elastic.clients:elasticsearch-java, co.elastic.clients:elasticsearch-rest5-client, com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.github.ben-manes.caffeine:caffeine, com.google.guava:failureaccess, com.google.guava:guava, com.graphql-java:graphql-java, com.lemmabase:lemma-engine, com.typesafe.scala-logging:scala-logging_2.13, com.visco:viscorunner, commons-codec:commons-codec, commons-collections:commons-collections, commons-io:commons-io, commons-logging:commons-logging, io.prometheus:prometheus-metrics-config, io.prometheus:prometheus-metrics-core, io.prometheus:prometheus-metrics-exposition-formats, io.prometheus:prometheus-metrics-exposition-textformats, io.prometheus:prometheus-metrics-model, io.prometheus:prometheus-metrics-tracer-common, io.reactivex.rxjava3:rxjava, jakarta.enterprise:jakarta.enterprise.cdi-api, jakarta.enterprise:jakarta.enterprise.lang-model, jakarta.inject:jakarta.inject-api, joda-time:joda-time, org.apache.commons:commons-collections4, org.apache.commons:commons-compress, org.apache.commons:commons-dbcp2, org.apache.commons:commons-fileupload2-core, org.apache.commons:commons-fileupload2-jakarta-servlet6, org.apache.commons:commons-text, org.apache.cxf:cxf-core, org.apache.cxf:cxf-rt-bindings-soap, org.apache.cxf:cxf-rt-bindings-xml, org.apache.cxf:cxf-rt-databinding-jaxb, org.apache.cxf:cxf-rt-frontend-jaxws, org.apache.cxf:cxf-rt-frontend-simple, org.apache.cxf:cxf-rt-transports-http, org.apache.cxf:cxf-rt-ws-addr, org.apache.cxf:cxf-rt-ws-policy, org.apache.cxf:cxf-rt-wsdl, org.apache.httpcomponents.client5:httpclient5, org.apache.httpcomponents.core5:httpcore5, org.apache.httpcomponents.core5:httpcore5-h2, org.apache.httpcomponents:httpasyncclient, org.apache.httpcomponents:httpclient, org.apache.httpcomponents:httpcore, org.apache.httpcomponents:httpcore-nio, org.apache.httpcomponents:httpmime, org.apache.jena:jena-arq, org.apache.jena:jena-base, org.apache.jena:jena-core, org.apache.jena:jena-iri, org.apache.jena:jena-iri3986, org.apache.jena:jena-langtag, org.apache.logging.log4j:log4j-api, org.apache.logging.log4j:log4j-iostreams, org.apache.logging.log4j:log4j-jcl, org.apache.logging.log4j:log4j-jul, org.apache.logging.log4j:log4j-layout-template-json, org.apache.logging.log4j:log4j-slf4j2-impl, org.apache.logging.log4j:log4j-to-slf4j, org.apache.logging.log4j:log4j-web, org.apache.maven:maven-artifact, org.apache.neethi:neethi, org.apache.qpid:protonj2, org.apache.qpid:protonj2-client, org.apache.santuario:xmlsec, org.apache.tomcat.embed:tomcat-embed-el, org.apache.tomcat.embed:tomcat-embed-websocket, org.apache.tomcat:tomcat-dbcp, org.apache.tomcat:tomcat-juli, org.apache.ws.xmlschema:xmlschema-core, org.apache.wss4j:wss4j-ws-security-common, org.apache.wss4j:wss4j-ws-security-dom, org.attoparser:attoparser, org.codehaus.plexus:plexus-utils, org.hibernate.orm:hibernate-community-dialects, org.hibernate.orm:hibernate-core, org.hibernate.orm:hibernate-envers, org.hibernate.search:hibernate-search-backend-elasticsearch, org.hibernate.search:hibernate-search-backend-elasticsearch-aws, org.hibernate.search:hibernate-search-backend-elasticsearch-client-rest4, org.hibernate.search:hibernate-search-backend-lucene, org.hibernate.search:hibernate-search-engine, org.hibernate.search:hibernate-search-mapper-orm, org.hibernate.search:hibernate-search-mapper-pojo-base, org.hibernate.search:hibernate-search-util-common, org.hibernate.validator:hibernate-validator, org.ibissource:ibis-xerces, org.jasypt:jasypt, org.scala-lang:scala-library, org.scala-lang:scala-reflect, org.springdoc:springdoc-openapi-starter-common, org.springdoc:springdoc-openapi-starter-webmvc-api, org.springdoc:springdoc-openapi-starter-webmvc-ui, org.thymeleaf:thymeleaf, org.thymeleaf:thymeleaf-spring6, org.unbescape:unbescape, org.xerial:sqlite-jdbc, software.amazon.awssdk:third-party-jackson-core, tools.jackson.core:jackson-core, tools.jackson.core:jackson-databind, xalan:xalan
 
 ```text
 Apache License
@@ -17912,7 +17912,7 @@ promote the sale, use or other dealings in this Software
 without prior written authorization of the copyright holder.
 ```
 
-### org.thymeleaf:thymeleaf-spring6
+### org.thymeleaf:thymeleaf, org.thymeleaf:thymeleaf-spring6
 
 ```text
 Copyright (c) 2011-2026 Thymeleaf (http://www.thymeleaf.org)
