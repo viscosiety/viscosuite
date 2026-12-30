@@ -82,7 +82,7 @@ class CiPipelineRulesTest {
 		assertTrue(t.contains("strategy: depend"), t);
 		assertTrue(t.contains("UPSTREAM_RELEASE: \"$CONTROL_RELEASE\""), t);
 		assertTrue(t.contains("CONTROL_AUTO_RELEASE: \"1\""), t);
-		assertTrue(t.contains("FORGE_AUTO_RELEASE: \"1\""), t);
+		assertFalse(t.contains("FORGE_"), "an old CI name is back: " + t);
 		assertTrue(t.contains("job: prepare:viscocontrol-release"), t);
 		assertTrue(t.matches("(?s).*\\n  inherit:\\n    variables: false\\n.*"), "global variables are not passed downstream: " + t);
 		assertTrue(t.indexOf("inherit:") < t.indexOf("\n  rules:\n"), "inherit comes before rules: " + t);
