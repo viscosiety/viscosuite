@@ -474,21 +474,36 @@ class AutoReleaseScriptsTest {
 	void theWeeklyDispatchStartsTheTwoNewestSupportedLines() throws Exception {
 		Path dir = Files.createTempDirectory("dispatch");
 		Path branches = dir.resolve("branches.txt");
-		Files.writeString(branches, "release/1.3\nrelease/2.0\nrelease/2.0.0-prep\nrelease/2.2\nrelease/2.1\nmain\n");
+		Files.writeString(branches, "release/1.3\nrelease/2.0\nrelease/2.0.0-prep\nrelease/3.0\nrelease/2.1\nmain\n");
 		Run r = run(dir, Map.of("DISPATCH_BRANCHES_FILE", branches.toString(), "RELEASE_API_DRY_RUN", "1"),
 			"/bin/sh", CI + "/dispatch-releases.sh");
 		assertEquals(0, r.exit(), r.err());
 		List<String> posts = r.out().lines().filter(l -> l.startsWith("would POST")).toList();
 		assertEquals(2, posts.size(), r.out());
 		assertTrue(posts.get(0).contains("\"ref\":\"release/2.1\"") && posts.get(0).contains("\"value\":\"weekly\""), r.out());
-		assertTrue(posts.get(1).contains("\"ref\":\"release/2.2\""), r.out());
+		assertTrue(posts.get(1).contains("\"ref\":\"release/3.0\""), r.out());
+	}
+
+	/** Line 2.0 went out of support on 30 December 2026. */
+	@Test
+	void lineTwoZeroIsNotDispatchedAnyMore() throws Exception {
+		Path dir = Files.createTempDirectory("dispatch");
+		Path branches = dir.resolve("branches.txt");
+		for (String others : List.of("", "release/2.1\n")) {
+			Files.writeString(branches, "release/1.3\nrelease/2.0\n" + others);
+			Run r = run(dir, Map.of("DISPATCH_BRANCHES_FILE", branches.toString(), "RELEASE_API_DRY_RUN", "1"),
+				"/bin/sh", CI + "/dispatch-releases.sh");
+			assertEquals(0, r.exit(), r.err());
+			assertTrue(!r.out().contains("release/2.0\""), r.out());
+			assertEquals(others.isEmpty() ? 0 : 1, r.out().lines().filter(l -> l.startsWith("would POST")).count(), r.out());
+		}
 	}
 
 	@Test
 	void aDryRunDispatchAsksTheBranchPipelinesForADryRunToo() throws Exception {
 		Path dir = Files.createTempDirectory("dispatch");
 		Path branches = dir.resolve("branches.txt");
-		Files.writeString(branches, "release/2.0\n");
+		Files.writeString(branches, "release/2.1\n");
 		Run r = run(dir, Map.of("DISPATCH_BRANCHES_FILE", branches.toString(), "RELEASE_API_DRY_RUN", "1", "AUTO_RELEASE_DRY_RUN", "1"),
 			"/bin/sh", CI + "/dispatch-releases.sh");
 		assertEquals(0, r.exit(), r.err());
