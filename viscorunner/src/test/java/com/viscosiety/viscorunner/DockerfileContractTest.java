@@ -302,9 +302,9 @@ class DockerfileContractTest {
     }
 
     /**
-     * The console keeps its data under /opt/viscoforge or, from the rename on, /opt/control, and decides
-     * which by what exists there. Both are volumes on the platform: an image that created either directory
-     * would hide a volume's content or make an empty root look like a choice.
+     * The console keeps its data under /opt/control and refuses to start when its audit log is still under
+     * /opt/viscoforge (the folder before release line 2.1). Both are volumes: an image that created either
+     * directory would hide a volume's content.
      */
     @Test
     void noImagePutsContentUnderEitherConsoleDataRoot() throws IOException {

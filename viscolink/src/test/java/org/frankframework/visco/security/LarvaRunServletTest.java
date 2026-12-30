@@ -49,7 +49,7 @@ import static org.mockito.Mockito.*;
 
 class LarvaRunServletTest {
 
-	private static final String REQUIRED_ROLE = "viscoforge-tenant:bo-demo";
+	private static final String REQUIRED_ROLE = "tenant:bo-demo";
 
 	@TempDir Path tmp;
 

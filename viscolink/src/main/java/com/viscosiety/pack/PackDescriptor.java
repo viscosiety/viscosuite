@@ -57,6 +57,6 @@ public interface PackDescriptor {
      */
     List<String> frankOwnedPaths();
 
-    /** Names only; the implementations live in viscoForge. */
+    /** Names only; the implementations live in ViscoControl. */
     List<String> deidentificationStrategyIds();
 }
