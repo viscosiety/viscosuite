@@ -84,7 +84,9 @@ variables:
   ARTIFACT_DOWNLOAD_ATTEMPTS: "3"
 
 # Maven dependency cache — ONE shared key across all branches (see the comment in git history: the
-# local repo is append-only in practice). Branch/MR jobs pull; only the main-only package job pushes.
+# local repo is append-only in practice). `package` and `test` save it, the other jobs only read.
+# The cache lies on the machine itself, one per runner entry, and nothing is shared between runners. So `package` fills
+# only the light runners' cache; `test` saves too, because it is the job every heavy runner gets.
 .maven-cache: &maven-cache
   cache:
     key: maven-repo
@@ -126,7 +128,7 @@ test:
   image: "$IMAGE_CI_BUILD"
   # A newer push to the same ref cancels a running `test`.
   interruptible: true
-  <<: *maven-cache
+  <<: *maven-cache-push
   # `heavy` alone: each machine has one runner entry with this tag and `limit = 1`, so a machine runs one heavy
   # job at a time, over all projects. No resource group: it would keep the other machines idle. No second tag here.
   tags: [heavy]
@@ -158,6 +160,9 @@ test:
     paths:
       - viscorunner/target/THIRD-PARTY-NOTICES.md
     expire_in: 1 week
+  after_script:
+    # Our own modules never go into the cache (as in `package`): another branch must not find them there.
+    - rm -rf .m2/repository/com/visco
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
