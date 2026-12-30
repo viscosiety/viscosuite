@@ -19,7 +19,7 @@
   "labels": [
     "dependencies"
   ],
-  "baseBranchPatterns": ["main", "/^release\\/([2-9]|[1-9][0-9]+)\\.[0-9]+$/"],
+  "baseBranchPatterns": ["main", "/^release\\/(2\\.[1-9][0-9]*|([3-9]|[1-9][0-9]+)\\.[0-9]+)$/"],
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "dependencyDashboard": true,
@@ -165,7 +165,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Release branches (release/M.m from 2.0 on) get two kinds of update, both patch releases only: Frank!Framework (10.3.0 -> 10.3.1) and HAPI FHIR (8.12.1 -> 8.12.2). Everything else is off there. A merged one counts as a change for the automatic release of that line (viscoFoundry docs/ops/release-numbering.md). The two rules below switch their packages on WITHOUT matchUpdateTypes: Renovate drops a disabled package before it knows the update type, so a rule that names one never switches it back on.",
+      "description": "Release branches (release/M.m from 2.1 on; line 2.0 is out of support) get two kinds of update, both patch releases only: Frank!Framework (10.3.0 -> 10.3.1) and HAPI FHIR (8.12.1 -> 8.12.2). Everything else is off there. A merged one counts as a change for the automatic release of that line (viscoFoundry docs/ops/release-numbering.md). The two rules below switch their packages on WITHOUT matchUpdateTypes: Renovate drops a disabled package before it knows the update type, so a rule that names one never switches it back on.",
       "matchBaseBranches": ["/^release\\//"],
       "enabled": false
     },

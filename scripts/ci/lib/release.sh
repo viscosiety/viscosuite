@@ -157,10 +157,11 @@ rel_api() {
   fi
 }
 
-# rel_supported_lines: release branch names on stdin -> the lines M.m (M >= 2) of the two newest, oldest first.
+# rel_supported_lines: release branch names on stdin -> the two newest lines M.m, oldest first.
+# Line 2.0 (December 2026) and everything before it are out of support: nothing is released there any more.
 # Exactly release/<digits>.<digits>; release/2.0.0-prep and other names are not lines.
 rel_supported_lines() {
-  sed -n 's#^release/\([0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' | awk -F. '$1 >= 2' | sort -t. -k1,1n -k2,2n | tail -2
+  sed -n 's#^release/\([0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' | awk -F. '$1 > 2 || ($1 == 2 && $2 >= 1)' | sort -t. -k1,1n -k2,2n | tail -2
 }
 
 # rel_ff_versions: every published Frank!Framework version of our F!F copy, one per line (FF_VERSIONS_FILE in tests).

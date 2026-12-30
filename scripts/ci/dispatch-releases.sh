@@ -1,6 +1,6 @@
 #!/bin/sh
 # dispatch-releases.sh: the weekly releases. Starts a pipeline with AUTO_RELEASE=weekly on each supported release
-# branch (the two newest lines from 2.0 up); there release:auto runs after `test` and releases when the branch changed.
+# branch (the two newest lines from 2.1 up); there release:auto runs after `test` and releases when the branch changed.
 #   DISPATCH_BRANCHES_FILE  read the branch names from this file instead of the API (tests)
 #   AUTO_RELEASE_DRY_RUN=1  passed on: the branch pipelines release nothing, they say what they would do
 set -eu
@@ -14,7 +14,7 @@ else
   branches=$(printf '%s' "$resp" | jq -r '.[].name')
 fi
 lines=$(printf '%s\n' "$branches" | rel_supported_lines)
-[ -n "$lines" ] || { echo "dispatch-releases: no release branch from 2.0 up"; exit 0; }
+[ -n "$lines" ] || { echo "dispatch-releases: no release branch from 2.1 up"; exit 0; }
 for l in $lines; do
   if [ "${AUTO_RELEASE_DRY_RUN:-}" = 1 ]; then
     vars='[{"key":"AUTO_RELEASE","value":"weekly"},{"key":"AUTO_RELEASE_DRY_RUN","value":"1"}]'
