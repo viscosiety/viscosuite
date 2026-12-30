@@ -180,8 +180,16 @@ rel_ff_versions() {
   return 1
 }
 
-# rel_set_ff <version>: every literal frankframework.version in the repository's poms (${...} references stay)
+# rel_set_ff <version>: every literal frankframework.version in the repository's poms (${...} references stay), and the
+# Frank!Framework jars in the hand-kept library list HealthClasspathIT compares with (their names carry the version).
+# A library that comes or goes with the new version still fails that test: a person decides on those.
+REL_LIBS=viscorunner/src/test/resources/golden/health-webapp-libs.txt
 rel_set_ff() {
+  if [ -f "$REL_LIBS" ]; then
+    old=$(sed -n 's|.*<frankframework.version>\([^$<][^<]*\)</frankframework.version>.*|\1|p' pom.xml | head -1 | sed 's/\./\\./g')
+    sed -E "s/^(frankframework-[a-z-]+|credentialprovider|property-expression-evaluator)-$old\.jar\$/\1-$1.jar/" "$REL_LIBS" > "$REL_LIBS.rel" || return 1
+    cat "$REL_LIBS.rel" > "$REL_LIBS" && rm -f "$REL_LIBS.rel"
+  fi
   poms=$(git ls-files '*pom.xml')
   while IFS= read -r f; do
     sed "s|<frankframework.version>[^\$<][^<]*</frankframework.version>|<frankframework.version>$1</frankframework.version>|" "$f" > "$f.rel" || return 1
