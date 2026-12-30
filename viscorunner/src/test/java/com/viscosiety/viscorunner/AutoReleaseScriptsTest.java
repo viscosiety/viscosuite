@@ -670,6 +670,25 @@ class AutoReleaseScriptsTest {
 		assertTrue(log.contains("refs/heads/auto/next-line-2.2 ci.skip\n"), log);
 	}
 
+	/** 2026-12-29: the proposal for line 3.0 was red because this hand-kept list still named the old jars. */
+	@Test
+	void theHandKeptLibraryListFollowsTheFrankFrameworkVersion() throws Exception {
+		Fixture f = mainBranch();
+		String list = "viscorunner/src/test/resources/golden/health-webapp-libs.txt";
+		Path libs = f.work().resolve(list);
+		Files.createDirectories(libs.getParent());
+		Files.writeString(libs, "credentialprovider-" + MAIN_FF + ".jar\nfrankframework-ladybug-common-" + MAIN_FF + ".jar\nother-" + MAIN_FF + ".jar\n");
+		git(f.work(), "add", "-A");
+		git(f.work(), "commit", "-q", "-m", "library list");
+		String next = "10.5.0-20261211.fed321cba";
+		Run r = newLine(f, "10.4.0\n" + MAIN_FF + "\n" + next + "\n", Map.of());
+		assertEquals(0, r.exit(), r.err());
+		assertEquals("credentialprovider-10.4.0.jar\nfrankframework-ladybug-common-10.4.0.jar\nother-" + MAIN_FF + ".jar",
+			git(f.remote(), "show", "release/2.1:" + list));
+		assertEquals("credentialprovider-" + next + ".jar\nfrankframework-ladybug-common-" + next + ".jar\nother-" + MAIN_FF + ".jar",
+			git(f.remote(), "show", "auto/next-line-2.2:" + list));
+	}
+
 	/** 2026-12-26: a person had moved main onto 10.4.0 before the job ran, so there was no pin left to change. */
 	@Test
 	void aMainAlreadyOnTheReleaseStartsTheLineToo() throws Exception {

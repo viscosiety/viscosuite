@@ -21,7 +21,7 @@
 
 	<properties>
 		<!-- Check https://central.sonatype.com/namespace/org.frankframework for the latest release -->
-		<frankframework.version>11.0.0-20261223.f3c1e01a8</frankframework.version>
+		<frankframework.version>11.0.0-20261228.df20fae6a</frankframework.version>
 		<!-- Check https://central.sonatype.com/namespace/ca.uhn.hapi.fhir for the latest release -->
 		<hapi.version>9.0.1</hapi.version>
 		<postgresql.version>42.7.15</postgresql.version>
