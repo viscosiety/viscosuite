@@ -546,7 +546,6 @@ trigger:viscocontrol-release:
   variables:
     UPSTREAM_RELEASE: "$CONTROL_RELEASE"
     CONTROL_AUTO_RELEASE: "1"
-    FORGE_AUTO_RELEASE: "1" # the old name; goes once every branch of ViscoSuite Pro reads the new one
   inherit:
     variables: false
   trigger:
