@@ -61,7 +61,7 @@
             <SenderPipe name="publishFacets" getInputFromSessionKey="facetDoc" preserveInput="true"
                         active="${facets.publish.active:-false}">
                 <HttpSender name="FacetPublisher"
-                            url="${facets.publish.url:-http://localhost:8080/viscoforge/api/facets}"
+                            url="${facets.publish.url:-http://localhost:8080/console/api/facets}"
                             methodType="POST"
                             contentType="application/json"
                             timeout="3000"/>

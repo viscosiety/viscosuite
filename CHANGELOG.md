@@ -11,6 +11,9 @@ the Frank!Framework minor the release is built on (README, "Version numbers").
 - The landing page says "Integration platform" on every instance, also with the healthcare pack. The ViscoLink
   card then names HL7v2 and FHIR, and no longer mentions a clinical data repository that may not be there.
 - The runtime moves to development builds of Frank!Framework 11.0.
+- The FHIR delivery demo of the healthcare pack sends its facets to `/console/api/facets` (was the console's old
+  address `/viscoforge/api/facets`). A deployment that sets `facets.publish.url` itself is not affected, and the old
+  addresses under `/viscoforge` keep working.
 - Moving to a new Frank!Framework version by the automatic release job also updates the hand-kept list of the
   runtime's libraries, so its proposal no longer starts with a failing test.
 
