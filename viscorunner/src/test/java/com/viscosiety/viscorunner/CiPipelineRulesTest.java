@@ -75,14 +75,15 @@ class CiPipelineRulesTest {
 	}
 
 	@Test
-	void theForgeReleaseIsTriggeredOnAReleaseTagOnlyAndWaitedFor() throws IOException {
-		String t = job("trigger:viscoforge-release");
-		assertTrue(t.contains("project: commercial/viscoforge"), t);
-		assertTrue(t.contains("branch: $FORGE_BRANCH"), t);
+	void theProReleaseIsTriggeredOnAReleaseTagOnlyAndWaitedFor() throws IOException {
+		String t = job("trigger:viscocontrol-release");
+		assertTrue(t.contains("project: $CONTROL_PROJECT\n"), t);
+		assertTrue(t.contains("branch: $CONTROL_BRANCH"), t);
 		assertTrue(t.contains("strategy: depend"), t);
-		assertTrue(t.contains("UPSTREAM_RELEASE: \"$FORGE_RELEASE\""), t);
+		assertTrue(t.contains("UPSTREAM_RELEASE: \"$CONTROL_RELEASE\""), t);
+		assertTrue(t.contains("CONTROL_AUTO_RELEASE: \"1\""), t);
 		assertTrue(t.contains("FORGE_AUTO_RELEASE: \"1\""), t);
-		assertTrue(t.contains("job: prepare:viscoforge-release"), t);
+		assertTrue(t.contains("job: prepare:viscocontrol-release"), t);
 		assertTrue(t.matches("(?s).*\\n  inherit:\\n    variables: false\\n.*"), "global variables are not passed downstream: " + t);
 		assertTrue(t.indexOf("inherit:") < t.indexOf("\n  rules:\n"), "inherit comes before rules: " + t);
 		assertTrue(t.contains(TAG_RULE), t);
@@ -90,28 +91,29 @@ class CiPipelineRulesTest {
 		assertFalse(t.contains("allow_failure"), "a failed add-on release fails the tag pipeline: " + t);
 		assertFalse(t.contains("merge_request"), t);
 		assertFalse(t.contains("CI_COMMIT_BRANCH"), t);
-		assertExactRules("trigger:viscoforge-release", t);
+		assertExactRules("trigger:viscocontrol-release", t);
 	}
 
 	@Test
 	void theBranchIsPreparedOnAReleaseTagOnlyAfterTheBom() throws IOException {
-		String p = job("prepare:viscoforge-release");
+		String p = job("prepare:viscocontrol-release");
 		assertTrue(p.contains("job: release:bom"), p);
 		assertTrue(p.contains("sh scripts/ci/home-branch.sh \"$VERSION\""), p);
-		assertTrue(p.contains("dotenv: forge-release.env"), p);
+		assertTrue(p.contains("dotenv: control-release.env"), p);
 		assertTrue(p.contains(TAG_RULE), p);
 		assertTrue(p.contains(SCHEDULE_NEVER), p);
 		assertFalse(p.contains("merge_request"), p);
 		assertFalse(p.contains("CI_COMMIT_BRANCH"), p);
 		assertFalse(p.contains("allow_failure"), p);
-		assertExactRules("prepare:viscoforge-release", p);
+		assertExactRules("prepare:viscocontrol-release", p);
 	}
 
 	@Test
 	void theMainTriggerIsUnchanged() throws IOException {
-		String m = job("trigger:viscoforge");
+		String m = job("trigger:viscocontrol");
 		assertTrue(m.contains("allow_failure: true"), m);
 		assertTrue(m.contains("branch: main"), m);
+		assertTrue(m.contains("project: $CONTROL_PROJECT\n"), m);
 		assertTrue(m.contains("- if: '$CI_COMMIT_BRANCH == \"main\"'"), m);
 		assertFalse(m.contains("CI_COMMIT_TAG"), m);
 	}
